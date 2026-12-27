@@ -40,7 +40,7 @@ function head({ title, description, pathName, body = '' }) {
 
 function nav(current) {
   const link = (href, label) => `<a href="${href}"${current === href ? ' aria-current="page"' : ''}>${label}</a>`;
-  return `<header class="top"><nav aria-label="Main">${link('/work', 'Work')}${link('/reel', 'Reel')}${link('/about', 'About')}</nav></header>`;
+  return `<header class="top"><a class="top__home" href="/"${current === '/' ? ' aria-current="page"' : ''}>${site.name}</a><nav aria-label="Main">${link('/work', 'Work')}${link('/reel', 'Reel')}${link('/about', 'About')}</nav></header>`;
 }
 
 function footer() {
@@ -150,7 +150,7 @@ function project(p, i) {
   return `${head({ title: `${strip(p.title)} — ${site.name}`, description: strip(p.standfirst), pathName: `/work/${p.slug}`, body: 'sheet' })}
 ${nav('/work')}
 <main id="content" class="page">
-  <div class="sheet__bar"><p><span>${p.title}</span> <span class="muted">${pad(i + 1, 3)}</span></p><a href="/work" aria-label="Close and return to all work">—</a></div>
+  <div class="sheet__bar"><p><span>${p.title}</span> <span class="muted">${pad(i + 1, 3)}</span></p><a href="/work">← All work</a></div>
   <div class="strip" tabindex="0" aria-label="Project images, scroll sideways">
     ${names.map((n, k) => `<figure>${img(n, { sizes: `${Math.round(Math.min(90, 52 * meta[n].ar))}vw`, eager: k < 3, alt: `${strip(p.title)} — image ${k + 1} of ${p.count}` })}</figure>`).join('')}
   </div>
@@ -182,7 +182,7 @@ function reel() {
   const secs = Math.round(info.duration);
   const clock = `${Math.floor(secs / 60)}:${pad(secs % 60)}`;
   return `${head({ title: `Reel — ${site.name}`, description: `Showreel: selected work by ${site.name}, 2018 — 2023.`, pathName: '/reel', body: 'cinema' })}
-<header class="cine__top"><a href="/">${site.name}</a><span>Showreel, 2018 — 2023</span><a href="/work" aria-label="Close the reel and go to the work">Close —</a></header>
+<header class="cine__top"><a href="/">← ${site.name}</a><span>Showreel, 2018 — 2023</span><a href="/work">All work</a></header>
 <main id="content" class="cine">
   <h1 class="sr">${site.name} — showreel</h1>
   <div class="cine__stage">
@@ -218,7 +218,7 @@ function aboutPage() {
   return `${head({ title: `About — ${site.name}`, description: strip(about.paragraphs[0]), pathName: '/about', body: 'sheet' })}
 ${nav('/about')}
 <main id="content" class="page">
-  <div class="sheet__bar"><p><span>About</span> <span class="muted">${site.place}</span></p><a href="/" aria-label="Close and return home">—</a></div>
+  <div class="sheet__bar"><p><span>About</span> <span class="muted">${site.place}</span></p><a href="/">← Home</a></div>
   <article class="story story--about">
     <figure class="about__ph" data-reveal>${img(about.portrait, { sizes: '(min-width: 800px) 30vw, 70vw', eager: true, alt: 'Portrait of Cherry Lee holding a coffee cup' })}</figure>
     <header class="story__sum">
