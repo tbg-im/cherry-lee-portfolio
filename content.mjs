@@ -1,20 +1,20 @@
 // All copy is taken from cherryleedesign.com (light typo fixes only).
 export const site = {
   name: 'Cherry Lee',
-  role: 'Graphic Designer',
+  role: 'Art Director',
   place: 'Vancouver, Canada',
   email: 'l.cherry97@gmail.com',
   linkedin: 'https://www.linkedin.com/in/cherry-l-75b2a1119/',
-  intro: 'Hi, I’m Cherry Lee, a Graphic Designer based in Vancouver, Canada.',
+  intro: 'Hi, I’m Cherry Lee, an Art Director based in Vancouver, Canada.',
 };
 
 export const about = {
   title: 'Hi, I’m Cherry!',
   portrait: 'about-00',
   paragraphs: [
-    'I’m a graphic designer and coffee enthusiast based in Vancouver, Canada. I hold a Bachelor of Design with a major in Communication Design from <a href="https://www.ecuad.ca/" target="_blank" rel="noopener">Emily Carr University of Art + Design</a> and I am currently a Designer at <a href="https://ca.monos.com/pages/our-story" target="_blank" rel="noopener">Monos</a>.',
+    'I’m an art director and coffee enthusiast based in Vancouver, Canada. I hold a Bachelor of Design with a major in Communication Design from <a href="https://www.ecuad.ca/" target="_blank" rel="noopener">Emily Carr University of Art + Design</a> and I am currently at <a href="https://ca.monos.com/pages/our-story" target="_blank" rel="noopener">Monos</a>.',
     'I love working with brands to help bring the most important parts of their vision to life, whether that’s working with you from the ground up during the beginning stages of your project, or jumping in with your established brand to further develop your creative outputs. From printed collateral, digital design, branding, publications, websites &amp; marketing materials, I love working closely with people to make something beautiful and impactful.',
-    'I am always accepting new design opportunities. Let’s chat!',
+    'I am always accepting new art direction opportunities. Let’s chat!',
   ],
 };
 

@@ -55,8 +55,8 @@ function footer() {
 const sub = (p) => `${p.subtitle}, ${p.year}`;
 
 // Small card used in the index grid and at the foot of the homepage.
-function card(p) {
-  return `<a class="card" href="/work/${p.slug}" data-reveal>
+function card(p, reveal = true) {
+  return `<a class="card" href="/work/${p.slug}"${reveal ? ' data-reveal' : ''} draggable="false">
   <span class="card__ph">${img(p.cover, { sizes: '(min-width: 800px) 22vw, 46vw' })}</span>
   <span class="card__t">${p.title}</span>
   <span class="card__s">${sub(p)}</span>
@@ -77,7 +77,7 @@ ${nav('/')}
   <div class="hero__media" aria-hidden="true">${slides}</div>
   <div class="hero__scrim" aria-hidden="true"></div>
   <p class="hero__word" aria-hidden="true"><span>Cherry</span>${mark}<span>Lee</span></p>
-  <p class="hero__tag">A graphic designer based in Vancouver, Canada.</p>
+  <p class="hero__tag">An art director based in Vancouver, Canada.</p>
 </section>
 <main id="content">
   <h1 class="sr">${site.name}</h1>
@@ -91,9 +91,9 @@ ${nav('/')}
     <div class="band__in" data-reveal>
       <p class="display band__lede">I love working closely with people to make something beautiful and impactful.</p>
       <ul class="rows">
-        <li><a href="/about"><span>About Cherry</span><span>Designer at Monos, Emily Carr University of Art + Design graduate</span></a></li>
+        <li><a href="/about"><span>About Cherry</span><span>Art Director, Emily Carr University of Art + Design graduate</span></a></li>
         <li><a href="/reel"><span>Watch the reel</span><span>Selected work 2018 — 2023, in under a minute</span></a></li>
-        <li><a href="mailto:${site.email}"><span>Let’s work together</span><span>Always accepting new design opportunities</span></a></li>
+        <li><a href="mailto:${site.email}"><span>Let’s work together</span><span>Always accepting new art direction opportunities</span></a></li>
       </ul>
     </div>
   </section>
@@ -106,21 +106,36 @@ ${footer()}`;
 }
 
 // ---------- Work index ----------
+// Three ways through the work: a type index that lights the page with each project,
+// a plain grid, and a table of loose prints you can drag around.
 function work() {
-  return `${head({ title: `Work — ${site.name}`, description: 'Selected work by Cherry Lee, 2018 — 2023.', pathName: '/work' })}
+  const icon = {
+    index: '<path d="M2 3h12v1.5H2zM2 7.25h12v1.5H2zM2 11.5h12V13H2z"/>',
+    grid: '<path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/>',
+    board: '<circle cx="4" cy="4" r="1.8"/><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.5" cy="12" r="1.8"/><circle cx="12.5" cy="11.5" r="1.2"/>',
+  };
+  const button = (key, label, on) => `<button type="button" data-set="${key}" aria-pressed="${on}" aria-label="${label}" title="${label}"><svg viewBox="0 0 16 16" aria-hidden="true">${icon[key]}</svg></button>`;
+  return `${head({ title: `Work — ${site.name}`, description: 'Selected work by Cherry Lee, 2018 — 2023.', pathName: '/work', body: 'works' })}
 ${nav('/work')}
 <main id="content" class="page">
   <h1 class="sr">Work</h1>
-  <section class="grid" aria-label="All work">
-    ${projects.map(card).join('\n    ')}
+  <section class="index" data-view="index" aria-label="Index of work">
+    <div class="index__bg" aria-hidden="true">${projects.map((p) => img(p.cover, { sizes: '100vw' })).join('')}</div>
+    <ol class="index__list">
+      ${projects.map((p, i) => `<li><a href="/work/${p.slug}" data-i="${i}"><span class="index__n">${pad(i + 1, 3)}</span><span class="index__t">${p.title}</span><span class="index__s">${sub(p)}</span></a></li>`).join('\n      ')}
+    </ol>
   </section>
-  <ol class="list" hidden>
-    ${projects.map((p, i) => `<li><a href="/work/${p.slug}"><span class="list__n">${pad(i + 1, 3)}</span><span class="list__t">${p.title}</span><span class="list__s">${p.subtitle}</span><span class="list__d">${p.disciplines.slice(0, 3).join(', ')}</span><span class="list__y">${p.year}</span></a></li>`).join('\n    ')}
-  </ol>
+  <section class="grid" data-view="grid" aria-label="All work" hidden>
+    ${projects.map((p) => card(p, false)).join('\n    ')}
+  </section>
+  <section class="board" data-view="board" aria-label="Loose prints of all work" hidden>
+    <p class="board__hint">Drag the work around. Click one to open it.</p>
+    ${projects.map((p) => card(p, false)).join('\n    ')}
+  </section>
 </main>
+<div class="cursor" aria-hidden="true">View</div>
 <div class="tool" role="group" aria-label="View">
-  <button type="button" data-set="grid" aria-pressed="true" aria-label="Grid view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></button>
-  <button type="button" data-set="list" aria-pressed="false" aria-label="List view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v1.5H2zM2 7.25h12v1.5H2zM2 11.5h12V13H2z"/></svg></button>
+  ${button('index', 'Index view', true)}${button('grid', 'Grid view', false)}${button('board', 'Loose prints view', false)}
   <span class="tool__n">${pad(projects.length)}</span>
   <a href="/reel">Reel</a>
 </div>
@@ -161,26 +176,41 @@ ${footer()}`;
 }
 
 // ---------- Reel ----------
+// A page of its own: a dark screening room with a custom player and chapter marks.
 function reel() {
-  return `${head({ title: `Reel — ${site.name}`, description: site.intro, pathName: '/reel', body: 'home reel' })}
-${nav('/reel')}
-<section class="hero hero--reel">
-  <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="/video/reel-poster.jpg" aria-label="Showreel of Cherry Lee’s selected work">
-    <source src="/video/reel.mp4" type="video/mp4">
-  </video>
-  <p class="hero__tag"><button class="hero__toggle" type="button" aria-pressed="false">Pause</button></p>
-</section>
-<main id="content">
+  const info = JSON.parse(fs.readFileSync(path.join(OUT, 'video/reel.json'), 'utf8'));
+  const secs = Math.round(info.duration);
+  const clock = `${Math.floor(secs / 60)}:${pad(secs % 60)}`;
+  return `${head({ title: `Reel — ${site.name}`, description: `Showreel: selected work by ${site.name}, 2018 — 2023.`, pathName: '/reel', body: 'cinema' })}
+<header class="cine__top"><a href="/">${site.name}</a><span>Showreel, 2018 — 2023</span><a href="/work" aria-label="Close the reel and go to the work">Close —</a></header>
+<main id="content" class="cine">
   <h1 class="sr">${site.name} — showreel</h1>
-  <section class="intro" data-reveal>
-    <p class="display">${site.intro}</p>
-  </section>
-  <p class="more more--tight"><a class="btn" href="/work">Explore all work</a></p>
-  <section class="grid" aria-label="All work">
-    ${projects.map(card).join('\n    ')}
-  </section>
+  <div class="cine__stage">
+    <video class="cine__video" playsinline preload="auto" poster="/video/reel-poster.jpg" aria-label="Showreel of Cherry Lee’s selected work, with music">
+      <source src="/video/reel.mp4" type="video/mp4">
+    </video>
+    <button class="cine__start" type="button"><span class="cine__ring" aria-hidden="true"></span><span class="display">Play the reel</span><span class="cine__note">${secs} seconds, with sound</span></button>
+    <div class="cine__end" hidden>
+      <p class="display">Let’s work together</p>
+      <p class="cine__links"><button type="button" class="cine__again">Watch again</button><a href="/work">Explore all work</a><a href="mailto:${site.email}">Email Cherry</a></p>
+    </div>
+  </div>
+  <div class="cine__bar">
+    <button type="button" class="cine__play" aria-label="Play">Play</button>
+    <div class="cine__track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="${secs}" aria-valuenow="0">
+      <span class="cine__fill"></span>
+      ${info.chapters.map((t) => `<i style="left:${((t / info.duration) * 100).toFixed(2)}%"></i>`).join('')}
+    </div>
+    <span class="cine__time"><b>0:00</b> / ${clock}</span>
+    <button type="button" class="cine__mute" aria-pressed="false">Sound on</button>
+    <button type="button" class="cine__full">Full screen</button>
+  </div>
+  <ol class="cine__chapters">
+    ${projects.map((p, i) => `<li><button type="button" data-t="${info.chapters[i]}"><span>${pad(i + 1)}</span>${p.title}</button></li>`).join('\n    ')}
+  </ol>
 </main>
-${footer()}`;
+</body>
+</html>`;
 }
 
 // ---------- About ----------
@@ -192,7 +222,7 @@ ${nav('/about')}
   <article class="story story--about">
     <figure class="about__ph" data-reveal>${img(about.portrait, { sizes: '(min-width: 800px) 30vw, 70vw', eager: true, alt: 'Portrait of Cherry Lee holding a coffee cup' })}</figure>
     <header class="story__sum">
-      <h1 class="display">${about.title} A graphic designer and coffee enthusiast based in Vancouver, Canada.</h1>
+      <h1 class="display">${about.title} An art director and coffee enthusiast based in Vancouver, Canada.</h1>
       <p class="muted">${site.role}, ${site.place}</p>
     </header>
     <div class="story__copy">
