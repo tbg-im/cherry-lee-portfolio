@@ -1,0 +1,4 @@
+node_modules
+.reel
+.vercel
+.DS_Store
