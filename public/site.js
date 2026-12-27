@@ -107,44 +107,32 @@ if (tool) {
   const views = [...document.querySelectorAll('[data-view]')];
   const index = document.querySelector('.index');
   const links = [...index.querySelectorAll('a')];
-  const bgs = [...index.querySelectorAll('.index__bg img')];
   const cursor = document.querySelector('.cursor');
   const hover = matchMedia('(hover: hover) and (min-width: 800px)');
-  let view = 'index';
+  let view = 'index', lit = -1;
 
+  // Book spines: the one under the pointer (or the one tapped) opens to show its page.
   const light = (i) => {
-    links.forEach((a, k) => a.classList.toggle('is-on', k === i));
-    bgs.forEach((b, k) => b.classList.toggle('is-on', k === i));
-    document.body.classList.toggle('is-lit', i >= 0);
+    lit = i;
+    links.forEach((a, k) => a.parentElement.classList.toggle('is-on', k === i));
     cursor.classList.toggle('is-on', i >= 0 && hover.matches);
   };
   links.forEach((a, i) => {
     a.addEventListener('mouseenter', () => hover.matches && light(i));
     a.addEventListener('focus', () => light(i));
+    // On touch the first tap opens the spine, the second follows the link.
+    a.addEventListener('click', (e) => { if (!hover.matches && lit !== i) { e.preventDefault(); light(i); } });
   });
   index.querySelector('ol').addEventListener('mouseleave', () => hover.matches && light(-1));
   addEventListener('mousemove', (e) => { cursor.style.translate = `${e.clientX}px ${e.clientY}px`; });
-  // Up and down arrows walk the index.
   addEventListener('keydown', (e) => {
-    if (view !== 'index' || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (view !== 'index' || !step) return;
     e.preventDefault();
     const at = links.indexOf(document.activeElement);
-    links[(at + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length].focus();
+    links[(at + step + links.length) % links.length].focus();
   });
-  // Without a pointer, the title nearest the middle of the screen is the lit one.
-  const nearest = () => {
-    if (view !== 'index' || hover.matches) return;
-    const mid = innerHeight / 2;
-    let best = 0, dist = Infinity;
-    links.forEach((a, i) => {
-      const r = a.getBoundingClientRect();
-      const d = Math.abs(r.top + r.height / 2 - mid);
-      if (d < dist) { dist = d; best = i; }
-    });
-    light(best);
-  };
-  addEventListener('scroll', nearest, { passive: true });
-  addEventListener('resize', nearest);
+  const nearest = () => { if (view === 'index' && !hover.matches && lit < 0) light(0); };
 
   // Loose prints: drag, throw, click to open.
   const board = document.querySelector('.board');

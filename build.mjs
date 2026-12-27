@@ -106,7 +106,7 @@ ${footer()}`;
 }
 
 // ---------- Work index ----------
-// Three ways through the work: a type index that lights the page with each project,
+// Three ways through the work: a shelf of book spines that open as you pass over them,
 // a plain grid, and a table of loose prints you can drag around.
 function work() {
   const icon = {
@@ -120,9 +120,8 @@ ${nav('/work')}
 <main id="content" class="page">
   <h1 class="sr">Work</h1>
   <section class="index" data-view="index" aria-label="Index of work">
-    <div class="index__bg" aria-hidden="true">${projects.map((p) => img(p.cover, { sizes: '100vw' })).join('')}</div>
     <ol class="index__list">
-      ${projects.map((p, i) => `<li><a href="/work/${p.slug}" data-i="${i}"><span class="index__n">${pad(i + 1, 3)}</span><span class="index__t">${p.title}</span><span class="index__s">${sub(p)}</span></a></li>`).join('\n      ')}
+      ${projects.map((p, i) => `<li><a href="/work/${p.slug}"><span class="index__ph">${img(p.cover, { sizes: '(min-width: 800px) 45vw, 70vw' })}</span><span class="index__n">${pad(i + 1, 3)}</span><span class="index__t">${p.title}</span><span class="index__s">${sub(p)}</span></a></li>`).join('\n      ')}
     </ol>
   </section>
   <section class="grid" data-view="grid" aria-label="All work" hidden>
@@ -135,7 +134,7 @@ ${nav('/work')}
 </main>
 <div class="cursor" aria-hidden="true">View</div>
 <div class="tool" role="group" aria-label="View">
-  ${button('index', 'Index view', true)}${button('grid', 'Grid view', false)}${button('board', 'Loose prints view', false)}
+  ${button('index', 'Spines view', true)}${button('grid', 'Grid view', false)}${button('board', 'Loose prints view', false)}
   <span class="tool__n">${pad(projects.length)}</span>
   <a href="/reel">Reel</a>
 </div>
