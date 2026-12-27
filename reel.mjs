@@ -16,13 +16,13 @@ fs.mkdirSync(TMP, { recursive: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 const W = 3840, H = 2160, FPS = 30;
-const PAPER = '#f3efe7', INK = '#191714', ACCENT = '#a4261f';
+const PAPER = '#fbf9f1', INK = '#000000', ACCENT = '#c8783e';
 // ffmpeg filter arguments are fragile with spaces in paths, so copy the fonts to a temp dir.
 const FONTS = fs.mkdtempSync(path.join(os.tmpdir(), 'reelfonts-'));
 for (const f of fs.readdirSync('fonts')) fs.copyFileSync(path.join('fonts', f), path.join(FONTS, f));
-const SERIF = path.join(FONTS, 'InstrumentSerif-Regular.ttf');
-const ITALIC = path.join(FONTS, 'InstrumentSerif-Italic.ttf');
-const SANS = path.join(FONTS, 'Inter.ttf');
+const SERIF = path.join(FONTS, 'AlegreyaSans-Medium.ttf');
+const ITALIC = path.join(FONTS, 'Geist.ttf');
+const SANS = path.join(FONTS, 'Geist.ttf');
 
 const file = (name) => {
   const f = fs.readdirSync(SRC).find((x) => x.startsWith(name + '.'));
@@ -60,24 +60,25 @@ function draw(str, { fontfile, px, color, x, y }) {
   fs.writeFileSync(f, str);
   return `drawtext=fontfile='${fontfile}':textfile='${f}':fontsize=${px}:fontcolor=${hex(color)}:x=${x}:y=${y}`;
 }
-const track = (s) => s.toUpperCase().split('').join('\u200a\u200a');
+const track = (s) => s.toUpperCase();
 
 async function card({ num, title, sub, year, dark = false }) {
-  const bg = dark ? INK : PAPER, fg = dark ? PAPER : INK;
+  const bg = dark ? '#5b7680' : PAPER, fg = dark ? '#ffffff' : INK;
   const M = 170;
-  const rule = (y) => ({ input: { create: { width: W - M * 2, height: 3, channels: 3, background: fg } }, left: M, top: y });
+  const rule = (y) => ({ input: { create: { width: W - M * 2, height: 2, channels: 3, background: dark ? '#4d646d' : '#e7e3d7' } }, left: M, top: y });
   const png = await sharp({ create: { width: W, height: H, channels: 3, background: bg } }).composite([rule(280), rule(H - 280)]).png().toBuffer();
   const m = M / 2;
-  const label = (str, color, x, y) => draw(track(str), { fontfile: SANS, px: 21, color, x, y });
-  const px = Math.round(Math.min(330, (1920 - m * 2 - 80) / (0.4 * title.length)));
+  const label = (str, color, x, y) => draw(track(str), { fontfile: SANS, px: 17, color, x, y });
+  title = title.toUpperCase();
+  const px = Math.round(Math.min(150, (1920 - m * 2 - 200) / (0.62 * title.length)));
   const texts = [
-    label(num, dark ? '#e7a8a1' : ACCENT, m, 100),
+    label(num, dark ? '#ffffff' : ACCENT, m, 100),
     label(year, fg, `w-text_w-${m}`, 100),
     label('Cherry Lee', fg, m, 962),
     label('Graphic Designer — Vancouver', fg, `w-text_w-${m}`, 962),
-    draw(title, { fontfile: SERIF, px, color: fg, x: '(w-text_w)/2', y: `(h-text_h)/2-${sub ? 55 : 10}` }),
+    draw(title, { fontfile: SERIF, px, color: fg, x: '(w-text_w)/2', y: `(h-text_h)/2-${sub ? 20 : 0}` }),
   ];
-  if (sub) texts.push(draw(sub, { fontfile: ITALIC, px: 72, color: dark ? '#b9b2a6' : '#7b756b', x: '(w-text_w)/2', y: `h/2+${Math.round(px * 0.36)}` }));
+  if (sub) texts.push(draw(sub, { fontfile: ITALIC, px: 28, color: dark ? '#c3ced2' : '#8c8c8a', x: '(w-text_w)/2', y: `h/2+${Math.round(px * 0.5)}` }));
   return { png, texts };
 }
 
@@ -91,24 +92,24 @@ add(() => card({ num: 'Showreel', title: 'Cherry Lee', sub: 'Selected work', yea
 
 title('01', 'Monos', 'Sage Green', '2023');
 add(() => full('monos-00'), 40, 'in');
-add(() => multi(['monos-01', 'monos-03', 'monos-06'], '#e9e6df'), 34, 'out');
+add(() => multi(['monos-01', 'monos-03', 'monos-06'], PAPER), 34, 'out');
 add(() => full('monos-07'), 30, 'in');
-add(() => multi(['monos-10', 'monos-11', 'monos-12', 'monos-13'], '#e9e6df', { margin: 150, gap: 70 }), 34, 'out');
-add(() => multi(['monos-08', 'monos-09', 'monos-04'], '#e9e6df'), 30, 'in');
+add(() => multi(['monos-10', 'monos-11', 'monos-12', 'monos-13'], PAPER, { margin: 150, gap: 70 }), 34, 'out');
+add(() => multi(['monos-08', 'monos-09', 'monos-04'], PAPER), 30, 'in');
 
 title('02', 'Vitruvi', 'Digital Design', '2020 — 2023', true);
 add(() => full('vitruvi-00'), 38, 'in');
-add(() => multi(['vitruvi-02', 'vitruvi-03', 'vitruvi-07'], '#e8e2d6'), 34, 'out');
+add(() => multi(['vitruvi-02', 'vitruvi-03', 'vitruvi-07'], PAPER), 34, 'out');
 add(() => full('vitruvi-08'), 28, 'in');
-add(() => multi(['vitruvi-04', 'vitruvi-05', 'vitruvi-11', 'vitruvi-12'], '#e8e2d6', { margin: 150, gap: 70 }), 34, 'out');
+add(() => multi(['vitruvi-04', 'vitruvi-05', 'vitruvi-11', 'vitruvi-12'], PAPER, { margin: 150, gap: 70 }), 34, 'out');
 add(() => full('vitruvi-10'), 28, 'in');
-add(() => multi(['vitruvi-13', 'vitruvi-06', 'vitruvi-14'], '#e8e2d6'), 30, 'out');
+add(() => multi(['vitruvi-13', 'vitruvi-06', 'vitruvi-14'], PAPER), 30, 'out');
 
 title('03', 'Natural Habitat', 'Editorial Rebrand', '2021');
 add(() => full('natural-habitat-00'), 38, 'in');
 add(() => full('natural-habitat-01'), 24, 'out');
 for (const n of ['08', '09', '10', '11', '12']) add(() => full(`natural-habitat-${n}`), 11, 'still');
-add(() => multi(['natural-habitat-03', 'natural-habitat-02', 'natural-habitat-06'], '#d9d5c9'), 32, 'in');
+add(() => multi(['natural-habitat-03', 'natural-habitat-02', 'natural-habitat-06'], PAPER), 32, 'in');
 add(() => multi(['natural-habitat-13', 'natural-habitat-14', 'natural-habitat-18'], '#3d4a28', { margin: 330, marginY: 580, gap: 90 }), 32, 'out');
 add(() => full('natural-habitat-19'), 26, 'in');
 
