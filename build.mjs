@@ -72,6 +72,16 @@ function card(p, reveal = true, sizes = '(min-width: 800px) 22vw, 46vw') {
 </a>`;
 }
 
+// The same card for an art directed project, which may still have placeholders.
+function campaignCard(c, sizes) {
+  const mark = (v) => (v?.todo ? `<span class="todo">${v.todo}</span>` : v);
+  return `<a class="card" href="/work/${c.slug}" data-reveal draggable="false">
+  ${c.cover.todo ? `<span class="card__ph slot"><span>${c.cover.todo}</span></span>` : `<span class="card__ph">${img(c.cover, { sizes })}</span>`}
+  <span class="card__t">${mark(c.title)}</span>
+  <span class="card__s">${mark(c.client)}, ${mark(c.year)}</span>
+</a>`;
+}
+
 // ---------- Home ----------
 function home() {
   const slides = ['monos-00', 'vitruvi-02', 'natural-habitat-00', 'monos-01'].map((n, i) => `<div class="slide"${i === 0 ? ' data-on' : ''}>${img(n, { eager: i === 0 })}</div>`).join('');
@@ -89,7 +99,7 @@ ${nav('/')}
     <p class="display">${site.intro}</p>
   </section>
   <section class="pairs" aria-label="All work">
-    ${projects.map((p) => card(p, true, '(min-width: 800px) 41vw, 45vw')).join('\n    ')}
+    ${[...campaigns.filter((c) => c.home).map((c) => campaignCard(c, '(min-width: 800px) 41vw, 45vw')), ...projects.map((p) => card(p, true, '(min-width: 800px) 41vw, 45vw'))].join('\n    ')}
   </section>
 </main>
 ${footer()}`;

@@ -214,7 +214,7 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 .case__notes dl > div { display: grid; grid-template-columns: 9em 1fr; padding: 10px 0; border-top: 1px solid var(--line); }
 .case__notes dt { color: #666663; }
 /* Placeholders for material still to come */
-.slot, .gallery .slot { display: grid; place-items: center; padding: 8px; text-align: center; border: 1px dashed #b9a98a; background: #f4f0e3; }
+.slot, .gallery .slot, .card__ph.slot { display: grid; place-items: center; padding: 8px; text-align: center; border: 1px dashed #b9a98a; background: #f4f0e3; }
 .slot span { font-family: var(--sans); font-size: 14px; line-height: 1.4; color: #75552f; }
 .hero__still--todo { display: grid; place-items: center; background: #6f6a5e; font-family: var(--sans); font-size: 14px; }
 .todo { font: inherit; }

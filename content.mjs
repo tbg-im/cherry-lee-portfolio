@@ -235,6 +235,8 @@ const emptyCampaign = {
 // images in use. Leave out the last section when there is no design work to show.
 const emptyArtDirection = {
   ...blank,
+  home: true, // show at the top of the homepage grid
+  cover: todo('Cover photo'), // an image name, like `cover` on the projects above
   title: todo('Project title'),
   client: todo('Client'),
   summary: todo('One sentence on what the shoot was for.'),
