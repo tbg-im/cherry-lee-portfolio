@@ -1,5 +1,5 @@
 // Composes the reel's soundtrack from scratch (no samples): pad, bass, drums, plucks,
-// plus effects placed on the cut list — whooshes on transitions, shutter clicks on flash
+// plus effects placed on the cut list — shutter clicks on flash
 // cuts, a low impact on every title card. Writes a 16-bit stereo WAV.
 import fs from 'node:fs';
 
@@ -109,13 +109,8 @@ export function renderAudio(tl, out) {
   // Effects from the cut list.
   for (const e of tl.events) {
     const t = e.f / tl.fps;
-    if (e.trans) {
-      const side = rnd() > 0 ? 1 : -1;
-      noise(t - 0.16, 0.6, 0.34, { cut: (p) => 0.03 + 0.5 * Math.sin(Math.PI * p) ** 2, pan: -0.7 * side, panTo: 0.7 * side, wet: 0.35, env: bell });
-    }
     if (e.type === 'card') {
       voice(t, 1.1, 43, 0.3, { harm: [1, 0.2], env: pluckEnv(0.3), drop: 1.4, dropTime: 0.05, wet: 0.25 });
-      noise(t, 0.5, 0.2, { cut: 0.05, env: pluckEnv(0.12), wet: 0.4 });
       voice(t, 2.2, midi(86), 0.035, { harm: [1, 0, 0.3], env: pluckEnv(0.7), wet: 1, pan: 0.2 }); // glass ping
     }
     if (e.type === 'flash') {
@@ -123,9 +118,6 @@ export function renderAudio(tl, out) {
       voice(t, 0.05, 1900, 0.05, { env: pluckEnv(0.01), pan: rnd() * 0.5, wet: 0.3 });
     }
   }
-  // Riser into the closing card.
-  noise(tOutro - beat * 2, beat * 2, 0.22, { cut: (p) => 0.01 + 0.35 * p * p, wet: 0.4, env: (t, len) => (t / len) ** 2 });
-
   // Echo (dotted eighth) then a small comb reverb on the send bus.
   const d = Math.round(beat * 0.75 * SR);
   for (let i = d; i < n; i++) { wL[i] += wR[i - d] * 0.36; wR[i] += wL[i - d] * 0.36; }
