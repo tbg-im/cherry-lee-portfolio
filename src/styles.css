@@ -201,16 +201,17 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 .arrow--next { right: 14px; }
 .project .pager { max-width: none; margin: 0 var(--side); padding-left: 0; padding-right: 0; }
 
-/* ---------- Monos campaign pages ---------- */
-.case__credits { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3vw; padding: 0 var(--side) 7vw; }
+/* ---------- Art directed projects ---------- */
+.case__notes { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3vw; padding: 0 var(--side) 7vw; }
 .case__part > .label { padding: 0 var(--side) 16px; }
 .case__deck { display: grid; gap: var(--gap); padding: 0 var(--side) clamp(40px, 6vw, 90px); }
+.case__deck + .case__deck { margin-top: calc(clamp(40px, 6vw, 90px) * -0.6); }
 .case__deck figure { min-width: 0; }
 .case__deck figcaption { font-family: var(--sans); font-size: 13.5px; color: #666663; margin-top: 8px; }
 .case__ph { overflow: hidden; background: var(--ph); }
 .case__ph img { width: 100%; height: 100%; object-fit: cover; }
-.case__credits dl > div { display: grid; grid-template-columns: 9em 1fr; padding: 10px 0; border-top: 1px solid var(--line); }
-.case__credits dt { color: #666663; }
+.case__notes dl > div { display: grid; grid-template-columns: 9em 1fr; padding: 10px 0; border-top: 1px solid var(--line); }
+.case__notes dt { color: #666663; }
 /* Placeholders for material still to come */
 .slot, .gallery .slot { display: grid; place-items: center; padding: 8px; text-align: center; border: 1px dashed #b9a98a; background: #f4f0e3; }
 .slot span { font-family: var(--sans); font-size: 14px; line-height: 1.4; color: #75552f; }
@@ -269,9 +270,10 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
   .brief__copy .brief__d { margin-top: 40px; }
   .archive__top { padding-left: var(--gutter); padding-right: var(--gutter); }
   .gallery { gap: 8px; }
-  .case__credits { display: block; padding-bottom: 56px; }
-  .case__credits .label { margin-bottom: 8px; }
+  .case__notes { display: block; padding-bottom: 56px; }
+  .case__notes .label { margin-bottom: 8px; }
   .case__part > .label { padding-bottom: 12px; }
+  .slot { padding: 4px; }
   .slot span { font-size: 12px; }
   .show--wide + .show--wide { margin-top: 0; }
   .arrow { width: 28px; height: 28px; font-size: 13px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.16); }

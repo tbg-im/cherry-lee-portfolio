@@ -3,5 +3,6 @@ node_modules
 .vercel
 .DS_Store
 
-# Empty campaign pages: built for local preview, kept off the live site until filled in
+# Empty project pages: built for local preview, kept off the live site until filled in
 public/work/monos-campaign-*.html
+public/work/art-direction-*.html

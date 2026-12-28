@@ -200,15 +200,39 @@ ${nav('/work')}
 ${footer()}`;
 }
 
-// ---------- Monos campaign ----------
-// For campaigns Cherry art directed: the shared text, then deck beside final shot, photos, design work, credits.
+// ---------- Art directed projects ----------
+// The shared text, then the project's `sections` in order.
 function campaign(c) {
-  const name = `${c.client} ${plain(c.title)}`;
+  const name = `${plain(c.client)} ${plain(c.title)}`;
   const p = { ...c, title: name };
   const frame = (v, ar, sizes) => (v.todo
     ? `<div class="slot" style="aspect-ratio:${ar}"><span>${v.todo}</span></div>`
     : `<div class="case__ph" style="aspect-ratio:${ar}">${img(`${c.src}-${pad(v)}`, { sizes, alt: `${name} — image ${v + 1} of ${c.count}` })}</div>`);
   const blocks = (list) => list.map((b) => block(b, p)).join('\n    ');
+  const deckPair = (d) => `<div class="case__deck" style="grid-template-columns:${(16 / 9).toFixed(4)}fr ${d.shotAr}fr" data-reveal>
+      <figure>${frame(d.page, '16/9', '58vw')}<figcaption>Deck</figcaption></figure>
+      <figure>${frame(d.shot, d.shotAr, '26vw')}<figcaption>Final</figcaption></figure>
+    </div>`;
+  const section = (x) => {
+    if (x.kind === 'notes') {
+      return `<section class="case__notes">
+    <h2 class="label">${x.title}</h2>
+    <dl>${x.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${text(v)}</dd></div>`).join('')}</dl>
+  </section>`;
+    }
+    if (!x.title) {
+      return `<section class="gallery" aria-label="Campaign images">
+    ${blocks(x.blocks)}
+  </section>`;
+    }
+    const inside = x.kind === 'pairs' ? x.pairs.map(deckPair).join('\n    ') : `<div class="gallery">
+    ${blocks(x.blocks)}
+    </div>`;
+    return `<section class="case__part" aria-labelledby="${x.id}">
+    <h2 class="label" id="${x.id}">${x.title}</h2>
+    ${inside}
+  </section>`;
+  };
   const hero = c.hero?.todo
     ? `<div class="hero__still hero__still--todo"><span>${c.hero.todo}</span></div>`
     : `<div class="hero__still"${c.hero ? ` style="--pos:${c.hero}"` : ''}>${img(`${c.src}-00`, { eager: true, alt: `${name} — image 1 of ${c.count}` })}</div>`;
@@ -220,31 +244,12 @@ ${nav('/work')}
 <main id="content">
   ${brief({
     title: text(c.title),
-    meta: `${c.client}, ${text(c.year)}`,
+    meta: `${text(c.client)}, ${text(c.year)}`,
     summary: text(c.summary),
     story: [text(c.idea)],
     tags: `Role: ${Array.isArray(c.role) ? c.role.join(', ') : text(c.role)}`,
   })}
-  <section class="case__part" aria-labelledby="deck">
-    <h2 class="label" id="deck">From the deck to the final image</h2>
-    <div class="case__deck" style="grid-template-columns:${(16 / 9).toFixed(4)}fr ${c.deck.shotAr}fr" data-reveal>
-      <figure>${frame(c.deck.page, '16/9', '58vw')}<figcaption>Deck</figcaption></figure>
-      <figure>${frame(c.deck.shot, c.deck.shotAr, '26vw')}<figcaption>Final</figcaption></figure>
-    </div>
-  </section>
-  <section class="gallery" aria-label="Campaign images">
-    ${blocks(c.photos)}
-  </section>
-  <section class="case__part" aria-labelledby="design">
-    <h2 class="label" id="design">Design work</h2>
-    <div class="gallery">
-    ${blocks(c.design)}
-    </div>
-  </section>
-  <section class="case__credits">
-    <h2 class="label">Credits</h2>
-    <dl>${c.credits.map(([k, v]) => `<div><dt>${k}</dt><dd>${text(v)}</dd></div>`).join('')}</dl>
-  </section>
+  ${c.sections.map(section).join('\n  ')}
 </main>
 ${footer()}`;
 }

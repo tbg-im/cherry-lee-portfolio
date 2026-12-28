@@ -189,38 +189,95 @@ export const projects = [
   },
 ];
 
-// Monos campaigns art directed by Cherry, one page each at /work/<slug>. Not linked from the site yet.
-// todo('…') marks anything still to be supplied and shows as a dashed placeholder. To fill a page in, add
-// `src` (image name prefix) and `count`, then replace each todo: text with text, images with image numbers.
+// Projects Cherry art directed, one page each at /work/<slug>. Not linked from the site yet, and kept out of the
+// deploy by .gitignore while empty. todo('…') marks anything still to be supplied and shows as a dashed placeholder.
+// To fill a page in, add `src` (image name prefix) and `count`, then replace each todo: text with text, images with
+// image numbers. `sections` run top to bottom. Section kinds:
+//   images   blocks as in `layout` above; `title` is optional
+//   pairs    a deck page or sketch beside the finished shot
+//   notes    label and text rows
 export const todo = (text) => ({ todo: text });
+const todos = (text, n) => Array.from({ length: n }, () => todo(text));
+const pair = () => ({ page: todo('Art direction deck page'), shot: todo('Finished shot'), shotAr: 0.8 });
 
-const emptyCampaign = {
-  client: 'Monos',
+const blank = {
   title: todo('Campaign title'),
   year: todo('Year'),
   hero: todo('Opening photo'),
   summary: todo('One sentence on what the campaign was for.'),
+};
+
+// Campaigns that also show the design work that came out of them.
+const emptyCampaign = {
+  ...blank,
+  client: 'Monos',
   role: todo('art direction, layout, typography, on set'),
   idea: todo('The idea, in two or three sentences. What the campaign set out to say, where the inspiration came from, and how it shaped the images.'),
-  deck: { page: todo('Art direction deck page'), shot: todo('Finished shot'), shotAr: 0.8 },
-  photos: [
-    { kind: 'mosaic', images: [todo('Photo'), todo('Photo'), todo('Photo'), todo('Photo')] },
-    { kind: 'row', ar: '16/9', images: [todo('Film')] },
+  sections: [
+    { kind: 'pairs', id: 'deck', title: 'From the deck to the final image', pairs: [pair()] },
+    { kind: 'images', blocks: [
+      { kind: 'mosaic', images: todos('Photo', 4) },
+      { kind: 'row', ar: '16/9', images: [todo('Film')] },
+    ] },
+    { kind: 'images', id: 'design', title: 'Design work', blocks: [
+      { kind: 'row', ar: '294/507', images: [todo('Ad or story'), todo('Ad or story'), todo('Email'), todo('Email')] },
+      { kind: 'row', ar: '16/9', images: [todo('Web page, sign or packaging')] },
+    ] },
+    { kind: 'notes', title: 'Credits', rows: [
+      ['Photographer', todo('Name')],
+      ['Stylist', todo('Name')],
+      ['Team', todo('Names and roles')],
+    ] },
   ],
-  design: [
-    { kind: 'row', ar: '294/507', images: [todo('Ad or story'), todo('Ad or story'), todo('Email'), todo('Email')] },
-    { kind: 'row', ar: '16/9', images: [todo('Web page, sign or packaging')] },
-  ],
-  credits: [
-    ['Photographer', todo('Name')],
-    ['Stylist', todo('Name')],
-    ['Team', todo('Names and roles')],
+};
+
+// Projects that are mainly art direction: finished images first, then the thinking and the shoot behind them.
+const emptyArtDirection = {
+  ...blank,
+  title: todo('Project title'),
+  client: todo('Client'),
+  summary: todo('One sentence on what the shoot was for.'),
+  role: todo('art direction, concept, casting, on set'),
+  idea: todo('The idea, in two or three sentences. The feeling you wanted, where it came from, and what you asked the team to make.'),
+  sections: [
+    { kind: 'images', blocks: [
+      { kind: 'row', ar: '16/9', images: [todo('Strongest final image')] },
+      { kind: 'row', ar: '4/5', images: todos('Final image', 2) },
+      { kind: 'row', ar: '4/5', images: todos('Final image', 3) },
+    ] },
+    { kind: 'images', id: 'references', title: 'Mood and references', blocks: [
+      { kind: 'mosaic', images: todos('Mood', 4) },
+    ] },
+    { kind: 'notes', title: 'The direction', rows: [
+      ['Location', todo('Where you shot, and why it suited the idea')],
+      ['Light', todo('Time of day, hard or soft, natural or lit')],
+      ['Casting', todo('Who you looked for, and what they brought')],
+      ['Styling', todo('Wardrobe, props and set')],
+      ['Colour', todo('The palette, and how it ties the images together')],
+    ] },
+    { kind: 'pairs', id: 'deck', title: 'From the deck to the final image', pairs: [pair(), pair()] },
+    { kind: 'images', id: 'set', title: 'On set', blocks: [
+      { kind: 'row', ar: '3/2', images: todos('Behind the scenes', 3) },
+    ] },
+    { kind: 'images', blocks: [
+      { kind: 'row', ar: '16/9', images: [todo('Film or closing image')] },
+    ] },
+    { kind: 'notes', title: 'Credits', rows: [
+      ['Photographer', todo('Name')],
+      ['Stylist', todo('Name')],
+      ['Hair and makeup', todo('Name')],
+      ['Set design', todo('Name')],
+      ['Talent', todo('Names')],
+      ['Team', todo('Names and roles')],
+    ] },
   ],
 };
 
 export const campaigns = [
   { ...emptyCampaign, slug: 'monos-campaign-1' },
   { ...emptyCampaign, slug: 'monos-campaign-2' },
+  { ...emptyArtDirection, slug: 'art-direction-1' },
+  { ...emptyArtDirection, slug: 'art-direction-2' },
 ];
 
 const archivedNames = projects.filter((p) => p.archived).flatMap((p) => [p.src, p.cover]);
