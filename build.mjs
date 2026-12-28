@@ -136,13 +136,14 @@ const text = (v) => (v?.todo ? `<span class="todo">${v.todo}</span>` : v);
 const plain = (v) => strip(v?.todo || v);
 
 // The text at the top of every project page, so art direction and design projects read the same way:
-// title and year, a large opening line, the story, then a tan line with the role or disciplines.
-function brief({ title, meta: line, summary, story, tags }) {
+// title and year, a large opening line, the story, then a tan line with the role, team or disciplines.
+// `lead` puts a tan line above the story instead.
+function brief({ title, meta: line, summary, lead, story, tags }) {
   return `<article class="brief">
     <h1 class="display brief__t">${title}<span class="brief__y">${line}</span></h1>
     <div class="brief__copy">
       <h2 class="display brief__s">${summary}</h2>
-      ${story.map((b) => `<p>${b}</p>`).join('\n      ')}
+      ${lead ? `<p class="brief__r">${lead}</p>\n      ` : ''}${story.map((b) => `<p>${b}</p>`).join('\n      ')}
       <p class="brief__d">${tags}</p>
     </div>
   </article>`;
@@ -205,6 +206,7 @@ ${footer()}`;
 function campaign(c) {
   const name = `${plain(c.client)} ${plain(c.title)}`;
   const p = { ...c, title: name };
+  const role = `Role: ${Array.isArray(c.role) ? c.role.join(', ') : text(c.role)}`;
   const frame = (v, ar, sizes) => (v.todo
     ? `<div class="slot" style="aspect-ratio:${ar}"><span>${v.todo}</span></div>`
     : `<div class="case__ph" style="aspect-ratio:${ar}">${img(`${c.src}-${pad(v)}`, { sizes, alt: `${name} — image ${v + 1} of ${c.count}` })}</div>`);
@@ -247,7 +249,8 @@ ${nav('/work')}
     meta: `${text(c.client)}, ${text(c.year)}`,
     summary: text(c.summary),
     story: [text(c.idea)],
-    tags: `Role: ${Array.isArray(c.role) ? c.role.join(', ') : text(c.role)}${c.team ? `<br>Team: ${text(c.team)}` : ''}`,
+    lead: c.team && role,
+    tags: c.team ? `Team: ${text(c.team)}` : role,
   })}
   ${c.sections.map(section).join('\n  ')}
 </main>

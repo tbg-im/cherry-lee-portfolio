@@ -168,7 +168,7 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 .hero__still, .hero__still img { width: 100%; height: 100%; }
 .hero__still img { object-fit: cover; object-position: var(--pos, 50% 50%); }
 .project .hero::after { content: ''; position: absolute; inset: 0 0 auto; height: 120px; background: linear-gradient(rgba(0, 0, 0, 0.2), transparent); }
-.label, .brief__copy .brief__d { color: #8f6a3a; font-size: 17px; line-height: 1.5; }
+.label, .brief__copy .brief__d, .brief__copy .brief__r { color: #8f6a3a; font-size: 17px; line-height: 1.5; }
 .label { font-family: var(--ui); font-weight: 400; }
 .brief { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3vw; padding: 7vw var(--side); }
 .brief__t { font-size: clamp(36px, 3.45vw, 60px); line-height: 1.3; }
@@ -176,6 +176,7 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 .brief__copy { font-size: clamp(18px, 1.4vw, 23px); line-height: 1.55; }
 .brief__s { font-size: clamp(28px, 2.65vw, 46px); line-height: 1.3; text-wrap: pretty; margin: 0.18em 0 0.95em; }
 .brief__copy p + p { margin-top: 0.9em; }
+.brief__copy .brief__r + p { margin-top: 1.4em; }
 .brief__copy a { border-bottom: 1px solid currentColor; }
 .brief__copy a:hover { opacity: 0.55; }
 .brief__copy .brief__d { margin-top: clamp(48px, 5vw, 84px); }

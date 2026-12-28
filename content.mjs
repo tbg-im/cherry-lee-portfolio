@@ -238,9 +238,9 @@ const emptyArtDirection = {
   title: todo('Project title'),
   client: todo('Client'),
   summary: todo('One sentence on what the shoot was for.'),
-  role: todo('art direction, concept, casting, on set'),
+  role: todo('art direction, layout, typography, on set'),
   team: todo('photographer, stylist, hair and makeup'),
-  idea: todo('The idea in two sentences: the feeling you wanted, and the choices in location, light, casting or styling that got you there.'),
+  idea: todo('The idea in two or three sentences: the feeling you wanted, and the choices in location, light, casting or styling that got you there.'),
   sections: [
     { kind: 'images', blocks: [
       { kind: 'row', ar: '16/9', images: [todo('Strongest final image')] },
@@ -248,8 +248,8 @@ const emptyArtDirection = {
     ] },
     { kind: 'pairs', id: 'deck', title: 'From the deck to the final image', pairs: [pair()] },
     { kind: 'images', id: 'use', title: 'In use', blocks: [
-      { kind: 'row', ar: '16/9', images: [todo('Website, billboard or store')] },
-      { kind: 'row', ar: '4/5', images: [todo('Ad'), todo('Email'), todo('Social')] },
+      { kind: 'row', ar: '16/9', images: [todo('Website, sign or store')] },
+      { kind: 'row', ar: '4/5', images: [todo('Ad'), todo('Email'), todo('Social or packaging')] },
     ] },
   ],
 };
