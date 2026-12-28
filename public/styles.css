@@ -4,8 +4,6 @@
   --grey: #8c8c8a;
   --line: #e7e3d7;
   --ph: #e6e2d5;
-  --slate: #5b7680;
-  --slate-line: #4d646d;
   --orange: #c8783e;
   --ui: 'Geist', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   --display: 'Alegreya Sans', 'Gill Sans', 'Gill Sans MT', Arial, sans-serif;
@@ -85,16 +83,6 @@ body:not(.home) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 .feat--b { grid-column: 7 / span 6; margin-top: clamp(60px, 14vw, 220px); }
 .feat--c { grid-column: 4 / span 5; }
 .feat--d { grid-column: 8 / span 5; margin-top: clamp(-120px, -6vw, -40px); }
-
-.band { background: var(--slate); color: #fff; padding: clamp(70px, 10vw, 150px) var(--gutter); }
-.band__in { max-width: 520px; margin: 0 auto; }
-.band__lede { text-align: center; margin-bottom: clamp(36px, 5vw, 64px); }
-.rows li { border-top: 1px solid var(--slate-line); }
-.rows li:last-child { border-bottom: 1px solid var(--slate-line); }
-.rows a { display: block; padding: 14px 0; transition: padding 0.4s var(--ease); }
-.rows a:hover { padding-left: 10px; }
-.rows span { display: block; }
-.rows span:last-child { color: color-mix(in srgb, #fff 62%, var(--slate)); font-size: 12px; }
 
 .more { text-align: center; padding: clamp(80px, 12vw, 180px) var(--gutter) clamp(60px, 9vw, 130px); }
 .btn { display: inline-block; background: var(--ink); color: #fff; border-radius: 2px; padding: 8px 14px; font-size: 12px; font-weight: 500; transition: opacity 0.2s; }

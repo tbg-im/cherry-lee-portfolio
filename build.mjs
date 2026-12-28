@@ -87,16 +87,6 @@ ${nav('/')}
   <section class="scatter" aria-label="Selected work">
   ${scatter}
   </section>
-  <section class="band">
-    <div class="band__in" data-reveal>
-      <p class="display band__lede">I love working closely with people to make something beautiful and impactful.</p>
-      <ul class="rows">
-        <li><a href="/about"><span>About Cherry</span><span>Art Director, Emily Carr University of Art + Design graduate</span></a></li>
-        <li><a href="/reel"><span>Watch the reel</span><span>Selected work 2018 — 2023, in under a minute</span></a></li>
-        <li><a href="mailto:${site.email}"><span>Let’s work together</span><span>Always accepting new art direction opportunities</span></a></li>
-      </ul>
-    </div>
-  </section>
   <p class="more"><a class="btn" href="/work">Explore all work</a></p>
   <section class="grid" aria-label="All work">
     ${projects.map(card).join('\n    ')}
