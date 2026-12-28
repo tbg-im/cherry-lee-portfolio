@@ -30,7 +30,7 @@ function head({ title, description, pathName, body = '' }) {
 <meta name="theme-color" content="#fbf9f1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital@0;1&family=Geist:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <script src="/site.js" defer></script>
 </head>
@@ -167,7 +167,7 @@ ${nav('/work')}
   <article class="brief">
     <h1 class="display brief__t">${p.heading ? `<span class="sr">${p.title}, </span>${p.heading}` : p.title}<span class="brief__y">${p.year.includes('—') ? p.year : `— ${p.year}`}</span></h1>
     <div class="brief__copy">
-      <h2 class="display">${p.standfirst}</h2>
+      <h2 class="brief__s">${p.standfirst}</h2>
       ${p.body.map((b) => `<p>${b}</p>`).join('\n      ')}
       <p class="brief__d">${p.disciplines.join(', ')}</p>
     </div>
