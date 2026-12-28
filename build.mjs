@@ -71,7 +71,7 @@ function home() {
     <span class="card__t">${p.title}</span>
     <span class="card__s">${sub(p)}</span>
   </a>`).join('\n  ');
-  return `${head({ title: `${site.name} — ${site.role}, ${site.place}`, description: site.intro, pathName: '/', body: 'home' })}
+  return `${head({ title: `${site.name} — ${site.role}, ${site.place}`, description: site.intro, pathName: '/', body: 'home over' })}
 ${nav('/')}
 <section class="hero">
   <div class="hero__media" aria-hidden="true">${slides}</div>
@@ -132,30 +132,50 @@ ${footer()}`;
 }
 
 // ---------- Project ----------
+// Opening photo, title and text, then the blocks listed in the project's `layout`.
+function block(b, p) {
+  const shot = (n, sizes) => {
+    const alt = `${strip(p.title)} — image ${n + 1} of ${p.count}`;
+    const pos = b.pos?.[n] ? ` style="object-position:${b.pos[n]}"` : '';
+    return `<figure>${img(`${p.src}-${pad(n)}`, { sizes, alt }).replace('<img', `<img${pos}`)}</figure>`;
+  };
+  const ar = `--ar:${b.ar}`;
+  if (b.kind === 'video') {
+    return `<div class="show show--video" style="${ar}" data-reveal><video controls playsinline preload="none"${b.loop ? ' loop' : ''} poster="/video/${b.file}-poster.jpg" aria-label="${b.label}"><source src="/video/${b.file}.mp4" type="video/mp4"></video></div>`;
+  }
+  if (b.kind === 'mosaic') {
+    return `<div class="show show--mosaic" data-reveal>${b.images.map((n) => shot(n, '(min-width: 800px) 42vw, 84vw')).join('')}</div>`;
+  }
+  const n = b.per || b.images.length;
+  if (b.kind === 'carousel') {
+    return `<div class="show show--carousel" style="${ar};--n:${n}" role="group" aria-label="${strip(p.title)} image carousel" data-reveal>
+      <div class="track" tabindex="0">${b.images.map((k) => shot(k, `(min-width: 800px) ${Math.round(84 / n)}vw, 84vw`)).join('')}</div>
+      <button type="button" class="arrow arrow--prev" aria-label="Previous images">←</button><button type="button" class="arrow arrow--next" aria-label="Next images">→</button>
+    </div>`;
+  }
+  return `<div class="show show--row${n === 4 ? ' show--four' : ''}${b.wide ? ' show--wide' : ''}" style="${ar};--n:${n}" data-reveal>${b.images.map((k) => shot(k, `(min-width: 800px) ${Math.round(84 / n)}vw, 84vw`)).join('')}</div>`;
+}
+
 function project(p, i) {
   const prev = projects[i - 1];
   const next = projects[i + 1];
-  const names = Array.from({ length: p.count }, (_, k) => `${p.src}-${pad(k)}`);
-  return `${head({ title: `${strip(p.title)} — ${site.name}`, description: strip(p.standfirst), pathName: `/work/${p.slug}`, body: 'sheet' })}
+  return `${head({ title: `${strip(p.title)} — ${site.name}`, description: strip(p.standfirst), pathName: `/work/${p.slug}`, body: 'project over' })}
 ${nav('/work')}
-<main id="content" class="page">
-  <div class="sheet__bar"><p><span>${p.title}</span> <span class="muted">${pad(i + 1, 3)}</span></p><a href="/work">← All work</a></div>
-  <div class="strip" tabindex="0" aria-label="Project images, scroll sideways">
-    ${names.map((n, k) => `<figure>${img(n, { sizes: `${Math.round(Math.min(90, 52 * meta[n].ar))}vw`, eager: k < 3, alt: `${strip(p.title)} — image ${k + 1} of ${p.count}` })}</figure>`).join('')}
-  </div>
-  <article class="story">
-    <header class="story__sum">
-      <h1 class="display">${p.standfirst}</h1>
-      <p class="muted">${p.subtitle}, ${p.year}</p>
-    </header>
-    <div class="story__copy">
+<section class="hero">
+  <div class="hero__still"${p.hero ? ` style="--pos:${p.hero}"` : ''}>${img(`${p.src}-00`, { eager: true, alt: `${strip(p.title)} — image 1 of ${p.count}` })}</div>
+</section>
+<main id="content">
+  <article class="brief">
+    <h1 class="display brief__t">${p.heading ? `<span class="sr">${p.title}, </span>${p.heading}` : p.title}<span class="brief__y">${p.year.includes('—') ? p.year : `— ${p.year}`}</span></h1>
+    <div class="brief__copy">
+      <h2 class="display">${p.standfirst}</h2>
       ${p.body.map((b) => `<p>${b}</p>`).join('\n      ')}
-      <dl class="cred">
-        ${p.disciplines.map((d, k) => `<div><dt>${k === 0 ? 'Disciplines' : ''}</dt><dd>${d}</dd></div>`).join('')}
-        <div class="cred__gap"><dt>Year</dt><dd>${p.year}</dd></div>
-      </dl>
+      <p class="brief__d">${p.disciplines.join(', ')}</p>
     </div>
   </article>
+  <section class="gallery" aria-label="Project images">
+    ${p.layout.map((b) => block(b, p)).join('\n    ')}
+  </section>
   <nav class="pager" aria-label="More projects">
     ${prev ? `<a href="/work/${prev.slug}"><span class="muted">Previous</span>${prev.title}</a>` : '<span></span>'}
     ${next ? `<a href="/work/${next.slug}"><span class="muted">Next</span>${next.title}</a>` : '<span></span>'}

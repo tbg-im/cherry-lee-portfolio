@@ -18,7 +18,15 @@ export const about = {
   ],
 };
 
-// `images` are source basenames in order; `cover` is the homepage image.
+// `cover` is the homepage image. `hero` positions the full-screen opening photo (image 0).
+// `layout` is the page below the text, top to bottom, following cherryleedesign.com. Numbers are image
+// indexes (`${src}-NN`); `ar` is the crop; `pos` moves the crop. Block kinds:
+//   row       images side by side (one image = full width)
+//   mosaic    tall image, large image, then two stacked
+//   carousel  sideways, `per` images at a time on desktop, one on phones
+//   video     a file in public/video with a matching -poster.jpg
+const stack = (ar, images, pos = {}) => images.map((n) => ({ kind: 'row', ar, wide: true, images: [n], pos }));
+
 export const projects = [
   {
     slug: 'monos',
@@ -33,7 +41,14 @@ export const projects = [
       'Inspired by the serene vistas of America’s vast desertscape, the latest limited edition colourway evokes the stellar hues and rich textures of the sun-drenched land.',
     ],
     disciplines: ['Creative Direction', 'Typography', 'Visual Identity', 'Campaign Creative'],
+    heading: 'Sage Green',
     count: 14,
+    layout: [
+      { kind: 'carousel', per: 4, ar: '3/4', images: [1, 2, 3, 4, 5] },
+      { kind: 'mosaic', images: [9, 6, 7, 8] },
+      { kind: 'video', file: 'monos-film', ar: '16/9', loop: true, label: 'Monos Sage Green campaign film' },
+      { kind: 'row', ar: '294/507', images: [10, 11, 12, 13] },
+    ],
   },
   {
     slug: 'vitruvi',
@@ -49,6 +64,15 @@ export const projects = [
     ],
     disciplines: ['Creative Direction', 'Typography', 'Visual Identity', 'Campaign Creative', 'Template Design'],
     count: 15,
+    layout: [
+      { kind: 'row', ar: '595/618', images: [1, 2] },
+      { kind: 'carousel', per: 4, ar: '3/4', images: [3, 4, 5, 6, 7] },
+      { kind: 'video', file: 'vitruvi-film', ar: '16/9', loop: true, label: 'Vitruvi brand film' },
+      { kind: 'row', ar: '3/2', images: [8, 9] },
+      { kind: 'video', file: 'vitruvi-emails', ar: '1904/1080', label: 'Vitruvi email designs scrolling' },
+      { kind: 'row', ar: '1210/655', images: [10] },
+      { kind: 'row', ar: '292/396', images: [12, 13, 14, 11] },
+    ],
   },
   {
     slug: 'natural-habitat',
@@ -65,7 +89,17 @@ export const projects = [
       'Take a look at the Instagram page: <a href="https://www.instagram.com/ournaturalhabitat/" target="_blank" rel="noopener">@ournaturalhabitat</a>',
     ],
     disciplines: ['Brand Identity', 'Editorial Design', 'Creative Direction'],
+    hero: '50% 66%',
     count: 20,
+    layout: [
+      { kind: 'row', ar: '1210/499', images: [1] },
+      { kind: 'row', ar: '597/628', images: [2, 4], pos: { 2: '49% 67%' } },
+      { kind: 'row', ar: '1210/628', images: [5] },
+      { kind: 'row', ar: '597/800', images: [3, 6] },
+      { kind: 'carousel', per: 1, ar: '3/2', images: [7, 8, 9, 10, 11, 12] },
+      { kind: 'carousel', per: 3, ar: '1/1', images: [13, 14, 15, 16, 17, 18] },
+      { kind: 'row', ar: '1210/729', images: [19] },
+    ],
   },
   {
     slug: 'modern-classics',
@@ -81,6 +115,7 @@ export const projects = [
     ],
     disciplines: ['Graphic Design', 'Creative Direction', 'Art Direction', 'Print Design'],
     count: 5,
+    layout: stack('16/9', [1, 2, 3, 4]),
   },
   {
     slug: 'music-poster-series',
@@ -96,6 +131,7 @@ export const projects = [
     ],
     disciplines: ['Graphic Design', 'Information Design', 'Typography', 'Art Direction'],
     count: 3,
+    layout: stack('16/9', [1, 2], { 1: '46% 50%', 2: '45% 50%' }),
   },
   {
     slug: 'tck-convenient',
@@ -111,7 +147,9 @@ export const projects = [
       'The products in T.C.K Convenient become a medium to unfold personal stories of third culture experience, ingredients and flavours from one’s childhood, culture, travels and influences from other flavours and tastes as people travel and move around the world — reflecting the third culture lifestyle.',
     ],
     disciplines: ['Branding', 'Packaging', 'Typography', 'Art Direction', 'Exhibition Design'],
+    hero: '48% 75%',
     count: 5,
+    layout: stack('16/9', [1, 2, 3, 4]),
   },
   {
     slug: 'alcoholic-type',
@@ -127,6 +165,7 @@ export const projects = [
     ],
     disciplines: ['Typography', 'Exhibition Design', 'Print', 'Creative Direction'],
     count: 6,
+    layout: stack('16/9', [1, 2, 3, 4, 5]),
   },
   {
     slug: 'lyric-posters',
@@ -141,5 +180,6 @@ export const projects = [
     ],
     disciplines: ['Graphic Design', 'Layout Design', 'Poster Design'],
     count: 5,
+    layout: [...stack('4/3', [1, 2]), { kind: 'row', ar: '1/1', wide: true, images: [3, 4] }],
   },
 ];

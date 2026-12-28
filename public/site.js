@@ -210,27 +210,17 @@ if (tool) {
   set(views.some((s) => s.dataset.view === saved) ? saved : 'index');
 }
 
-// Project strip: drag to scroll with a mouse, and wheel scrolls sideways
-const strip = document.querySelector('.strip');
-if (strip) {
-  let down = false, startX = 0, startLeft = 0, moved = false;
-  strip.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    down = true; moved = false; startX = e.clientX; startLeft = strip.scrollLeft;
-  });
-  addEventListener('pointermove', (e) => {
-    if (!down) return;
-    const dx = e.clientX - startX;
-    if (Math.abs(dx) > 3) { moved = true; strip.classList.add('is-drag'); }
-    strip.scrollLeft = startLeft - dx;
-  });
-  addEventListener('pointerup', () => { down = false; strip.classList.remove('is-drag'); });
-  strip.addEventListener('wheel', (e) => {
-    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-    const max = strip.scrollWidth - strip.clientWidth;
-    const next = strip.scrollLeft + e.deltaY;
-    if ((e.deltaY > 0 && strip.scrollLeft >= max - 1) || (e.deltaY < 0 && strip.scrollLeft <= 0)) return;
-    e.preventDefault();
-    strip.scrollLeft = Math.max(0, Math.min(max, next));
-  }, { passive: false });
-}
+// Project carousels: arrows step one image and wrap round at either end
+document.querySelectorAll('.show--carousel').forEach((c) => {
+  const track = c.querySelector('.track');
+  const go = (dir) => {
+    const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+    const max = track.scrollWidth - track.clientWidth;
+    let left = track.scrollLeft + dir * step;
+    if (dir > 0 && track.scrollLeft >= max - 2) left = 0;
+    if (dir < 0 && track.scrollLeft <= 2) left = max;
+    track.scrollTo({ left, behavior: reduced ? 'auto' : 'smooth' });
+  };
+  c.querySelector('.arrow--prev').addEventListener('click', () => go(-1));
+  c.querySelector('.arrow--next').addEventListener('click', () => go(1));
+});
