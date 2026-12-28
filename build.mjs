@@ -128,9 +128,33 @@ ${footer()}`;
 }
 
 // ---------- Project ----------
+// Placeholders for material still to come (see `todo` in content.mjs).
+const text = (v) => (v?.todo ? `<span class="todo">${v.todo}</span>` : v);
+const plain = (v) => strip(v?.todo || v);
+
+// The text at the top of every project page, so art direction and design projects read the same way:
+// title and one-line summary, a labelled list, then a labelled story whose first paragraph is larger.
+function brief({ title, meta: line, summary, listLabel, list, storyLabel, story }) {
+  const [lead, ...rest] = story;
+  return `<article class="brief">
+    <h1 class="display brief__t">${title}<span class="brief__y">${line}</span></h1>
+    <div class="brief__top">
+      <p class="brief__s">${summary}</p>
+      <h2 class="label">${listLabel}</h2>
+      <p class="brief__d">${list}</p>
+    </div>
+    <h2 class="label brief__l">${storyLabel}</h2>
+    <div class="brief__copy">
+      <p class="display brief__lead">${lead}</p>
+      ${rest.map((b) => `<p>${b}</p>`).join('\n      ')}
+    </div>
+  </article>`;
+}
+
 // Opening photo, title and text, then the blocks listed in the project's `layout`.
 function block(b, p) {
   const shot = (n, sizes) => {
+    if (n.todo) return `<figure class="slot"><span>${n.todo}</span></figure>`;
     const alt = `${strip(p.title)} — image ${n + 1} of ${p.count}`;
     const pos = b.pos?.[n] ? ` style="object-position:${b.pos[n]}"` : '';
     return `<figure>${img(`${p.src}-${pad(n)}`, { sizes, alt }).replace('<img', `<img${pos}`)}</figure>`;
@@ -161,14 +185,15 @@ ${nav('/work')}
   <div class="hero__still"${p.hero ? ` style="--pos:${p.hero}"` : ''}>${img(`${p.src}-00`, { eager: true, alt: `${strip(p.title)} — image 1 of ${p.count}` })}</div>
 </section>
 <main id="content">
-  <article class="brief">
-    <h1 class="display brief__t">${p.heading ? `<span class="sr">${p.title}, </span>${p.heading}` : p.title}<span class="brief__y">${p.year.includes('—') ? p.year : `— ${p.year}`}</span></h1>
-    <div class="brief__copy">
-      <h2 class="brief__s">${p.standfirst}</h2>
-      ${p.body.map((b) => `<p>${b}</p>`).join('\n      ')}
-      <p class="brief__d">${p.disciplines.join(', ')}</p>
-    </div>
-  </article>
+  ${brief({
+    title: p.heading || p.title,
+    meta: p.heading ? `${p.title}, ${p.year}` : sub(p),
+    summary: p.standfirst,
+    listLabel: 'Disciplines',
+    list: p.disciplines.join(', '),
+    storyLabel: 'The project',
+    story: p.body,
+  })}
   <section class="gallery" aria-label="Project images">
     ${p.layout.map((b) => block(b, p)).join('\n    ')}
   </section>
@@ -180,50 +205,51 @@ ${nav('/work')}
 ${footer()}`;
 }
 
-// ---------- Monos campaign (mockup) ----------
-// Title and role, the idea, deck beside final shot, campaign images, design work, credits.
+// ---------- Monos campaign ----------
+// For campaigns Cherry art directed: the shared text, then deck beside final shot, photos, design work, credits.
 function campaign(c) {
-  const text = (v) => (v.todo ? `<span class="todo">${v.todo}</span>` : v);
-  const slot = (t, ar) => `<div class="slot" style="aspect-ratio:${ar}"><span>${t}</span></div>`;
-  const pic = (n, sizes) => img(`${c.src}-${pad(n)}`, { sizes, alt: `${c.client} ${c.title} — image ${n + 1} of ${c.count}` });
-  const deckAr = 16 / 9;
-  const blocks = (list) => list.map((b) => (b.kind === 'todo' ? slot(b.text, b.ar) : block(b, c))).join('\n    ');
-  return `${head({ title: `${c.client} ${c.title} — ${site.name}`, description: c.summary, pathName: `/work/${c.slug}`, body: 'project over case' }).replace('<title>', '<meta name="robots" content="noindex">\n<title>')}
+  const name = `${c.client} ${plain(c.title)}`;
+  const p = { ...c, title: name };
+  const frame = (v, ar, sizes) => (v.todo
+    ? `<div class="slot" style="aspect-ratio:${ar}"><span>${v.todo}</span></div>`
+    : `<div class="case__ph" style="aspect-ratio:${ar}">${img(`${c.src}-${pad(v)}`, { sizes, alt: `${name} — image ${v + 1} of ${c.count}` })}</div>`);
+  const blocks = (list) => list.map((b) => block(b, p)).join('\n    ');
+  const hero = c.hero?.todo
+    ? `<div class="hero__still hero__still--todo"><span>${c.hero.todo}</span></div>`
+    : `<div class="hero__still"${c.hero ? ` style="--pos:${c.hero}"` : ''}>${img(`${c.src}-00`, { eager: true, alt: `${name} — image 1 of ${c.count}` })}</div>`;
+  return `${head({ title: `${name} — ${site.name}`, description: plain(c.summary), pathName: `/work/${c.slug}`, body: 'project over' }).replace('<title>', '<meta name="robots" content="noindex">\n<title>')}
 ${nav('/work')}
 <section class="hero">
-  <div class="hero__still">${img(`${c.src}-00`, { eager: true, alt: `${c.client} ${c.title} — image 1 of ${c.count}` })}</div>
+  ${hero}
 </section>
 <main id="content">
-  <article class="brief">
-    <h1 class="display brief__t">${c.title}<span class="brief__y">${c.client}, ${c.year}</span></h1>
-    <div class="brief__copy">
-      <p class="brief__s">${c.summary}</p>
-      <h2 class="case__h">Role</h2>
-      <p class="case__role">${c.role.join(', ')}</p>
-    </div>
-  </article>
-  <section class="case__idea">
-    <h2 class="case__h">The idea</h2>
-    <p class="display">${c.idea}</p>
-  </section>
+  ${brief({
+    title: text(c.title),
+    meta: `${c.client}, ${text(c.year)}`,
+    summary: text(c.summary),
+    listLabel: 'Role',
+    list: Array.isArray(c.role) ? c.role.join(', ') : text(c.role),
+    storyLabel: 'The idea',
+    story: [text(c.idea)],
+  })}
   <section class="case__part" aria-labelledby="deck">
-    <h2 class="case__h" id="deck">From the deck to the final image</h2>
-    <div class="case__deck" style="grid-template-columns:${deckAr.toFixed(4)}fr ${c.deck.shotAr}fr" data-reveal>
-      <figure>${c.deck.page.todo ? slot(c.deck.page.todo, '16/9') : `<div class="case__ph" style="aspect-ratio:16/9">${pic(c.deck.page, '58vw')}</div>`}<figcaption>Deck</figcaption></figure>
-      <figure><div class="case__ph" style="aspect-ratio:${c.deck.shotAr}">${pic(c.deck.shot, '26vw')}</div><figcaption>Final</figcaption></figure>
+    <h2 class="label" id="deck">From the deck to the final image</h2>
+    <div class="case__deck" style="grid-template-columns:${(16 / 9).toFixed(4)}fr ${c.deck.shotAr}fr" data-reveal>
+      <figure>${frame(c.deck.page, '16/9', '58vw')}<figcaption>Deck</figcaption></figure>
+      <figure>${frame(c.deck.shot, c.deck.shotAr, '26vw')}<figcaption>Final</figcaption></figure>
     </div>
   </section>
   <section class="gallery" aria-label="Campaign images">
-    ${blocks(c.film)}
+    ${blocks(c.photos)}
   </section>
   <section class="case__part" aria-labelledby="design">
-    <h2 class="case__h" id="design">Design work</h2>
+    <h2 class="label" id="design">Design work</h2>
     <div class="gallery">
     ${blocks(c.design)}
     </div>
   </section>
   <section class="case__credits">
-    <h2 class="case__h">Credits</h2>
+    <h2 class="label">Credits</h2>
     <dl>${c.credits.map(([k, v]) => `<div><dt>${k}</dt><dd>${text(v)}</dd></div>`).join('')}</dl>
   </section>
 </main>

@@ -185,35 +185,36 @@ export const projects = [
   },
 ];
 
-// Monos campaigns, one page each at /work/monos-<slug>. MOCKUP: not linked from the site yet.
-// Wrap anything still to be supplied in todo('…'); it shows as a dashed placeholder.
+// Monos campaigns art directed by Cherry, one page each at /work/<slug>. Not linked from the site yet.
+// todo('…') marks anything still to be supplied and shows as a dashed placeholder. To fill a page in, add
+// `src` (image name prefix) and `count`, then replace each todo: text with text, images with image numbers.
 export const todo = (text) => ({ todo: text });
 
+const emptyCampaign = {
+  client: 'Monos',
+  title: todo('Campaign title'),
+  year: todo('Year'),
+  hero: todo('Opening photo'),
+  summary: todo('One sentence on what the campaign was for.'),
+  role: todo('Your exact role: art direction, layout, typography, on set'),
+  idea: todo('The idea, in two or three sentences. What the campaign set out to say, where the inspiration came from, and how it shaped the images.'),
+  deck: { page: todo('Art direction deck page'), shot: todo('Finished shot'), shotAr: 0.8 },
+  photos: [
+    { kind: 'mosaic', images: [todo('Photo'), todo('Photo'), todo('Photo'), todo('Photo')] },
+    { kind: 'row', ar: '16/9', images: [todo('Film')] },
+  ],
+  design: [
+    { kind: 'row', ar: '294/507', images: [todo('Ad or story'), todo('Ad or story'), todo('Email'), todo('Email')] },
+    { kind: 'row', ar: '16/9', images: [todo('Web page, sign or packaging')] },
+  ],
+  credits: [
+    ['Photographer', todo('Name')],
+    ['Stylist', todo('Name')],
+    ['Team', todo('Names and roles')],
+  ],
+};
+
 export const campaigns = [
-  {
-    slug: 'monos-sage-green',
-    src: 'monos',
-    client: 'Monos',
-    title: 'Sage Green',
-    year: '2023',
-    summary: 'A campaign to launch Sage Green, a limited edition colour for Monos’ core luggage line.',
-    role: ['Art direction', 'Layout', 'Typography', 'On set'],
-    idea: 'The campaign explores the inspiration behind sage green, using storytelling to give it its own spotlight and make it feel more special than the core colourways. It draws on the serene vistas of America’s vast desertscape, with the stellar hues and rich textures of the sun-drenched land.',
-    deck: { page: todo('Art direction deck page'), shot: 6, shotAr: 0.8 },
-    film: [
-      { kind: 'mosaic', images: [9, 7, 3, 8] },
-      { kind: 'video', file: 'monos-film', ar: '16/9', loop: true, label: 'Monos Sage Green campaign film' },
-    ],
-    design: [
-      { kind: 'row', ar: '294/507', images: [10, 11, 12, 13] },
-      { kind: 'row', ar: '3/4', images: [2, 4, 5] },
-      { kind: 'todo', ar: '16/9', text: 'Web page, ad, sign or packaging' },
-    ],
-    credits: [
-      ['Photographer', todo('Name')],
-      ['Stylist', todo('Name')],
-      ['Team', todo('Names and roles')],
-    ],
-    count: 14,
-  },
+  { ...emptyCampaign, slug: 'monos-campaign-1' },
+  { ...emptyCampaign, slug: 'monos-campaign-2' },
 ];
