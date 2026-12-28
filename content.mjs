@@ -246,8 +246,8 @@ const emptyArtDirection = {
       { kind: 'row', ar: '16/9', images: [todo('Strongest final image')] },
       { kind: 'row', ar: '4/5', images: todos('Final image', 2) },
     ] },
-    { kind: 'pairs', id: 'deck', title: 'From the deck to the final image', pairs: [pair()] },
-    { kind: 'images', id: 'use', title: 'In use', blocks: [
+    { kind: 'pairs', id: 'deck', title: 'From concept to final image', pairs: [pair()] },
+    { kind: 'images', id: 'design', title: 'Campaign design', blocks: [
       { kind: 'row', ar: '16/9', images: [todo('Website, sign or store')] },
       { kind: 'row', ar: '4/5', images: [todo('Ad'), todo('Email'), todo('Social or packaging')] },
     ] },

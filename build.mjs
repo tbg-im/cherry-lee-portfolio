@@ -250,7 +250,7 @@ ${nav('/work')}
     summary: text(c.summary),
     story: [text(c.idea)],
     lead: c.team && role,
-    tags: c.team ? `Team: ${text(c.team)}` : role,
+    tags: c.team ? `Credits: ${text(c.team)}` : role,
   })}
   ${c.sections.map(section).join('\n  ')}
 </main>
