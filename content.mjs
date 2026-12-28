@@ -127,7 +127,7 @@ export const projects = [
     cover: 'home-04',
     standfirst: 'A visual response to the song ‘The Way You Look Tonight’.',
     body: [
-      'The project specifications were to analyse, dissect and pull apart the song and gather data that would be interesting to work with.',
+      'The project specifications were to analyze, dissect and pull apart the song and gather data that would be interesting to work with.',
       'Created two visual responses based on the two most popular versions of the song — Fred Astaire’s &amp; Frank Sinatra’s. Using old black and white photos associated with each version of the song as a base, I created a collage capturing information about each version of the song. The final outcome was a visual road map of all the data within the song.',
     ],
     disciplines: ['Graphic Design', 'Information Design', 'Typography', 'Art Direction'],

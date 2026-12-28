@@ -1,17 +1,23 @@
 // Static site generator: writes HTML into public/ from content.mjs.
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { site, about, projects } from './content.mjs';
 
 const OUT = path.resolve('public');
 const meta = JSON.parse(fs.readFileSync(path.join(OUT, 'img/meta.json'), 'utf8'));
+// Images are cached for a year, so the address carries a fingerprint that changes when the image does.
+const imgUrl = (file) => {
+  const hash = createHash('sha1').update(fs.readFileSync(path.join(OUT, `img/${file}.webp`))).digest('hex').slice(0, 8);
+  return `/img/${file}.webp?v=${hash}`;
+};
 const pad = (n, l = 2) => String(n).padStart(l, '0');
 const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
 
 function img(name, { sizes = '100vw', eager = false, alt = '' } = {}) {
   const m = meta[name];
   if (!m) throw new Error(`missing image ${name}`);
-  return `<img src="/img/${name}.webp" srcset="/img/${name}-sm.webp 1000w, /img/${name}.webp 2000w" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+  return `<img src="${imgUrl(name)}" srcset="${imgUrl(`${name}-sm`)} 1000w, ${imgUrl(name)} 2000w" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
 }
 
 const mark = `<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M29 22.5a11 11 0 1 0 0 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M36 20v23h10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
