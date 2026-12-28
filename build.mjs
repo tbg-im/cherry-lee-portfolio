@@ -40,7 +40,7 @@ function head({ title, description, pathName, body = '' }) {
 
 function nav(current) {
   const link = (href, label) => `<a href="${href}"${current === href ? ' aria-current="page"' : ''}>${label}</a>`;
-  return `<header class="top"><a class="top__home" href="/"${current === '/' ? ' aria-current="page"' : ''}>${site.name}</a><nav aria-label="Main">${link('/work', 'Work')}${link('/reel', 'Reel')}${link('/about', 'About')}</nav></header>`;
+  return `<header class="top"><a class="top__home" href="/"${current === '/' ? ' aria-current="page"' : ''}>${site.name}</a><nav aria-label="Main">${link('/work', 'Work')}${link('/about', 'About')}</nav></header>`;
 }
 
 function footer() {
@@ -126,7 +126,6 @@ ${nav('/work')}
 <div class="tool" role="group" aria-label="View">
   ${button('index', 'Spines view', true)}${button('grid', 'Grid view', false)}${button('board', 'Loose prints view', false)}
   <span class="tool__n">${pad(projects.length)}</span>
-  <a href="/reel">Reel</a>
 </div>
 ${footer()}`;
 }
@@ -184,65 +183,18 @@ ${nav('/work')}
 ${footer()}`;
 }
 
-// ---------- Reel ----------
-// A page of its own: a dark screening room with a custom player and chapter marks.
-function reel() {
-  const info = JSON.parse(fs.readFileSync(path.join(OUT, 'video/reel.json'), 'utf8'));
-  const secs = Math.round(info.duration);
-  const clock = `${Math.floor(secs / 60)}:${pad(secs % 60)}`;
-  return `${head({ title: `Reel — ${site.name}`, description: `Showreel: selected work by ${site.name}, 2018 — 2023.`, pathName: '/reel', body: 'cinema' })}
-<header class="cine__top"><a href="/">← ${site.name}</a><span>Showreel, 2018 — 2023</span><a href="/work">All work</a></header>
-<main id="content" class="cine">
-  <h1 class="sr">${site.name} — showreel</h1>
-  <div class="cine__stage">
-    <video class="cine__video" playsinline preload="auto" poster="/video/reel-poster.jpg" aria-label="Showreel of Cherry Lee’s selected work, with music">
-      <source src="/video/reel.mp4" type="video/mp4">
-    </video>
-    <button class="cine__start" type="button"><span class="cine__ring" aria-hidden="true"></span><span class="display">Play the reel</span><span class="cine__note">${secs} seconds, with sound</span></button>
-    <div class="cine__end" hidden>
-      <p class="display">Let’s work together</p>
-      <p class="cine__links"><button type="button" class="cine__again">Watch again</button><a href="/work">Explore all work</a><a href="mailto:${site.email}">Email Cherry</a></p>
-    </div>
-  </div>
-  <div class="cine__bar">
-    <button type="button" class="cine__play" aria-label="Play">Play</button>
-    <div class="cine__track" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="${secs}" aria-valuenow="0">
-      <span class="cine__fill"></span>
-      ${info.chapters.map((t) => `<i style="left:${((t / info.duration) * 100).toFixed(2)}%"></i>`).join('')}
-    </div>
-    <span class="cine__time"><b>0:00</b> / ${clock}</span>
-    <button type="button" class="cine__mute" aria-pressed="false">Sound on</button>
-    <button type="button" class="cine__full">Full screen</button>
-  </div>
-  <ol class="cine__chapters">
-    ${projects.map((p, i) => `<li><button type="button" data-t="${info.chapters[i]}"><span>${pad(i + 1)}</span>${p.title}</button></li>`).join('\n    ')}
-  </ol>
-</main>
-</body>
-</html>`;
-}
-
 // ---------- About ----------
+// Portrait beside the greeting and bio, following cherryleedesign.com/about.
 function aboutPage() {
-  return `${head({ title: `About — ${site.name}`, description: strip(about.paragraphs[0]), pathName: '/about', body: 'sheet' })}
+  return `${head({ title: `About — ${site.name}`, description: strip(about.paragraphs[0]), pathName: '/about', body: 'bio' })}
 ${nav('/about')}
-<main id="content" class="page">
-  <div class="sheet__bar"><p><span>About</span> <span class="muted">${site.place}</span></p><a href="/">← Home</a></div>
-  <article class="story story--about">
-    <figure class="about__ph" data-reveal>${img(about.portrait, { sizes: '(min-width: 800px) 30vw, 70vw', eager: true, alt: 'Portrait of Cherry Lee holding a coffee cup' })}</figure>
-    <header class="story__sum">
-      <h1 class="display">${about.title} An art director and coffee enthusiast based in Vancouver, Canada.</h1>
-      <p class="muted">${site.role}, ${site.place}</p>
-    </header>
-    <div class="story__copy">
-      ${about.paragraphs.map((b) => `<p>${b}</p>`).join('\n      ')}
-      <p><a class="btn" href="mailto:${site.email}">Let’s work together</a></p>
-      <dl class="cred">
-        <div><dt>Email</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
-        <div class="cred__gap"><dt>Elsewhere</dt><dd><a href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn</a></dd></div>
-      </dl>
-    </div>
-  </article>
+<main id="content" class="about">
+  <figure class="about__ph" data-reveal>${img(about.portrait, { sizes: '(min-width: 800px) 27vw, 84vw', eager: true, alt: 'Portrait of Cherry Lee holding a coffee cup' })}</figure>
+  <div class="about__copy">
+    <h1 class="display">${about.title}</h1>
+    ${about.paragraphs.map((b) => `<p>${b}</p>`).join('\n    ')}
+    <p class="about__cta"><a class="btn" href="mailto:${site.email}">Let’s work together</a></p>
+  </div>
 </main>
 ${footer()}`;
 }
@@ -255,9 +207,8 @@ const write = (file, html) => {
 
 write('index.html', home());
 write('work.html', work());
-write('reel.html', reel());
 write('about.html', aboutPage());
 projects.forEach((p, i) => write(`work/${p.slug}.html`, project(p, i)));
 fs.copyFileSync('src/styles.css', path.join(OUT, 'styles.css'));
 fs.copyFileSync('src/site.js', path.join(OUT, 'site.js'));
-console.log(`Built ${projects.length + 4} pages`);
+console.log(`Built ${projects.length + 3} pages`);

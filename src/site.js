@@ -38,69 +38,6 @@ if (slides.length > 1 && !reduced) {
   }, 4200);
 }
 
-// Reel: screening-room player
-const cine = document.querySelector('.cine');
-if (cine) {
-  const v = cine.querySelector('video');
-  const $ = (c) => cine.querySelector(c);
-  const play = $('.cine__play'), mute = $('.cine__mute'), track = $('.cine__track'), fill = $('.cine__fill');
-  const now = $('.cine__time b'), end = $('.cine__end'), marks = [...cine.querySelectorAll('.cine__chapters button')];
-  const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
-  const start = (at) => {
-    if (at != null) v.currentTime = at;
-    end.hidden = true;
-    document.body.classList.add('is-started');
-    v.play();
-  };
-  const toggle = () => (v.paused ? start(v.ended ? 0 : null) : v.pause());
-  $('.cine__start').addEventListener('click', () => start());
-  $('.cine__again').addEventListener('click', () => start(0));
-  play.addEventListener('click', toggle);
-  v.addEventListener('click', toggle);
-  mute.addEventListener('click', () => { v.muted = !v.muted; });
-  v.addEventListener('volumechange', () => { mute.textContent = v.muted ? 'Sound off' : 'Sound on'; mute.setAttribute('aria-pressed', String(v.muted)); });
-  const sync = () => { play.textContent = v.paused ? 'Play' : 'Pause'; play.setAttribute('aria-label', play.textContent); };
-  v.addEventListener('play', sync);
-  v.addEventListener('pause', sync);
-  v.addEventListener('ended', () => { end.hidden = false; });
-  const tick = () => {
-    const d = v.duration || 1;
-    fill.style.width = `${(v.currentTime / d) * 100}%`;
-    now.textContent = fmt(v.currentTime);
-    track.setAttribute('aria-valuenow', String(Math.round(v.currentTime)));
-    let on = -1;
-    marks.forEach((m, i) => { if (v.currentTime >= +m.dataset.t - 0.05) on = i; });
-    marks.forEach((m, i) => m.classList.toggle('is-on', i === on));
-    requestAnimationFrame(tick);
-  };
-  tick();
-  marks.forEach((m) => m.addEventListener('click', () => start(+m.dataset.t)));
-  // Scrub
-  let scrubbing = false;
-  const seek = (e) => {
-    const r = track.getBoundingClientRect();
-    v.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (v.duration || 0);
-    end.hidden = true;
-  };
-  track.addEventListener('pointerdown', (e) => { scrubbing = true; track.setPointerCapture(e.pointerId); document.body.classList.add('is-started'); seek(e); });
-  track.addEventListener('pointermove', (e) => { if (scrubbing) seek(e); });
-  track.addEventListener('pointerup', () => { scrubbing = false; });
-  track.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') v.currentTime = Math.min(v.duration, v.currentTime + 2);
-    if (e.key === 'ArrowLeft') v.currentTime = Math.max(0, v.currentTime - 2);
-  });
-  const full = $('.cine__full');
-  const stage = $('.cine__stage');
-  if (!stage.requestFullscreen) full.hidden = true;
-  full.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen()));
-  addEventListener('keydown', (e) => {
-    if (e.target.closest('button, a, [role=slider]')) return;
-    if (e.key === ' ') { e.preventDefault(); toggle(); }
-    if (e.key === 'm') v.muted = !v.muted;
-    if (e.key === 'f' && stage.requestFullscreen) full.click();
-  });
-}
-
 // Work: three views — type index, grid, loose prints
 const tool = document.querySelector('.tool');
 if (tool) {
