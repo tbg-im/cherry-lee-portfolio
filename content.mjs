@@ -19,11 +19,12 @@ export const about = {
 };
 
 // `cover` is the homepage image. `hero` positions the full-screen opening photo (image 0).
-// `layout` is the page below the text, top to bottom, following cherryleedesign.com. Numbers are image
+// `layout` is the page below the text, top to bottom, following cherryleedesign.com. Every screen size
+// keeps the same arrangement, scaled down. Numbers are image
 // indexes (`${src}-NN`); `ar` is the crop; `pos` moves the crop. Block kinds:
 //   row       images side by side (one image = full width)
 //   mosaic    tall image, large image, then two stacked
-//   carousel  sideways, `per` images at a time at full width, at least three on smaller windows and phones (`per: 1` stays one)
+//   carousel  sideways, `per` images at a time
 //   video     a file in public/video with a matching -poster.jpg
 const stack = (ar, images, pos = {}) => images.map((n) => ({ kind: 'row', ar, wide: true, images: [n], pos }));
 

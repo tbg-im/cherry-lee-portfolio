@@ -143,16 +143,16 @@ function block(b, p) {
     return `<div class="show show--video" style="${ar}" data-reveal><video controls playsinline preload="none"${b.loop ? ' loop' : ''} poster="/video/${b.file}-poster.jpg" aria-label="${b.label}"><source src="/video/${b.file}.mp4" type="video/mp4"></video></div>`;
   }
   if (b.kind === 'mosaic') {
-    return `<div class="show show--mosaic" data-reveal>${b.images.map((n) => shot(n, '(min-width: 800px) 42vw, 84vw')).join('')}</div>`;
+    return `<div class="show show--mosaic" data-reveal>${b.images.map((n) => shot(n, '42vw')).join('')}</div>`;
   }
   const n = b.per || b.images.length;
   if (b.kind === 'carousel') {
-    return `<div class="show show--carousel${n === 1 ? ' show--single' : ''}" style="${ar};--n:${n}" role="group" aria-label="${strip(p.title)} image carousel" data-reveal>
-      <div class="track" tabindex="0">${b.images.map((k) => shot(k, `(min-width: 1200px) ${Math.round(84 / n)}vw, ${n === 1 ? 84 : 28}vw`)).join('')}</div>
+    return `<div class="show show--carousel" style="${ar};--n:${n}" role="group" aria-label="${strip(p.title)} image carousel" data-reveal>
+      <div class="track" tabindex="0">${b.images.map((k) => shot(k, `${Math.round(84 / n)}vw`)).join('')}</div>
       <button type="button" class="arrow arrow--prev" aria-label="Previous images">←</button><button type="button" class="arrow arrow--next" aria-label="Next images">→</button>
     </div>`;
   }
-  return `<div class="show show--row${n === 4 ? ' show--four' : ''}${b.wide ? ' show--wide' : ''}" style="${ar};--n:${n}" data-reveal>${b.images.map((k) => shot(k, `(min-width: 800px) ${Math.round(84 / n)}vw, 84vw`)).join('')}</div>`;
+  return `<div class="show show--row${b.wide ? ' show--wide' : ''}" style="${ar};--n:${n}" data-reveal>${b.images.map((k) => shot(k, `${Math.round(84 / n)}vw`)).join('')}</div>`;
 }
 
 function project(p, i) {
