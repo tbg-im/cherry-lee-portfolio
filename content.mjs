@@ -196,6 +196,7 @@ export const projects = [
 //   images   blocks as in `layout` above; `title` is optional
 //   pairs    a deck page or sketch beside the finished shot
 //   notes    label and text rows
+//   aside    a small set of images with one line of text, for work that supports the project
 export const todo = (text) => ({ todo: text });
 const todos = (text, n) => Array.from({ length: n }, () => todo(text));
 const pair = () => ({ page: todo('Art direction deck page'), shot: todo('Finished shot'), shotAr: 0.8 });
@@ -261,6 +262,10 @@ const emptyArtDirection = {
     ] },
     { kind: 'images', blocks: [
       { kind: 'row', ar: '16/9', images: [todo('Film or closing image')] },
+    ] },
+    // Optional: leave out when there is no design work to show
+    { kind: 'aside', title: 'Design work', text: todo('One line on what you designed from these images'), blocks: [
+      { kind: 'row', ar: '4/5', images: [todo('Ad'), todo('Email'), todo('Web')] },
     ] },
     { kind: 'notes', title: 'Credits', rows: [
       ['Photographer', todo('Name')],
