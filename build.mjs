@@ -2,14 +2,17 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { site, about, projects, campaigns } from './content.mjs';
+import { site, about, projects as allProjects, campaigns, imgDir } from './content.mjs';
 
 const OUT = path.resolve('public');
+const projects = allProjects.filter((p) => !p.archived);
+const archived = allProjects.filter((p) => p.archived);
+const urlOf = (p) => `/${p.archived ? 'archive' : 'work'}/${p.slug}`;
 const meta = JSON.parse(fs.readFileSync(path.join(OUT, 'img/meta.json'), 'utf8'));
 // Images are cached for a year, so the address carries a fingerprint that changes when the image does.
 const imgUrl = (file) => {
-  const hash = createHash('sha1').update(fs.readFileSync(path.join(OUT, `img/${file}.webp`))).digest('hex').slice(0, 8);
-  return `/img/${file}.webp?v=${hash}`;
+  const hash = createHash('sha1').update(fs.readFileSync(path.join(OUT, `${imgDir(file)}/${file}.webp`))).digest('hex').slice(0, 8);
+  return `/${imgDir(file)}/${file}.webp?v=${hash}`;
 };
 const pad = (n, l = 2) => String(n).padStart(l, '0');
 const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
@@ -62,7 +65,7 @@ const sub = (p) => `${p.subtitle}, ${p.year}`;
 
 // Image with title and details below: the homepage grid and two of the Work views.
 function card(p, reveal = true, sizes = '(min-width: 800px) 22vw, 46vw') {
-  return `<a class="card" href="/work/${p.slug}"${reveal ? ' data-reveal' : ''} draggable="false">
+  return `<a class="card" href="${urlOf(p)}"${reveal ? ' data-reveal' : ''} draggable="false">
   <span class="card__ph">${img(p.cover, { sizes })}</span>
   <span class="card__t">${p.title}</span>
   <span class="card__s">${sub(p)}</span>
@@ -71,7 +74,7 @@ function card(p, reveal = true, sizes = '(min-width: 800px) 22vw, 46vw') {
 
 // ---------- Home ----------
 function home() {
-  const slides = ['monos-00', 'vitruvi-02', 'natural-habitat-00', 'lyric-posters-00', 'monos-01'].map((n, i) => `<div class="slide"${i === 0 ? ' data-on' : ''}>${img(n, { eager: i === 0 })}</div>`).join('');
+  const slides = ['monos-00', 'vitruvi-02', 'natural-habitat-00', 'monos-01'].map((n, i) => `<div class="slide"${i === 0 ? ' data-on' : ''}>${img(n, { eager: i === 0 })}</div>`).join('');
   return `${head({ title: `${site.name} — ${site.role}, ${site.place}`, description: site.intro, pathName: '/', body: 'home over' })}
 ${nav('/')}
 <section class="hero">
@@ -170,10 +173,10 @@ function block(b, p) {
   return `<div class="show show--row${b.wide ? ' show--wide' : ''}" style="${ar};--n:${n}" data-reveal>${b.images.map((k) => shot(k, `${Math.round(84 / n)}vw`)).join('')}</div>`;
 }
 
-function project(p, i) {
-  const prev = projects[i - 1];
-  const next = projects[i + 1];
-  return `${head({ title: `${strip(p.title)} — ${site.name}`, description: strip(p.standfirst), pathName: `/work/${p.slug}`, body: 'project over' })}
+function project(p, i, list) {
+  const prev = list[i - 1];
+  const next = list[i + 1];
+  return `${head({ title: `${strip(p.title)} — ${site.name}`, description: strip(p.standfirst), pathName: urlOf(p), body: 'project over' })}
 ${nav('/work')}
 <section class="hero">
   <div class="hero__still"${p.hero ? ` style="--pos:${p.hero}"` : ''}>${img(`${p.src}-00`, { eager: true, alt: `${strip(p.title)} — image 1 of ${p.count}` })}</div>
@@ -190,8 +193,8 @@ ${nav('/work')}
     ${p.layout.map((b) => block(b, p)).join('\n    ')}
   </section>
   <nav class="pager" aria-label="More projects">
-    ${prev ? `<a href="/work/${prev.slug}"><span class="muted">Previous</span>${prev.title}</a>` : '<span></span>'}
-    ${next ? `<a href="/work/${next.slug}"><span class="muted">Next</span>${next.title}</a>` : '<span></span>'}
+    ${prev ? `<a href="${urlOf(prev)}"><span class="muted">Previous</span>${prev.title}</a>` : '<span></span>'}
+    ${next ? `<a href="${urlOf(next)}"><span class="muted">Next</span>${next.title}</a>` : '<span></span>'}
   </nav>
 </main>
 ${footer()}`;
@@ -262,6 +265,20 @@ ${nav('/about')}
 ${footer()}`;
 }
 
+// ---------- Archive ----------
+// Projects taken off the public site. Everything under /archive needs the password (see middleware.js).
+function archivePage() {
+  return `${head({ title: `Archive — ${site.name}`, description: 'Private archive.', pathName: '/archive', body: 'archive' })}
+${nav('/archive')}
+<main id="content" class="archive__main">
+  <div class="archive__top"><h1 class="display">Archive</h1><a href="/archive/lock">Lock archive</a></div>
+  <section class="pairs" aria-label="Archived work">
+    ${archived.map((p) => card(p, true, '(min-width: 800px) 41vw, 45vw')).join('\n    ')}
+  </section>
+</main>
+${footer()}`;
+}
+
 const write = (file, html) => {
   const full = path.join(OUT, file);
   fs.mkdirSync(path.dirname(full), { recursive: true });
@@ -271,8 +288,9 @@ const write = (file, html) => {
 write('index.html', home());
 write('work.html', work());
 write('about.html', aboutPage());
-projects.forEach((p, i) => write(`work/${p.slug}.html`, project(p, i)));
+[projects, archived].forEach((list) => list.forEach((p, i) => write(`${urlOf(p)}.html`, project(p, i, list))));
+write('archive/index.html', archivePage());
 campaigns.forEach((c) => write(`work/${c.slug}.html`, campaign(c)));
 fs.copyFileSync('src/styles.css', path.join(OUT, 'styles.css'));
 fs.copyFileSync('src/site.js', path.join(OUT, 'site.js'));
-console.log(`Built ${projects.length + campaigns.length + 3} pages`);
+console.log(`Built ${allProjects.length + campaigns.length + 4} pages`);

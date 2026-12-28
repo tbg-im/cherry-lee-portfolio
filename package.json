@@ -6,7 +6,8 @@
   "scripts": {
     "images": "node images.mjs",
     "build": "node build.mjs",
-    "reel": "node reel.mjs"
+    "reel": "node reel.mjs",
+    "preview": "node preview.mjs"
   },
   "keywords": [],
   "author": "",

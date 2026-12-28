@@ -18,6 +18,8 @@ export const about = {
   ],
 };
 
+// `archived: true` takes a project off the public site; it moves, images included, to the password-protected
+// /archive (see middleware.js). Run `npm run images` and `npm run build` after changing it.
 // `cover` is the homepage image. `hero` positions the full-screen opening photo (image 0).
 // `layout` is the page below the text, top to bottom, following cherryleedesign.com. Every screen size
 // keeps the same arrangement, scaled down. Numbers are image
@@ -154,6 +156,7 @@ export const projects = [
   },
   {
     slug: 'alcoholic-type',
+    archived: true,
     src: 'alcoholic-type',
     title: 'Alcoholic Type',
     subtitle: 'Pop-Up Type Museum',
@@ -170,6 +173,7 @@ export const projects = [
   },
   {
     slug: 'lyric-posters',
+    archived: true,
     src: 'lyric-posters',
     title: 'Lyric &amp; Rhythm Posters',
     subtitle: 'Satellite of Love',
@@ -218,3 +222,7 @@ export const campaigns = [
   { ...emptyCampaign, slug: 'monos-campaign-1' },
   { ...emptyCampaign, slug: 'monos-campaign-2' },
 ];
+
+const archivedNames = projects.filter((p) => p.archived).flatMap((p) => [p.src, p.cover]);
+// Folder inside public/ for an image: archived projects keep theirs behind the password.
+export const imgDir = (name) => (archivedNames.some((a) => new RegExp(`^${a}(-\\d+)?(-sm)?$`).test(name)) ? 'archive/img' : 'img');

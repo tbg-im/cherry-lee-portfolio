@@ -12,7 +12,7 @@ import { renderAudio } from './audio.mjs';
 
 const SRC = path.resolve('source-images');
 const TMP = path.resolve('.reel');
-const OUT = path.resolve('public/video');
+const OUT = path.resolve('public/archive/video');
 fs.rmSync(TMP, { recursive: true, force: true });
 fs.mkdirSync(TMP, { recursive: true });
 fs.mkdirSync(OUT, { recursive: true });
