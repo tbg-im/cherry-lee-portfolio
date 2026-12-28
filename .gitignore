@@ -2,3 +2,6 @@ node_modules
 .reel
 .vercel
 .DS_Store
+
+# Empty campaign pages: built for local preview, kept off the live site until filled in
+public/work/monos-campaign-*.html
