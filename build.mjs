@@ -266,12 +266,12 @@ ${footer()}`;
 }
 
 // ---------- Archive ----------
-// Projects taken off the public site. Everything under /archive needs the password (see middleware.js).
+// Projects taken off the public site. Unlisted: nothing public links here (vercel.json adds noindex).
 function archivePage() {
-  return `${head({ title: `Archive — ${site.name}`, description: 'Private archive.', pathName: '/archive', body: 'archive' })}
+  return `${head({ title: `Archive — ${site.name}`, description: 'Archived work.', pathName: '/archive', body: 'archive' })}
 ${nav('/archive')}
 <main id="content" class="archive__main">
-  <div class="archive__top"><h1 class="display">Archive</h1><a href="/archive/lock">Lock archive</a></div>
+  <h1 class="display archive__top">Archive</h1>
   <section class="pairs" aria-label="Archived work">
     ${archived.map((p) => card(p, true, '(min-width: 800px) 41vw, 45vw')).join('\n    ')}
   </section>
