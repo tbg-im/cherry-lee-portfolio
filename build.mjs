@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { site, about, projects } from './content.mjs';
+import { site, about, projects, campaigns } from './content.mjs';
 
 const OUT = path.resolve('public');
 const meta = JSON.parse(fs.readFileSync(path.join(OUT, 'img/meta.json'), 'utf8'));
@@ -180,6 +180,56 @@ ${nav('/work')}
 ${footer()}`;
 }
 
+// ---------- Monos campaign (mockup) ----------
+// Title and role, the idea, deck beside final shot, campaign images, design work, credits.
+function campaign(c) {
+  const text = (v) => (v.todo ? `<span class="todo">${v.todo}</span>` : v);
+  const slot = (t, ar) => `<div class="slot" style="aspect-ratio:${ar}"><span>${t}</span></div>`;
+  const pic = (n, sizes) => img(`${c.src}-${pad(n)}`, { sizes, alt: `${c.client} ${c.title} — image ${n + 1} of ${c.count}` });
+  const deckAr = 16 / 9;
+  const blocks = (list) => list.map((b) => (b.kind === 'todo' ? slot(b.text, b.ar) : block(b, c))).join('\n    ');
+  return `${head({ title: `${c.client} ${c.title} — ${site.name}`, description: c.summary, pathName: `/work/${c.slug}`, body: 'project over case' }).replace('<title>', '<meta name="robots" content="noindex">\n<title>')}
+${nav('/work')}
+<section class="hero">
+  <div class="hero__still">${img(`${c.src}-00`, { eager: true, alt: `${c.client} ${c.title} — image 1 of ${c.count}` })}</div>
+</section>
+<main id="content">
+  <article class="brief">
+    <h1 class="display brief__t">${c.title}<span class="brief__y">${c.client}, ${c.year}</span></h1>
+    <div class="brief__copy">
+      <p class="brief__s">${c.summary}</p>
+      <h2 class="case__h">Role</h2>
+      <p class="case__role">${c.role.join(', ')}</p>
+    </div>
+  </article>
+  <section class="case__idea">
+    <h2 class="case__h">The idea</h2>
+    <p class="display">${c.idea}</p>
+  </section>
+  <section class="case__part" aria-labelledby="deck">
+    <h2 class="case__h" id="deck">From the deck to the final image</h2>
+    <div class="case__deck" style="grid-template-columns:${deckAr.toFixed(4)}fr ${c.deck.shotAr}fr" data-reveal>
+      <figure>${c.deck.page.todo ? slot(c.deck.page.todo, '16/9') : `<div class="case__ph" style="aspect-ratio:16/9">${pic(c.deck.page, '58vw')}</div>`}<figcaption>Deck</figcaption></figure>
+      <figure><div class="case__ph" style="aspect-ratio:${c.deck.shotAr}">${pic(c.deck.shot, '26vw')}</div><figcaption>Final</figcaption></figure>
+    </div>
+  </section>
+  <section class="gallery" aria-label="Campaign images">
+    ${blocks(c.film)}
+  </section>
+  <section class="case__part" aria-labelledby="design">
+    <h2 class="case__h" id="design">Design work</h2>
+    <div class="gallery">
+    ${blocks(c.design)}
+    </div>
+  </section>
+  <section class="case__credits">
+    <h2 class="case__h">Credits</h2>
+    <dl>${c.credits.map(([k, v]) => `<div><dt>${k}</dt><dd>${text(v)}</dd></div>`).join('')}</dl>
+  </section>
+</main>
+${footer()}`;
+}
+
 // ---------- About ----------
 // Portrait beside the greeting and bio, following cherryleedesign.com/about.
 function aboutPage() {
@@ -206,6 +256,7 @@ write('index.html', home());
 write('work.html', work());
 write('about.html', aboutPage());
 projects.forEach((p, i) => write(`work/${p.slug}.html`, project(p, i)));
+campaigns.forEach((c) => write(`work/${c.slug}.html`, campaign(c)));
 fs.copyFileSync('src/styles.css', path.join(OUT, 'styles.css'));
 fs.copyFileSync('src/site.js', path.join(OUT, 'site.js'));
-console.log(`Built ${projects.length + 3} pages`);
+console.log(`Built ${projects.length + campaigns.length + 3} pages`);

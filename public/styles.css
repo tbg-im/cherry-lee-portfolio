@@ -196,6 +196,25 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 .arrow--next { right: 14px; }
 .project .pager { max-width: none; margin: 0 var(--side); padding-left: 0; padding-right: 0; }
 
+/* ---------- Monos campaign page ---------- */
+.case__h { font-family: var(--sans); font-weight: 400; font-size: 14px; line-height: 1.5; color: #75552f; }
+.case .brief__s { margin-bottom: 1.5em; }
+.case__role { margin-top: 4px; }
+.case__idea, .case__credits { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3vw; padding: 0 var(--side) 7vw; }
+.case__idea .display { font-size: clamp(23px, 2vw, 34px); line-height: 1.4; text-wrap: pretty; }
+.case__part > .case__h { padding: 0 var(--side) 16px; }
+.case__deck { display: grid; gap: var(--gap); padding: 0 var(--side) clamp(40px, 6vw, 90px); }
+.case__deck figure { min-width: 0; }
+.case__deck figcaption { font-family: var(--sans); font-size: 13.5px; color: #666663; margin-top: 8px; }
+.case__ph { overflow: hidden; background: var(--ph); }
+.case__ph img { width: 100%; height: 100%; object-fit: cover; }
+.case__credits dl > div { display: grid; grid-template-columns: 9em 1fr; padding: 10px 0; border-top: 1px solid var(--line); }
+.case__credits dt { color: #666663; }
+/* Placeholders for material still to come */
+.slot { display: grid; place-items: center; padding: 8px; text-align: center; border: 1px dashed #b9a98a; background: #f4f0e3; }
+.slot span, .todo { font-family: var(--sans); font-size: 14px; line-height: 1.4; color: #75552f; }
+.todo { border-bottom: 1px dashed #b9a98a; }
+
 /* ---------- Footer ---------- */
 .foot { display: flex; justify-content: space-between; gap: var(--gutter); padding: 14px var(--gutter); border-top: 1px solid var(--line); font-size: 14px; color: var(--grey); }
 .foot nav { display: flex; gap: 16px; color: var(--ink); }
@@ -245,6 +264,10 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
   .brief__s { margin: 0 0 22px; }
   .brief__y { font-size: 18px; }
   .gallery { gap: 8px; }
+  .case__idea, .case__credits { display: block; padding-bottom: 56px; }
+  .case__h { margin-bottom: 8px; }
+  .case__part > .case__h { padding-bottom: 4px; }
+  .slot span { font-size: 12px; }
   .show--wide + .show--wide { margin-top: 0; }
   .arrow { width: 28px; height: 28px; font-size: 13px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.16); }
   .arrow--prev { left: -16px; }
