@@ -196,7 +196,7 @@ const emptyCampaign = {
   year: todo('Year'),
   hero: todo('Opening photo'),
   summary: todo('One sentence on what the campaign was for.'),
-  role: todo('Your exact role: art direction, layout, typography, on set'),
+  role: todo('art direction, layout, typography, on set'),
   idea: todo('The idea, in two or three sentences. What the campaign set out to say, where the inspiration came from, and how it shaped the images.'),
   deck: { page: todo('Art direction deck page'), shot: todo('Finished shot'), shotAr: 0.8 },
   photos: [

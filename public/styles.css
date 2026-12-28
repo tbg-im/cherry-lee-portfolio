@@ -81,7 +81,7 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 .card__t, .card__s { display: block; }
 .card__t { margin-top: 8px; }
 .card__s { margin-top: 3px; }
-.card__s, .index__s, .index__n, .tool__n, .pager .muted, .brief__y, .brief__s { font-family: var(--sans); font-weight: 300; }
+.card__s, .index__s, .index__n, .tool__n, .pager .muted, .brief__y { font-family: var(--sans); font-weight: 300; }
 .card__s, .index__s { font-weight: 400; }
 .card__s, .index__n, .pager .muted { color: #666663; } /* darker than --grey: the light weight reads fainter */
 .card__s { font-size: 12.5px; }
@@ -165,19 +165,17 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 .hero__still, .hero__still img { width: 100%; height: 100%; }
 .hero__still img { object-fit: cover; object-position: var(--pos, 50% 50%); }
 .project .hero::after { content: ''; position: absolute; inset: 0 0 auto; height: 120px; background: linear-gradient(rgba(0, 0, 0, 0.2), transparent); }
-.label { font-family: var(--sans); font-weight: 400; font-size: 14px; line-height: 1.5; color: #75552f; }
+.label, .brief__copy .brief__d { color: #8f6a3a; font-size: 17px; line-height: 1.5; }
+.label { font-family: var(--ui); font-weight: 400; }
 .brief { display: grid; grid-template-columns: 1fr 1fr; column-gap: 3vw; padding: 7vw var(--side); }
 .brief__t { font-size: clamp(36px, 3.45vw, 60px); line-height: 1.3; }
 .brief__y { display: block; font-size: 0.44em; line-height: 1.5; margin-top: 0.35em; }
-.brief__s { letter-spacing: -0.015em; font-size: clamp(21px, 1.8vw, 31px); line-height: 1.38; text-wrap: balance; margin: 0.5em 0 1.5em; }
-.brief__d { margin-top: 4px; font-size: 17px; line-height: 1.5; }
-.brief__l { margin-top: calc(6vw + 0.7em); }
-.brief__copy { margin-top: 6vw; font-size: clamp(18px, 1.35vw, 22px); line-height: 1.6; }
-.brief__lead { font-size: clamp(23px, 2vw, 34px); line-height: 1.4; text-wrap: pretty; }
-.brief__copy p + p { margin-top: 1em; }
-.brief__copy .brief__lead + p { margin-top: 1.5em; }
+.brief__copy { font-size: clamp(18px, 1.4vw, 23px); line-height: 1.55; }
+.brief__s { font-size: clamp(28px, 2.65vw, 46px); line-height: 1.3; text-wrap: pretty; margin: 0.18em 0 0.95em; }
+.brief__copy p + p { margin-top: 0.9em; }
 .brief__copy a { border-bottom: 1px solid currentColor; }
 .brief__copy a:hover { opacity: 0.55; }
+.brief__copy .brief__d { margin-top: clamp(48px, 5vw, 84px); }
 .gallery { padding: 0 var(--side) clamp(60px, 8vw, 120px); display: grid; gap: 18px; }
 .gallery figure { margin: 0; overflow: hidden; background: var(--ph); }
 .gallery figure img { width: 100%; height: 100%; object-fit: cover; }
@@ -212,10 +210,10 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 .case__credits dt { color: #666663; }
 /* Placeholders for material still to come */
 .slot, .gallery .slot { display: grid; place-items: center; padding: 8px; text-align: center; border: 1px dashed #b9a98a; background: #f4f0e3; }
-.slot span, .todo { font-family: var(--sans); font-size: 14px; line-height: 1.4; color: #75552f; }
+.slot span { font-family: var(--sans); font-size: 14px; line-height: 1.4; color: #75552f; }
 .hero__still--todo { display: grid; place-items: center; background: #6f6a5e; font-family: var(--sans); font-size: 14px; }
-h1 .todo, .brief__s .todo, .brief__y .todo, .brief__lead .todo { font: inherit; }
-.todo { border-bottom: 1px dashed #b9a98a; }
+.todo { font: inherit; }
+.todo { color: #8f6a3a; border-bottom: 1px dashed #b9a98a; }
 
 /* ---------- Footer ---------- */
 .foot { display: flex; justify-content: space-between; gap: var(--gutter); padding: 14px var(--gutter); border-top: 1px solid var(--line); font-size: 14px; color: var(--grey); }
@@ -263,10 +261,9 @@ h1 .todo, .brief__s .todo, .brief__y .todo, .brief__lead .todo { font: inherit; 
   .pager { padding: 24px var(--gutter) 70px; }
   .brief { display: block; padding: 62px var(--side) 56px; }
   .brief__t { margin-bottom: 30px; }
-  .brief__s { margin: 0 0 22px; }
+  .brief__s { margin: 0 0 24px; }
   .brief__y { font-size: 18px; }
-  .brief__l { margin: 44px 0 8px; }
-  .brief__copy { margin-top: 0; }
+  .brief__copy .brief__d { margin-top: 40px; }
   .gallery { gap: 8px; }
   .case__credits { display: block; padding-bottom: 56px; }
   .case__credits .label { margin-bottom: 8px; }

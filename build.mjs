@@ -133,20 +133,14 @@ const text = (v) => (v?.todo ? `<span class="todo">${v.todo}</span>` : v);
 const plain = (v) => strip(v?.todo || v);
 
 // The text at the top of every project page, so art direction and design projects read the same way:
-// title and one-line summary, a labelled list, then a labelled story whose first paragraph is larger.
-function brief({ title, meta: line, summary, listLabel, list, storyLabel, story }) {
-  const [lead, ...rest] = story;
+// title and year, a large opening line, the story, then a tan line with the role or disciplines.
+function brief({ title, meta: line, summary, story, tags }) {
   return `<article class="brief">
     <h1 class="display brief__t">${title}<span class="brief__y">${line}</span></h1>
-    <div class="brief__top">
-      <p class="brief__s">${summary}</p>
-      <h2 class="label">${listLabel}</h2>
-      <p class="brief__d">${list}</p>
-    </div>
-    <h2 class="label brief__l">${storyLabel}</h2>
     <div class="brief__copy">
-      <p class="display brief__lead">${lead}</p>
-      ${rest.map((b) => `<p>${b}</p>`).join('\n      ')}
+      <h2 class="display brief__s">${summary}</h2>
+      ${story.map((b) => `<p>${b}</p>`).join('\n      ')}
+      <p class="brief__d">${tags}</p>
     </div>
   </article>`;
 }
@@ -189,10 +183,8 @@ ${nav('/work')}
     title: p.heading || p.title,
     meta: p.heading ? `${p.title}, ${p.year}` : sub(p),
     summary: p.standfirst,
-    listLabel: 'Disciplines',
-    list: p.disciplines.join(', '),
-    storyLabel: 'The project',
     story: p.body,
+    tags: p.disciplines.join(', '),
   })}
   <section class="gallery" aria-label="Project images">
     ${p.layout.map((b) => block(b, p)).join('\n    ')}
@@ -227,10 +219,8 @@ ${nav('/work')}
     title: text(c.title),
     meta: `${c.client}, ${text(c.year)}`,
     summary: text(c.summary),
-    listLabel: 'Role',
-    list: Array.isArray(c.role) ? c.role.join(', ') : text(c.role),
-    storyLabel: 'The idea',
     story: [text(c.idea)],
+    tags: `Role: ${Array.isArray(c.role) ? c.role.join(', ') : text(c.role)}`,
   })}
   <section class="case__part" aria-labelledby="deck">
     <h2 class="label" id="deck">From the deck to the final image</h2>
