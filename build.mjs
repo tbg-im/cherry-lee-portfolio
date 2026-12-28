@@ -54,10 +54,10 @@ function footer() {
 
 const sub = (p) => `${p.subtitle}, ${p.year}`;
 
-// Small card used in the index grid and at the foot of the homepage.
-function card(p, reveal = true) {
+// Image with title and details below: the homepage grid and two of the Work views.
+function card(p, reveal = true, sizes = '(min-width: 800px) 22vw, 46vw') {
   return `<a class="card" href="/work/${p.slug}"${reveal ? ' data-reveal' : ''} draggable="false">
-  <span class="card__ph">${img(p.cover, { sizes: '(min-width: 800px) 22vw, 46vw' })}</span>
+  <span class="card__ph">${img(p.cover, { sizes })}</span>
   <span class="card__t">${p.title}</span>
   <span class="card__s">${sub(p)}</span>
 </a>`;
@@ -66,11 +66,6 @@ function card(p, reveal = true) {
 // ---------- Home ----------
 function home() {
   const slides = ['monos-00', 'vitruvi-02', 'natural-habitat-00', 'lyric-posters-00', 'monos-01'].map((n, i) => `<div class="slide"${i === 0 ? ' data-on' : ''}>${img(n, { eager: i === 0 })}</div>`).join('');
-  const scatter = projects.map((p, i) => `<a class="feat feat--${'abcd'[i % 4]}" href="/work/${p.slug}" data-reveal>
-    <span class="feat__ph">${img(p.cover, { sizes: '(min-width: 800px) 45vw, 80vw', alt: `${strip(p.title)} — ${strip(p.subtitle)}` })}</span>
-    <span class="card__t">${p.title}</span>
-    <span class="card__s">${sub(p)}</span>
-  </a>`).join('\n  ');
   return `${head({ title: `${site.name} — ${site.role}, ${site.place}`, description: site.intro, pathName: '/', body: 'home over' })}
 ${nav('/')}
 <section class="hero">
@@ -84,12 +79,8 @@ ${nav('/')}
   <section class="intro" data-reveal>
     <p class="display">${site.intro}</p>
   </section>
-  <section class="scatter" aria-label="Selected work">
-  ${scatter}
-  </section>
-  <p class="more"><a class="btn" href="/work">Explore all work</a></p>
-  <section class="grid" aria-label="All work">
-    ${projects.map(card).join('\n    ')}
+  <section class="pairs" aria-label="All work">
+    ${projects.map((p) => card(p, true, '(min-width: 800px) 41vw, 45vw')).join('\n    ')}
   </section>
 </main>
 ${footer()}`;
