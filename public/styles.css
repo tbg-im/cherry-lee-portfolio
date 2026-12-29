@@ -65,7 +65,7 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
    web licence is bought and the files are added; Inter Tight is the free stand-in. */
 .hero__name { position: absolute; inset: 0 var(--gutter); display: flex; flex-direction: column; justify-content: space-between; container-type: inline-size; font-family: 'PP Neue Montreal', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; }
 .hero__word { font-size: calc(100cqw / 5.26); line-height: 1; letter-spacing: -0.025em; text-transform: uppercase; margin: calc(var(--gutter) - 0.137em) 0 0 -0.036em; white-space: nowrap; }
-.hero__row { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 8px; border-top: 1px solid rgba(255, 255, 255, 0.35); padding: 1.5cqw 0 max(28px, 4cqw); font-size: clamp(11px, 0.6vw + 9.5px, 21px); line-height: 1.25; letter-spacing: -0.01em; }
+.hero__row { display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; border-top: 1px solid rgba(255, 255, 255, 0.35); padding: 1.5cqw 0 max(28px, 4cqw); font-size: clamp(11px, 0.6vw + 9.5px, 21px); line-height: 1.25; letter-spacing: -0.01em; }
 .hero__row a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 /* Three levels: the name, then the page links, then the small details */
 .hero__nav { display: flex; gap: 0.9em; padding-bottom: 0.4em; font-size: clamp(30px, 3.4vw, 60px); line-height: 1.15; letter-spacing: -0.025em; }

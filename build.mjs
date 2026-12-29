@@ -94,7 +94,7 @@ ${nav('/')}
     <div>
     <nav class="hero__nav" aria-label="Pages"><a href="/work">Work</a><a href="/about">About</a></nav>
     <ul class="hero__row">
-      ${site.heroRow.map((lines) => `<li>${lines.map((l) => (Array.isArray(l) ? `<a href="${l[1]}"${l[1].startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l[0]}</a>` : l)).join('<br>')}</li>`).join('\n      ')}
+      ${site.heroRow.map((l) => `<li>${Array.isArray(l) ? `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>` : l}</li>`).join('\n      ')}
     </ul>
     </div>
   </div>

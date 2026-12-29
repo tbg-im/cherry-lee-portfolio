@@ -5,12 +5,8 @@ export const site = {
   place: 'Vancouver, Canada',
   email: 'l.cherry97@gmail.com',
   linkedin: 'https://www.linkedin.com/in/cherry-l-75b2a1119/',
-  // The small row at the foot of the homepage photo. A line is text, or [text, link].
-  heroRow: [
-    ['Art Direction', '&amp; Design'],
-    ['Vancouver', 'Canada'],
-    ['Connect', ['LinkedIn', 'https://www.linkedin.com/in/cherry-l-75b2a1119/']],
-  ],
+  // The small row at the foot of the homepage photo: text, or [text, link]
+  heroRow: ['Art Direction &amp; Design', 'Vancouver, Canada', ['LinkedIn', 'https://www.linkedin.com/in/cherry-l-75b2a1119/']],
   intro: 'Hi, I’m Cherry Lee, an Art Director based in Vancouver, Canada.',
 };
 
