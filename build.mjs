@@ -38,7 +38,7 @@ function head({ title, description, pathName, body = '' }) {
 <meta name="theme-color" content="#fbf9f1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital@0;1&family=Geist:wght@300;400&family=Inter+Tight&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital@0;1&family=Geist:wght@300;400&family=Instrument+Serif:ital@0;1&family=League+Spartan:wght@900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <script src="/site.js" defer></script>
 </head>
@@ -83,25 +83,20 @@ function campaignCard(c, sizes) {
 
 // ---------- Home ----------
 function home() {
-  const slides = ['monos-00', 'vitruvi-02', 'natural-habitat-00', 'monos-01'].map((n, i) => `<div class="slide"${i === 0 ? ' data-on' : ''}>${img(n, { eager: i === 0 })}</div>`).join('');
+  const layer = (cls, image) => `<div class="hero__media" aria-hidden="true">${site.heroPhotos.map((n, i) => `<div class="${cls}"${i === 0 ? ' data-on' : ''}>${image(n, i)}</div>`).join('')}</div>`;
   return `${head({ title: `${site.name} — ${site.role}, ${site.place}`, description: site.intro, pathName: '/', body: 'home over' })}
 ${nav('/')}
 <section class="hero">
-  <div class="hero__media" aria-hidden="true">${slides}</div>
-  <div class="hero__scrim" aria-hidden="true"></div>
-  <div class="hero__name">
-    <p class="hero__word" aria-hidden="true">${site.name.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</p>
-    <nav class="hero__nav" aria-label="Pages"><a href="/work">Work</a><a href="/about">About</a></nav>
-    <ul class="hero__row">
-      ${site.heroRow.map((l) => `<li>${Array.isArray(l) ? `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>` : l}</li>`).join('\n      ')}
-    </ul>
+  ${layer('slide', (n, i) => img(n, { eager: i === 0 }))}
+  <div class="hero__name"><p class="hero__word" aria-hidden="true">${site.name.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</p></div>
+  ${layer('cutout', (n) => `<img src="${imgUrl(`${n}-cut`)}" width="${meta[n].w}" height="${meta[n].h}" alt="">`)}
+  <div class="hero__foot">
+    <p>${site.heroLine.map((l) => `<span>${l}</span>`).join(' ')}</p>
+    <nav aria-label="Pages"><a href="/work">Work</a><a href="/about">About</a></nav>
   </div>
 </section>
 <main id="content">
   <h1 class="sr">${site.name}</h1>
-  <section class="intro" data-reveal>
-    <p class="display">${site.intro}</p>
-  </section>
   <section class="pairs" aria-label="All work">
     ${[...campaigns.filter((c) => c.home).map((c) => campaignCard(c, '(min-width: 800px) 41vw, 45vw')), ...projects.map((p) => card(p, true, '(min-width: 800px) 41vw, 45vw', p.homeTitle, p.homeRole))].join('\n    ')}
   </section>

@@ -1,7 +1,8 @@
-// Header options to compare at http://localhost:4173/versions. Run after `node build.mjs`. Never deployed (.gitignore).
+// Header options, kept for reference (3b is the live homepage; needs the git tags header-serif and header-sans).
+// Compare at http://localhost:4173/versions. Run after `node build.mjs`. Never deployed (.gitignore).
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { projects, site } from '../content.mjs';
+import { projects } from '../content.mjs';
 
 const OUT = 'public/versions';
 fs.mkdirSync(OUT, { recursive: true });
@@ -21,7 +22,7 @@ fs.writeFileSync(`${OUT}/serif.css`, git('header-serif:public/styles.css'));
 fs.writeFileSync(`${OUT}/sans.css`, git('header-sans:public/styles.css') + `\n.home .hero { color: ${cream}; }\n`);
 const css = (html, name) => html.replace(/href="\/styles\.css[^"]*"/, `href="/versions/${name}.css"`);
 write('serif', css(git('header-serif:public/index.html'), 'serif'));
-const base = css(git('header-sans:public/index.html'), 'sans').replaceAll(site.intro, line);
+const base = css(git('header-sans:public/index.html'), 'sans').replaceAll('Hi, I’m Cherry Lee, an Art Director based in Vancouver, Canada.', line);
 write('sans', base
   .replace(/<ul class="hero__row">[\s\S]*?<\/ul>/, () => `<ul class="hero__row"><li>${line}</li></ul>`)
   .replace('</head>', () => `<style>${noIntro}\n@media (max-width: 480px) { .home .hero__row { font-size: 3.15vw; } }</style>\n</head>`));

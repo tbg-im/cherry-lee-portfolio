@@ -29,13 +29,16 @@ if (hero && bar) {
   onScroll();
 }
 const slides = document.querySelectorAll('.slide');
+const cutouts = document.querySelectorAll('.cutout'); // each photo's subject, in front of the name
 if (slides.length > 1 && !reduced) {
   let i = 0;
   setInterval(() => {
     slides[i].removeAttribute('data-on');
+    cutouts[i]?.removeAttribute('data-on');
     i = (i + 1) % slides.length;
     slides[i].setAttribute('data-on', '');
-  }, 4200);
+    cutouts[i]?.setAttribute('data-on', '');
+  }, 5000);
 }
 
 // Work: three views — type index, grid, loose prints

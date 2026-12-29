@@ -5,9 +5,12 @@ export const site = {
   place: 'Vancouver, Canada',
   email: 'l.cherry97@gmail.com',
   linkedin: 'https://www.linkedin.com/in/cherry-l-75b2a1119/',
-  // The small row at the foot of the homepage photo: text, or [text, link]
-  heroRow: ['Art Direction &amp; Design', 'Vancouver, Canada'],
-  intro: 'Hi, I’m Cherry Lee, an Art Director based in Vancouver, Canada.',
+  intro: 'A Graphic Designer and Art Director based in Vancouver, Canada.', // for search engines and link previews
+  // The same line on the homepage photo, on two lines
+  heroLine: ['A <em>Graphic Designer</em> and <em>Art Director</em>', 'based in Vancouver, Canada.'],
+  // The homepage photos. Each needs its subject cut out as public/img/<name>-cut.webp, the same size as the photo
+  // (versions/cutout.swift makes them), to stand in front of the name.
+  heroPhotos: ['monos-00', 'monos-07'],
 };
 
 export const about = {
@@ -245,7 +248,7 @@ const emptyCampaign = {
 // images in use. Leave out the last section when there is no design work to show.
 const emptyArtDirection = {
   ...blank,
-  home: true, // show at the top of the homepage grid
+  home: false, // true shows it at the top of the homepage grid: turn on once the project is filled in
   homeRole: 'Art Direction',
   cover: todo('Cover photo'), // an image name, like `cover` on the projects above
   title: todo('Project title'),
