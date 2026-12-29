@@ -30,6 +30,7 @@ export const about = {
 //   video     a file in public/video with a matching -poster.jpg
 const stack = (ar, images, pos = {}) => images.map((n) => ({ kind: 'row', ar, wide: true, images: [n], pos }));
 
+// homeRole is the main responsibility shown under the project on the homepage; homeTitle replaces the title there.
 export const projects = [
   {
     slug: 'monos',
@@ -37,6 +38,8 @@ export const projects = [
     title: 'Monos',
     subtitle: 'Sage Green',
     year: '2023',
+    homeTitle: 'Sage Green',
+    homeRole: 'Graphic Design',
     cover: 'home-00',
     standfirst: 'A new limited edition colour for Monos’ core luggage line.',
     body: [
@@ -59,6 +62,7 @@ export const projects = [
     title: 'Vitruvi',
     subtitle: 'Digital Design',
     year: '2020 — 2023',
+    homeRole: 'Digital Design',
     cover: 'home-01',
     standfirst: 'Vitruvi is a leading air care company that offers a range of high-quality and natural essential oils for use in personal care and home fragrance.',
     body: [
@@ -83,6 +87,7 @@ export const projects = [
     title: 'Natural Habitat',
     subtitle: 'Editorial Rebrand',
     year: '2021',
+    homeRole: 'Brand Identity',
     cover: 'home-02',
     standfirst: 'Natural Habitat is the editorial arm of home scenting company Vitruvi.',
     body: [
@@ -110,6 +115,7 @@ export const projects = [
     title: 'Modern Classics',
     subtitle: 'Theatre Posters',
     year: '2018',
+    homeRole: 'Graphic Design',
     cover: 'home-03',
     standfirst: 'Designing a series of posters for Arts Club Theatre in Vancouver.',
     body: [
@@ -126,6 +132,7 @@ export const projects = [
     title: 'Music Poster Series',
     subtitle: 'The Way You Look Tonight',
     year: '2018',
+    homeRole: 'Graphic Design',
     cover: 'home-04',
     standfirst: 'A visual response to the song ‘The Way You Look Tonight’.',
     body: [
@@ -142,6 +149,7 @@ export const projects = [
     title: 'T.C.K Convenient',
     subtitle: 'Thesis Project',
     year: '2020',
+    homeRole: 'Branding',
     cover: 'home-05',
     standfirst: 'A fictional convenience store that examines the lives of Third Culture Kids (T.C.K).',
     body: [
@@ -236,6 +244,7 @@ const emptyCampaign = {
 const emptyArtDirection = {
   ...blank,
   home: true, // show at the top of the homepage grid
+  homeRole: 'Art Direction',
   cover: todo('Cover photo'), // an image name, like `cover` on the projects above
   title: todo('Project title'),
   client: todo('Client'),

@@ -64,11 +64,11 @@ function footer() {
 const sub = (p) => `${p.subtitle}, ${p.year}`;
 
 // Image with title and details below: the homepage grid and two of the Work views.
-function card(p, reveal = true, sizes = '(min-width: 800px) 22vw, 46vw') {
+function card(p, reveal = true, sizes = '(min-width: 800px) 22vw, 46vw', title = p.title, line = sub(p)) {
   return `<a class="card" href="${urlOf(p)}"${reveal ? ' data-reveal' : ''} draggable="false">
   <span class="card__ph">${img(p.cover, { sizes })}</span>
-  <span class="card__t">${p.title}</span>
-  <span class="card__s">${sub(p)}</span>
+  <span class="card__t">${title}</span>
+  <span class="card__s">${line}</span>
 </a>`;
 }
 
@@ -78,7 +78,7 @@ function campaignCard(c, sizes) {
   return `<a class="card" href="/work/${c.slug}" data-reveal draggable="false">
   ${c.cover.todo ? `<span class="card__ph slot"><span>${c.cover.todo}</span></span>` : `<span class="card__ph">${img(c.cover, { sizes })}</span>`}
   <span class="card__t">${mark(c.title)}</span>
-  <span class="card__s">${mark(c.client)}, ${mark(c.year)}</span>
+  <span class="card__s">${c.homeRole}</span>
 </a>`;
 }
 
@@ -99,7 +99,7 @@ ${nav('/')}
     <p class="display">${site.intro}</p>
   </section>
   <section class="pairs" aria-label="All work">
-    ${[...campaigns.filter((c) => c.home).map((c) => campaignCard(c, '(min-width: 800px) 41vw, 45vw')), ...projects.map((p) => card(p, true, '(min-width: 800px) 41vw, 45vw'))].join('\n    ')}
+    ${[...campaigns.filter((c) => c.home).map((c) => campaignCard(c, '(min-width: 800px) 41vw, 45vw')), ...projects.map((p) => card(p, true, '(min-width: 800px) 41vw, 45vw', p.homeTitle, p.homeRole))].join('\n    ')}
   </section>
 </main>
 ${footer()}`;
