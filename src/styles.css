@@ -156,7 +156,7 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 }
 .about .hero__name { position: static; width: 100%; }
 .about .hero__word a { display: block; }
-.about__ph { position: relative; margin-top: -6vw; }
+.about__ph { position: relative; margin-top: -6vw; transform: rotate(-5deg); }
 .about__ph img { width: auto; height: max(150px, 31svh); border-radius: 2px; }
 .about__copy { max-width: 37em; margin: auto 0; padding-top: 0.8em; text-align: center; text-wrap: balance; }
 .about__copy p + p { margin-top: 0.75em; }
