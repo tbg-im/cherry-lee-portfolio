@@ -15,10 +15,12 @@ export const site = {
 
 export const about = {
   portrait: 'about-01', // about-00 is the earlier portrait with the coffee cup
+  // The first line is set larger and doubles as the page's search description
   paragraphs: [
-    'I’m an art director and coffee enthusiast based in Vancouver, Canada. I hold a Bachelor of Design with a major in Communication Design from <a href="https://www.ecuad.ca/" target="_blank" rel="noopener">Emily Carr University of Art + Design</a> and I am currently at <a href="https://ca.monos.com/pages/our-story" target="_blank" rel="noopener">Monos</a>.',
-    'I love working with brands to help bring the most important parts of their vision to life, whether that’s working with you from the ground up during the beginning stages of your project, or jumping in with your established brand to further develop your creative outputs. From printed collateral, digital design, branding, publications, websites &amp; marketing materials, I love working closely with people to make something beautiful and impactful.',
-    'I am always accepting new art direction opportunities. Let’s chat!',
+    'Art director and designer based in Vancouver, currently at <a href="https://ca.monos.com/pages/our-story" target="_blank" rel="noopener">Monos</a>.',
+    'I help brands bring the most important parts of their vision to life, whether we’re starting from the ground up or building on what’s already there. My work spans branding, print, publications, websites and marketing, and I love working closely with people (ideally over coffee) to make something beautiful and impactful.',
+    'Bachelor of Design in Communication Design, <a href="https://www.ecuad.ca/" target="_blank" rel="noopener">Emily Carr University of Art + Design</a>.',
+    `Always open to new art direction opportunities. <a href="mailto:${site.email}">Email me to say hi!</a>`,
   ],
 };
 

@@ -159,7 +159,8 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 .about__ph { position: relative; margin-top: -6vw; }
 .about__ph img { width: auto; height: max(150px, 31svh); border-radius: 2px; }
 .about__copy { max-width: 37em; margin: auto 0; padding-top: 0.8em; text-align: center; text-wrap: balance; }
-.about__copy p + p { margin-top: 0.6em; }
+.about__copy p + p { margin-top: 0.75em; }
+.about__copy p:first-child { font-size: 1.55em; line-height: 1.1; letter-spacing: -0.015em; }
 .about__copy a { border-bottom: 1px solid; font-style: italic; transition: opacity 0.2s; }
 .about__copy a:hover { opacity: 0.55; }
 
