@@ -87,9 +87,9 @@ ${small} { .v-key { display: none; } }`,
 versions['example-4-intro'] = {
   ...versions['example-4'],
   css: `${versions['example-4'].css}
-.v-list p { max-width: 21em; margin: 0 auto; text-wrap: balance; }
+.v-list p span { display: block; white-space: nowrap; }
 .intro { display: none; } .pairs { padding-top: clamp(60px, 8vw, 120px); }`,
-  html: versions['example-4'].html.replace(/<div class="v-list">[\s\S]*?<\/div>/, () => `<div class="v-list"><p>${site.intro.replace('Cherry Lee', '<em>Cherry Lee</em>').replace('Art Director', '<em>Art Director</em>')}</p></div>`),
+  html: versions['example-4'].html.replace(/<div class="v-list">[\s\S]*?<\/div>/, () => `<div class="v-list"><p><span>Hi, I’m an <em>Art Director</em></span> <span>based in Vancouver, Canada.</span></p></div>`),
 };
 
 const script = `<script>
