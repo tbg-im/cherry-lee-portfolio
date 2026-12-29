@@ -114,6 +114,20 @@ ${small} { .v-hello p { font-size: min(29px, 6.9vw); } }`,
   html: versions['example-3'].html.replace(lines(), () => lines('Graphic Designer', 'Art Director')),
 };
 
+// 3b with the page links under the name and the line on one row at the foot
+versions['example-3c'] = {
+  ...versions['example-3b'],
+  css: `${versions['example-3b'].css}
+.v-links { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); top: calc(var(--v-b, 20vw) + clamp(10px, 1.1vw, 20px)); display: flex; justify-content: space-between; font: italic 400 clamp(25px, 2.7vw, 50px)/1.08 'Instrument Serif', serif; letter-spacing: -.02em; }
+.v-hello { display: block; }
+.v-hello p { white-space: nowrap; font-size: clamp(12px, 4.1vw, 27px); }
+.v-hello p span { display: inline; }
+@media (min-width: 800px) { .v-hello p { font-size: clamp(27px, 2.7vw, 50px); } }
+/* On phones the photos move across so the heads clear the links */
+${small} { .v-layer img:nth-child(1) { object-position: 44% 50%; } .v-layer img:nth-child(2) { object-position: 40% 50%; } }`,
+  html: versions['example-3b'].html.replace(/<div class="v-hello">[\s\S]*?<\/div>/, () => `<nav class="v-links" aria-label="Pages">${work}${about}</nav><div class="v-hello">${lines('Graphic Designer', 'Art Director')}</div>`),
+};
+
 const script = `<script>
 (async () => {
   const el = document.querySelector('.v-name'), hero = document.querySelector('.hero');
@@ -124,6 +138,7 @@ const script = `<script>
     const lines = getComputedStyle(el.firstElementChild).display === 'block' ? [...el.children] : [el];
     for (const l of lines) { r.selectNodeContents(l); w = Math.max(w, r.getBoundingClientRect().width); }
     el.style.fontSize = 100 * el.clientWidth / (w + parseFloat(getComputedStyle(el).letterSpacing) * -1) + 'px';
+    hero.style.setProperty('--v-b', el.offsetTop + el.offsetHeight + 'px');
     hero.style.setProperty('--v-h', hero.clientHeight - el.offsetTop + 10 + 'px');
   };
   fit(); addEventListener('resize', fit);
@@ -145,7 +160,7 @@ for (const [id, v] of Object.entries(versions)) {
 
 // ---------- Side by side ----------
 // The serif version stays saved, at /versions/serif and as the git tag header-serif, but is not listed
-const cards = [['sans', 'Large sans serif: name over the photo'], ['example-2', 'Example 2: name along the bottom'], ['example-3', '3a: title behind the photo, original fonts'], ['example-3b', '3b: layout of 3a, fonts of 4a and 4b'], ['example-4', '4a: project names'], ['example-4-intro', '4b: short intro']];
+const cards = [['sans', 'Large sans serif: name over the photo'], ['example-2', 'Example 2: name along the bottom'], ['example-3', '3a: title behind the photo, original fonts'], ['example-3b', '3b: layout of 3a, fonts of 4a and 4b'], ['example-3c', '3c: links under the name, one line at the bottom'], ['example-4', '4a: project names'], ['example-4-intro', '4b: short intro']];
 fs.writeFileSync(`${OUT}/index.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Header versions</title><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex">
 <style>body{margin:0;padding:24px;background:#fff;color:#111;font:16px/1.4 system-ui}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:30px 24px;max-width:1700px;margin:auto}h2{font-size:17px;font-weight:600;margin:0 0 10px}h2 a{font-weight:400;margin-left:10px;color:#0a58ca}.r{display:grid;grid-template-columns:3.243fr 1fr;gap:10px}.f{position:relative;overflow:hidden;background:#ddd}.d{aspect-ratio:1440/900}.p{aspect-ratio:375/760}iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}</style>
 <main>${cards.map(([id, t]) => `<section><h2>${t}<a href="/versions/${id}">Open full size</a></h2><div class="r"><div class="f d"><iframe title="${t}, desktop" src="/versions/${id}" data-w="1440" data-h="900"></iframe></div><div class="f p"><iframe title="${t}, phone" src="/versions/${id}" data-w="375" data-h="760"></iframe></div></div></section>`).join('\n')}</main>
