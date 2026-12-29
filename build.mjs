@@ -23,7 +23,6 @@ function img(name, { sizes = '100vw', eager = false, alt = '' } = {}) {
   return `<img src="${imgUrl(name)}" srcset="${imgUrl(`${name}-sm`)} 1000w, ${imgUrl(name)} 2000w" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
 }
 
-const mark = `<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M29 22.5a11 11 0 1 0 0 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M36 20v23h10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 function head({ title, description, pathName, body = '' }) {
   return `<!doctype html>
@@ -39,7 +38,7 @@ function head({ title, description, pathName, body = '' }) {
 <meta name="theme-color" content="#fbf9f1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital@0;1&family=Geist:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=EB+Garamond:ital@0;1&family=Geist:wght@300;400&family=Inter+Tight&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <script src="/site.js" defer></script>
 </head>
@@ -90,8 +89,12 @@ ${nav('/')}
 <section class="hero">
   <div class="hero__media" aria-hidden="true">${slides}</div>
   <div class="hero__scrim" aria-hidden="true"></div>
-  <p class="hero__word" aria-hidden="true"><span>Cherry</span>${mark}<span>Lee</span></p>
-  <p class="hero__tag">An art director based in Vancouver, Canada.</p>
+  <div class="hero__name">
+    <p class="hero__word" aria-hidden="true">${site.name}</p>
+    <ul class="hero__row">
+      ${site.heroRow.map(({ lines, href }) => `<li>${href ? `<a href="${href}" target="_blank" rel="noopener">${lines.join('<br>')}</a>` : lines.join('<br>')}</li>`).join('\n      ')}
+    </ul>
+  </div>
 </section>
 <main id="content">
   <h1 class="sr">${site.name}</h1>
