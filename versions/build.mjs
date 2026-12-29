@@ -9,9 +9,11 @@ for (const f of fs.readdirSync('versions/cutouts')) fs.copyFileSync(`versions/cu
 const git = (f) => execFileSync('git', ['show', f]).toString();
 const write = (name, html) => fs.writeFileSync(`${OUT}/${name}.html`, html.replace('</head>', '<meta name="robots" content="noindex">\n</head>'));
 
+const cream = '#fffbe8'; // header text
+
 // ---------- Saved versions ----------
 fs.writeFileSync(`${OUT}/serif.css`, git('header-serif:public/styles.css'));
-fs.writeFileSync(`${OUT}/sans.css`, git('header-sans:public/styles.css'));
+fs.writeFileSync(`${OUT}/sans.css`, git('header-sans:public/styles.css') + `\n.home .hero { color: ${cream}; }\n`);
 const css = (html, name) => html.replace(/href="\/styles\.css[^"]*"/, `href="/versions/${name}.css"`);
 write('serif', css(git('header-serif:public/index.html'), 'serif'));
 const base = css(git('header-sans:public/index.html'), 'sans');
@@ -39,26 +41,10 @@ const roles = [...new Set(projects.filter((p) => !p.archived).map((p) => p.homeR
 const list = projects.filter((p) => !p.archived).map((p) => `<li><a href="/work/${p.slug}">${p.homeTitle || p.title}</a><sup>(${p.homeRole[0]}${p.homeRole === 'Branding' ? 'r' : ''})</sup></li>`).join(' ');
 
 const versions = {
-  'example-1': {
-    fonts: 'Archivo:wdth,wght@62..125,900&family=Space+Mono:wght@700',
-    css: `
-.home .hero { background: #ececea; color: #111; }
-.home .hero::after { content: ''; position: absolute; inset: 0; background: ${grain}; opacity: .12; mix-blend-mode: multiply; pointer-events: none; }
-.v-name { top: var(--gutter); font-family: Archivo; font-weight: 900; font-stretch: 78%; letter-spacing: -.05em; word-spacing: .02em; }
-.v-pop img { object-fit: contain; object-position: 50% 100%; top: 15%; height: 85%; }
-.v-links { position: absolute; left: var(--gutter); right: var(--gutter); bottom: var(--gutter); display: flex; justify-content: space-between; font: 700 clamp(17px, 1.7vw, 30px)/1 'Space Mono', monospace; letter-spacing: -.03em; text-transform: uppercase; }
-.v-pop { overflow: hidden; }
-.v-pop img + img { object-position: 100% 100%; height: 96%; }
-.v-links a { transition: color 1s, opacity .2s; }
-@media (min-width: 800px) { .v-pop:has(img + img[data-on]) ~ .v-links a:last-child { color: #fff; } }
-${small} { .v-pop img { top: 31%; height: 69%; object-position: 60% 100%; } .v-pop img + img { top: 38%; height: 62%; object-fit: cover; object-position: 62% 100%; }
-.v-links { bottom: auto; top: calc(var(--v-b, 26vh) + 14px); } }`,
-    html: `${name}${layer('v-layer v-pop', ['/versions/monos-00-trim.webp', '/versions/natural-habitat-00-trim.webp'])}<nav class="v-links" aria-label="Pages">${work}${about}</nav>`,
-  },
   'example-2': {
     fonts: 'Inter+Tight:wght@400;600',
     css: `
-.home .hero { color: #fffbe8; }
+.home .hero { color: ${cream}; }
 .home .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: ${grain}; opacity: .5; mix-blend-mode: overlay; pointer-events: none; }
 .hero__scrim { background: linear-gradient(transparent 45%, rgba(0,0,0,.45)), rgba(0,0,0,.12); }
 .v-foot { position: absolute; z-index: 2; left: calc(var(--gutter) * 1.6); right: calc(var(--gutter) * 1.6); bottom: calc(var(--gutter) * 1.8); }
@@ -70,7 +56,7 @@ ${small} { .v-cols { font-size: 12px; flex-wrap: wrap; row-gap: 10px; } .v-cols 
   'example-3': {
     fonts: 'Outfit:wght@300;800',
     css: `
-.home .hero { color: #fff; }
+.home .hero { color: ${cream}; }
 .v-layer img { filter: brightness(.86); }
 .v-name { top: calc(var(--gutter) * 1.2); font-family: Outfit; font-weight: 800; letter-spacing: -.02em; }
 .home .hero::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.72)); pointer-events: none; }
@@ -84,7 +70,7 @@ ${small} { .v-name span + span { text-align: right; } .v-hello { grid-template-c
   'example-4': {
     fonts: 'League+Spartan:wght@900&family=Instrument+Serif:ital@0;1',
     css: `
-.home .hero { color: #fff; }
+.home .hero { color: ${cream}; }
 .hero__scrim { background: rgba(0,0,0,.36); }
 .v-list { position: absolute; left: var(--gutter); right: var(--gutter); top: calc(var(--gutter) * 1.2); text-align: center; font: 400 clamp(27px, 3.9vw, 72px)/1.08 'Instrument Serif', serif; letter-spacing: -.02em; }
 .v-list li { display: inline-block; margin: 0 .18em; white-space: nowrap; } .v-list li:nth-child(even) { font-style: italic; }
@@ -107,7 +93,6 @@ const script = `<script>
     const lines = getComputedStyle(el.firstElementChild).display === 'block' ? [...el.children] : [el];
     for (const l of lines) { r.selectNodeContents(l); w = Math.max(w, r.getBoundingClientRect().width); }
     el.style.fontSize = 100 * el.clientWidth / (w + parseFloat(getComputedStyle(el).letterSpacing) * -1) + 'px';
-    hero.style.setProperty('--v-b', el.offsetTop + el.offsetHeight + 'px');
     hero.style.setProperty('--v-h', hero.clientHeight - el.offsetTop + 10 + 'px');
   };
   fit(); addEventListener('resize', fit);
@@ -127,7 +112,7 @@ for (const [id, v] of Object.entries(versions)) {
 }
 
 // ---------- Side by side ----------
-const cards = [['serif', 'Saved: serif'], ['sans', 'Saved: large sans serif'], ['example-1', 'Example 1: photo pops over the title'], ['example-2', 'Example 2: name along the bottom'], ['example-3', 'Example 3: title behind the photo, with your intro'], ['example-4', 'Example 4: project list over photos']];
+const cards = [['serif', 'Saved: serif'], ['sans', 'Saved: large sans serif'], ['example-2', 'Example 2: name along the bottom'], ['example-3', 'Example 3: title behind the photo, with your intro'], ['example-4', 'Example 4: project list over photos']];
 fs.writeFileSync(`${OUT}/index.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Header versions</title><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex">
 <style>body{margin:0;padding:24px;background:#fff;color:#111;font:16px/1.4 system-ui}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:30px 24px;max-width:1700px;margin:auto}h2{font-size:17px;font-weight:600;margin:0 0 10px}h2 a{font-weight:400;margin-left:10px;color:#0a58ca}.r{display:grid;grid-template-columns:3.243fr 1fr;gap:10px}.f{position:relative;overflow:hidden;background:#ddd}.d{aspect-ratio:1440/900}.p{aspect-ratio:375/760}iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}</style>
 <main>${cards.map(([id, t]) => `<section><h2>${t}<a href="/versions/${id}">Open full size</a></h2><div class="r"><div class="f d"><iframe title="${t}, desktop" src="/versions/${id}" data-w="1440" data-h="900"></iframe></div><div class="f p"><iframe title="${t}, phone" src="/versions/${id}" data-w="375" data-h="760"></iframe></div></div></section>`).join('\n')}</main>
