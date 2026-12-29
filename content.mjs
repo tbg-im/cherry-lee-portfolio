@@ -338,7 +338,7 @@ const sunglasses = {
   src: 'sunglasses',
   count: 12,
   home: true,
-  cover: 'sunglasses-00',
+  cover: 'sunglasses-cover', // closer crop of photo 00, for the homepage thumbnail
   hero: '41% 40%',
   title: 'Sunglasses',
   client: 'Monos',
