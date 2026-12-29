@@ -338,8 +338,8 @@ const sunglasses = {
   src: 'sunglasses',
   count: 12,
   home: true,
-  cover: 'sunglasses-cover', // the balaclava photo, on the homepage and Work
-  hero: '60% 31%',
+  cover: 'sunglasses-00',
+  hero: '41% 40%',
   title: 'Sunglasses',
   client: 'Monos',
   year: '2026',
