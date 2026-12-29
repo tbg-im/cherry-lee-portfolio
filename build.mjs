@@ -91,10 +91,10 @@ ${nav('/')}
   <div class="hero__scrim" aria-hidden="true"></div>
   <div class="hero__name">
     <p class="hero__word" aria-hidden="true">${site.name.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</p>
+    <nav class="hero__nav" aria-label="Pages"><a href="/work">Work</a><a href="/about">About</a></nav>
     <ul class="hero__row">
       ${site.heroRow.map((l) => `<li>${Array.isArray(l) ? `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>` : l}</li>`).join('\n      ')}
     </ul>
-    <nav class="hero__nav" aria-label="Pages"><a href="/work">Work</a><a href="/about">About</a></nav>
   </div>
 </section>
 <main id="content">
