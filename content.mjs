@@ -285,7 +285,7 @@ const deckToFinal = { kind: 'pairs', id: 'deck', title: 'From the deck to the fi
 // Optional: delete it from a project's sections when there is no result to share.
 const result = { kind: 'result', title: 'Result', text: todo('One result you’re allowed to share: sales, reach, press or a sell-out.') };
 
-// 1: a story shot on location, paced like a magazine feature, wide scenes against quiet single portraits.
+// 1 (saved, not in use: Cherry chose 2 for both projects): a story shot on location, paced like a magazine feature, wide scenes against quiet single portraits.
 const emptyLocationStory = {
   ...photoLed,
   sections: [
@@ -334,7 +334,7 @@ export const campaigns = [
   { ...emptyCampaign, slug: 'monos-campaign-2' },
   { ...emptyArtDirection, slug: 'art-direction-1' },
   { ...emptyArtDirection, slug: 'art-direction-2' },
-  { ...emptyLocationStory, slug: 'art-direction-3' },
+  { ...emptyStudioCampaign, slug: 'art-direction-3' },
   { ...emptyStudioCampaign, slug: 'art-direction-4' },
 ];
 
