@@ -113,33 +113,35 @@ ${footer()}`;
 // Three ways through the work: a shelf of book spines that open as you pass over them,
 // a plain grid, and a table of loose prints you can drag around.
 function work() {
+  // Art directed projects that are on the homepage come first here too, with the client as their subtitle
+  const shown = [...campaigns.filter((c) => c.home).map((c) => ({ ...c, subtitle: c.client })), ...projects];
   const icon = {
     index: '<path d="M2 3h12v1.5H2zM2 7.25h12v1.5H2zM2 11.5h12V13H2z"/>',
     grid: '<path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/>',
     board: '<circle cx="4" cy="4" r="1.8"/><circle cx="12" cy="5.5" r="1.8"/><circle cx="6.5" cy="12" r="1.8"/><circle cx="12.5" cy="11.5" r="1.2"/>',
   };
   const button = (key, label, on) => `<button type="button" data-set="${key}" aria-pressed="${on}" aria-label="${label}" title="${label}"><svg viewBox="0 0 16 16" aria-hidden="true">${icon[key]}</svg></button>`;
-  return `${head({ title: `Work — ${site.name}`, description: 'Selected work by Cherry Lee, 2018 — 2023.', pathName: '/work', body: 'works' })}
+  return `${head({ title: `Work — ${site.name}`, description: 'Selected work by Cherry Lee, 2018 — 2026.', pathName: '/work', body: 'works' })}
 ${nav('/work')}
 <main id="content" class="page">
   <h1 class="sr">Work</h1>
   <section class="index" data-view="index" aria-label="Index of work">
     <ol class="index__list">
-      ${projects.map((p, i) => `<li><a href="/work/${p.slug}"><span class="index__ph">${img(p.cover, { sizes: '(min-width: 800px) 45vw, 70vw' })}</span><span class="index__n">${pad(i + 1, 3)}</span><span class="index__t">${p.title}</span><span class="index__s">${sub(p)}</span></a></li>`).join('\n      ')}
+      ${shown.map((p, i) => `<li><a href="/work/${p.slug}"><span class="index__ph">${img(p.cover, { sizes: '(min-width: 800px) 45vw, 70vw' })}</span><span class="index__n">${pad(i + 1, 3)}</span><span class="index__t">${p.title}</span><span class="index__s">${sub(p)}</span></a></li>`).join('\n      ')}
     </ol>
   </section>
   <section class="grid" data-view="grid" aria-label="All work" hidden>
-    ${projects.map((p) => card(p, false)).join('\n    ')}
+    ${shown.map((p) => card(p, false)).join('\n    ')}
   </section>
   <section class="board" data-view="board" aria-label="Loose prints of all work" hidden>
     <p class="board__hint">Drag the work around. Click one to open it.</p>
-    ${projects.map((p) => card(p, false)).join('\n    ')}
+    ${shown.map((p) => card(p, false)).join('\n    ')}
   </section>
 </main>
 <div class="cursor" aria-hidden="true">View</div>
 <div class="tool" role="group" aria-label="View">
   ${button('index', 'Spines view', true)}${button('grid', 'Grid view', false)}${button('board', 'Loose prints view', false)}
-  <span class="tool__n">${pad(projects.length)}</span>
+  <span class="tool__n">${pad(shown.length)}</span>
 </div>
 ${footer()}`;
 }
