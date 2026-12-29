@@ -92,6 +92,20 @@ versions['example-4-intro'] = {
   html: versions['example-4'].html.replace(/<div class="v-list">[\s\S]*?<\/div>/, () => `<div class="v-list"><p><span>Hi, I’m an <em>Art Director</em></span> <span>based in Vancouver, Canada.</span></p></div>`),
 };
 
+// Example 4 with other copy in the project list's place, in the same alternating type
+const copy = {
+  'example-4c': ['Art Direction', 'Campaigns', 'Brand Identity', 'Editorial', 'Digital Design', 'Typography'],
+  'example-4d': ['An art director', 'in Vancouver', 'shaping campaigns,', 'brands', '&amp; publications', 'from the ground up'],
+  'example-4e': ['Art Director', 'Vancouver, Canada', 'Currently at Monos', 'Coffee Enthusiast', 'Open to New Projects'],
+};
+for (const [id, items] of Object.entries(copy)) versions[id] = {
+  ...versions['example-4'],
+  css: `${versions['example-4-intro'].css}
+.slide:nth-child(3), .slide:nth-child(3) img { object-position: 50% 0; }
+.v-list ul { text-wrap: balance; }${id === 'example-4d' ? '\n.v-list li { margin: 0 .1em; }' : ''}`,
+  html: versions['example-4'].html.replace(/<div class="v-list">[\s\S]*?<\/div>/, () => `<div class="v-list"><ul>${items.map((t) => `<li>${t}</li>`).join(' ')}</ul></div>`),
+};
+
 const script = `<script>
 (async () => {
   const el = document.querySelector('.v-name'), hero = document.querySelector('.hero');
@@ -121,7 +135,7 @@ for (const [id, v] of Object.entries(versions)) {
 }
 
 // ---------- Side by side ----------
-const cards = [['serif', 'Saved: serif'], ['sans', 'Saved: large sans serif'], ['example-2', 'Example 2: name along the bottom'], ['example-3', 'Example 3: title behind the photo, with your intro'], ['example-4', 'Example 4: project list over photos'], ['example-4-intro', 'Example 4, alternate: your intro over photos']];
+const cards = [['serif', 'Saved: serif'], ['sans', 'Saved: large sans serif'], ['example-2', 'Example 2: name along the bottom'], ['example-3', 'Example 3: title behind the photo, with your intro'], ['example-4', '4a: project names'], ['example-4-intro', '4b: short intro'], ['example-4c', '4c: what you do'], ['example-4d', '4d: longer intro'], ['example-4e', '4e: quick facts']];
 fs.writeFileSync(`${OUT}/index.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Header versions</title><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex">
 <style>body{margin:0;padding:24px;background:#fff;color:#111;font:16px/1.4 system-ui}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:30px 24px;max-width:1700px;margin:auto}h2{font-size:17px;font-weight:600;margin:0 0 10px}h2 a{font-weight:400;margin-left:10px;color:#0a58ca}.r{display:grid;grid-template-columns:3.243fr 1fr;gap:10px}.f{position:relative;overflow:hidden;background:#ddd}.d{aspect-ratio:1440/900}.p{aspect-ratio:375/760}iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}</style>
 <main>${cards.map(([id, t]) => `<section><h2>${t}<a href="/versions/${id}">Open full size</a></h2><div class="r"><div class="f d"><iframe title="${t}, desktop" src="/versions/${id}" data-w="1440" data-h="900"></iframe></div><div class="f p"><iframe title="${t}, phone" src="/versions/${id}" data-w="375" data-h="760"></iframe></div></div></section>`).join('\n')}</main>
