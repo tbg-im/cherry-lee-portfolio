@@ -277,7 +277,7 @@ ${footer()}`;
 function aboutPage() {
   return `${head({ title: `About — ${site.name}`, description: strip(about.paragraphs[0]), pathName: '/about', body: 'bio' })}
 <main id="content" class="about">
-  <div class="hero__name"><h1 class="hero__word">${nameWords}</h1></div>
+  <div class="hero__name"><h1 class="hero__word"><a href="/">${nameWords}</a></h1></div>
   <figure class="about__ph">${img(about.portrait, { sizes: '(min-width: 800px) 20vw, 50vw', eager: true, alt: 'Photobooth portrait of Cherry Lee, winking with a finger to the lips' })}</figure>
   <div class="about__copy">
     ${about.paragraphs.map((b) => `<p>${b}</p>`).join('\n    ')}
