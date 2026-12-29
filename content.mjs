@@ -334,12 +334,13 @@ const sunglasses = {
   ],
 };
 
-// In progress: opening photo only so far. Before it goes live: replace every todo, set `home: true`, and take its page out of .gitignore.
+// In progress: opening photo only so far. Before it goes live: replace or remove every todo and take its page out of .gitignore, or the homepage link breaks.
 const adrienBrody = {
   ...emptyStudioCampaign,
   slug: 'adrien-brody-aluminum',
   src: 'adrien-brody-aluminum',
   count: 1,
+  home: true,
   cover: 'adrien-brody-aluminum-00',
   hero: '61% 20%',
   title: 'Adrien Brody Aluminum',
