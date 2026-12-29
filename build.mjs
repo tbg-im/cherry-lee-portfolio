@@ -91,7 +91,11 @@ const footLinks = (current, line = '') => `<div class="hero__foot">
 
 // ---------- Home ----------
 function home() {
-  const layer = (cls, image) => `<div class="hero__media" aria-hidden="true">${site.heroPhotos.map((n, i) => `<div class="${cls}"${i === 0 ? ' data-on' : ''}>${image(n, i)}</div>`).join('')}</div>`;
+  const heroStyle = (p) => {
+    const vars = [p.pos && `--pos:${p.pos}`, p.posPhone && `--pos-phone:${p.posPhone}`, p.dim && `--dim:${p.dim}`].filter(Boolean);
+    return vars.length ? ` style="${vars.join(';')}"` : '';
+  };
+  const layer = (cls, image) => `<div class="hero__media" aria-hidden="true">${site.heroPhotos.map((p, i) => `<div class="${cls}"${i === 0 ? ' data-on' : ''}${heroStyle(p)}>${image(p.name, i)}</div>`).join('')}</div>`;
   return `${head({ title: `${site.name} — ${site.role}, ${site.place}`, description: site.intro, pathName: '/', body: 'home over' })}
 ${nav('/')}
 <section class="hero">

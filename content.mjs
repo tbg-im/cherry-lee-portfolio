@@ -10,7 +10,15 @@ export const site = {
   heroLine: ['A <em>Graphic Designer</em> and <em>Art Director</em>', 'based in Vancouver, Canada.'],
   // The homepage photos. Each needs its subject cut out as public/img/<name>-cut.webp, the same size as the photo
   // (versions/cutout.swift makes them), to stand in front of the name.
-  heroPhotos: ['monos-00', 'monos-07'],
+  // `pos` is the part of the photo to keep in view, `posPhone` the same for phones, `dim` darkens pale photos (1 is as shot)
+  heroPhotos: [
+    { name: 'adrien-brody-aluminum-00', pos: '50% 100%', posPhone: '59% 50%' },
+    { name: 'simon-miller-00', pos: '50% 35%', posPhone: '68% 50%' },
+    { name: 'field-02', pos: '50% 100%', posPhone: '71% 50%' },
+    { name: 'sunglasses-hero', pos: '50% 48%', posPhone: '56% 50%', dim: 0.7 }, // photo 06 with more background above her, so the name stays readable
+    { name: 'monos-00' },
+    { name: 'monos-07' },
+  ],
 };
 
 export const about = {

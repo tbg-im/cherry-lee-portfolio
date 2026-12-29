@@ -59,7 +59,7 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 .hero__media { position: absolute; inset: 0; pointer-events: none; }
 .slide, .cutout { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
 .slide[data-on], .cutout[data-on] { opacity: 1; }
-.slide img, .cutout img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.86); }
+.slide img, .cutout img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); filter: brightness(var(--dim, 0.86)); }
 .home .hero { color: #fffbe8; }
 .home .hero::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.72)); pointer-events: none; }
 /* The name fills the width of the page: 100cqw divided by its length in ems */
@@ -298,6 +298,7 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
   .about__ph img { height: max(150px, 29svh); }
 }
 @media (max-width: 799px) and (min-height: 501px) {
+  .slide img, .cutout img { object-position: var(--pos-phone, 50% 50%); }
   /* The name stacks on two lines, so the first name sets the size. Not on phones held sideways, which are too short. */
   .hero__word { font-size: calc(100cqw / 3.365); }
   .hero__word span { display: block; }
