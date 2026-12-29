@@ -30,7 +30,8 @@ export const about = {
 // `layout` is the page below the text, top to bottom, following cherryleedesign.com. Every screen size
 // keeps the same arrangement, scaled down. Numbers are image
 // indexes (`${src}-NN`); `ar` is the crop; `pos` moves the crop. Block kinds:
-//   row       images side by side (one image = full width)
+//   row       images side by side (one image = full width; `bleed: true` runs to the screen edges, `width: 46` centres it at 46%)
+//   split     different shapes side by side at one height; `ars` gives each image's width ÷ height
 //   mosaic    tall image, large image, then two stacked
 //   carousel  sideways, `per` images at a time
 //   video     a file in public/video with a matching -poster.jpg
@@ -271,11 +272,52 @@ const emptyArtDirection = {
   ],
 };
 
+// Photo-led art direction projects: short text, then nearly all photography. Two different rhythms to pick from.
+// 1: a story shot on location, paced like a magazine feature, wide scenes against quiet single portraits.
+const emptyLocationStory = {
+  ...emptyArtDirection,
+  sections: [
+    { kind: 'images', blocks: [
+      { kind: 'row', ar: '21/9', bleed: true, images: [todo('Wide scene that sets the place and mood')] },
+      { kind: 'split', ars: [0.8, 1.5], images: [todo('Portrait'), todo('Same person, further back')] },
+      { kind: 'row', ar: '4/5', width: 46, images: [todo('One quiet portrait, on its own')] },
+      { kind: 'row', ar: '1/1', images: [todo('Detail: hands or styling'), todo('Detail: product'), todo('Detail: location')] },
+      { kind: 'split', ars: [1.5, 0.8], images: [todo('Movement or candid moment'), todo('Full-length portrait')] },
+      { kind: 'row', ar: '16/9', bleed: true, images: [todo('Closing image')] },
+    ] },
+    { kind: 'images', id: 'design', title: 'Campaign design', blocks: [
+      { kind: 'row', ar: '4/5', images: [todo('Ad'), todo('Email'), todo('Web or print')] },
+    ] },
+  ],
+};
+
+// 2: a studio or product campaign, built from sets: looks, product, film, then behind the scenes.
+const emptyStudioCampaign = {
+  ...emptyArtDirection,
+  sections: [
+    { kind: 'images', blocks: [
+      { kind: 'row', ar: '4/5', images: [todo('Lead image: person'), todo('Lead image: product')] },
+      { kind: 'carousel', per: 3, ar: '3/4', images: [1, 2, 3, 4, 5, 6].map((n) => todo(`Look ${n}`)) },
+      { kind: 'row', ar: '16/9', images: [todo('Group shot or full set')] },
+      { kind: 'mosaic', images: [todo('Product, tall crop'), todo('Product still life'), todo('Close-up'), todo('Close-up')] },
+      { kind: 'row', ar: '16/9', images: [todo('Campaign film, or a second wide image')] },
+    ] },
+    { kind: 'images', id: 'process', title: 'Behind the scenes', blocks: [
+      { kind: 'row', ar: '1/1', images: [todo('Moodboard'), todo('Sketch or shot list'), todo('On set')] },
+    ] },
+    { kind: 'images', id: 'design', title: 'Campaign design', blocks: [
+      { kind: 'split', ars: [1.5, 0.8], images: [todo('Website, sign or store'), todo('Ad or social')] },
+    ] },
+  ],
+};
+
 export const campaigns = [
   { ...emptyCampaign, slug: 'monos-campaign-1' },
   { ...emptyCampaign, slug: 'monos-campaign-2' },
   { ...emptyArtDirection, slug: 'art-direction-1' },
   { ...emptyArtDirection, slug: 'art-direction-2' },
+  { ...emptyLocationStory, slug: 'art-direction-3' },
+  { ...emptyStudioCampaign, slug: 'art-direction-4' },
 ];
 
 const archivedNames = projects.filter((p) => p.archived).flatMap((p) => [p.src, p.cover]);

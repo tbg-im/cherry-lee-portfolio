@@ -178,6 +178,10 @@ function block(b, p) {
   if (b.kind === 'mosaic') {
     return `<div class="show show--mosaic" data-reveal>${b.images.map((n) => shot(n, '42vw')).join('')}</div>`;
   }
+  if (b.kind === 'split') {
+    const total = b.ars.reduce((a, r) => a + r, 0);
+    return `<div class="show show--split" style="grid-template-columns:${b.ars.map((r) => `${r}fr`).join(' ')}" data-reveal>${b.images.map((k, i) => shot(k, `${Math.round((84 * b.ars[i]) / total)}vw`).replace('<figure', `<figure style="aspect-ratio:${b.ars[i]}"`)).join('')}</div>`;
+  }
   const n = b.per || b.images.length;
   if (b.kind === 'carousel') {
     return `<div class="show show--carousel" style="${ar};--n:${n}" role="group" aria-label="${strip(p.title)} image carousel" data-reveal>
@@ -185,7 +189,8 @@ function block(b, p) {
       <button type="button" class="arrow arrow--prev" aria-label="Previous images">←</button><button type="button" class="arrow arrow--next" aria-label="Next images">→</button>
     </div>`;
   }
-  return `<div class="show show--row${b.wide ? ' show--wide' : ''}" style="${ar};--n:${n}" data-reveal>${b.images.map((k) => shot(k, `${Math.round(84 / n)}vw`)).join('')}</div>`;
+  const across = b.bleed ? 100 : (84 * (b.width || 100)) / 100;
+  return `<div class="show show--row${b.wide ? ' show--wide' : ''}${b.bleed ? ' show--bleed' : ''}${b.width ? ' show--solo' : ''}" style="${ar};--n:${n}${b.width ? `;--w:${b.width}%` : ''}" data-reveal>${b.images.map((k) => shot(k, `${Math.round(across / n)}vw`)).join('')}</div>`;
 }
 
 function project(p, i, list) {
