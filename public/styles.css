@@ -64,7 +64,7 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 /* The name fills the width of the page: 100cqw divided by its length in ems. The font is Neue Montreal once its
    web licence is bought and the files are added; Inter Tight is the free stand-in. */
 .hero__name { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; container-type: inline-size; font-family: 'PP Neue Montreal', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; }
-.hero__word { font-size: calc(100cqw / 4.47); line-height: 1; letter-spacing: -0.025em; margin: 0 0 0.15em -0.04em; white-space: nowrap; }
+.hero__word { font-size: calc(100cqw / 5.26); line-height: 1; letter-spacing: -0.025em; text-transform: uppercase; margin: 0 0 0.17em -0.036em; white-space: nowrap; }
 .hero__row { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 8px; border-top: 1px solid rgba(255, 255, 255, 0.35); padding: 1.5cqw 0 max(28px, 4cqw); font-size: clamp(11px, 0.6vw + 9.5px, 21px); line-height: 1.25; letter-spacing: -0.01em; }
 .hero__row a:hover { opacity: 0.55; }
 
