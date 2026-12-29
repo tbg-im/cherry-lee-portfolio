@@ -334,10 +334,22 @@ const sunglasses = {
   ],
 };
 
+// In progress: opening photo only so far. Before it goes live: replace every todo, set `home: true`, and take its page out of .gitignore.
+const adrienBrody = {
+  ...emptyStudioCampaign,
+  slug: 'adrien-brody-aluminum',
+  src: 'adrien-brody-aluminum',
+  count: 1,
+  cover: 'adrien-brody-aluminum-00',
+  hero: '61% 20%',
+  title: 'Adrien Brody Aluminum',
+  client: 'Monos',
+};
+
 export const campaigns = [
   { ...emptyArtDirection, slug: 'art-direction-2' },
   sunglasses,
-  { ...emptyStudioCampaign, slug: 'art-direction-4' },
+  adrienBrody,
 ];
 
 const archivedNames = projects.filter((p) => p.archived).flatMap((p) => [p.src, p.cover]);
