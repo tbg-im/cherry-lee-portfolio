@@ -270,7 +270,7 @@ function campaign(c) {
   const hero = c.hero?.todo
     ? `<div class="hero__still hero__still--todo"><span>${c.hero.todo}</span></div>`
     : `<div class="hero__still"${c.hero ? ` style="--pos:${c.hero}"` : ''}>${img(`${c.src}-00`, { eager: true, alt: `${name} — image 1 of ${c.count}` })}</div>`;
-  return `${head({ title: `${name} — ${site.name}`, description: plain(c.summary), pathName: `/work/${c.slug}`, body: 'project over' }).replace('<title>', '<meta name="robots" content="noindex">\n<title>')}
+  return `${head({ title: `${name} — ${site.name}`, description: plain(c.summary), pathName: `/work/${c.slug}`, body: 'project over' }).replace('<title>', c.home ? '<title>' : '<meta name="robots" content="noindex">\n<title>')}
 ${nav('/work')}
 <section class="hero">
   ${hero}
@@ -280,7 +280,7 @@ ${nav('/work')}
     title: text(c.title),
     meta: `${text(c.client)}, ${text(c.year)}`,
     summary: text(c.summary),
-    story: [text(c.idea)],
+    story: c.idea ? [text(c.idea)] : [],
     lead: c.team && role,
     tags: c.team ? `Credits: ${text(c.team)}` : role,
   })}

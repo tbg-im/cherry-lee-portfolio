@@ -330,7 +330,8 @@ const emptyStudioCampaign = {
   ],
 };
 
-// Still life and model shots alternate all the way down. The deck, behind the scenes, design work and result are still to come.
+// Published short: text, photos and film. Still to come from Cherry: exact role, `idea`, `team` (credits), and the deck,
+// behind the scenes, design work and result (add ...emptyStudioCampaign.sections.slice(1) back to `sections` for their layout).
 const sunglasses = {
   ...emptyStudioCampaign,
   slug: 'sunglasses',
@@ -342,7 +343,10 @@ const sunglasses = {
   title: 'Sunglasses',
   client: 'Monos',
   year: '2026',
-  summary: 'A launch campaign for Monos sunglasses, pairing studio portraits with backlit still life.', // draft: Cherry to confirm
+  summary: 'A launch campaign for Monos sunglasses, pairing studio portraits with backlit still life.',
+  role: 'Art Direction',
+  idea: null,
+  team: null,
   sections: [
     { kind: 'images', blocks: [
       { kind: 'row', ar: '4/5', images: [1, 2] },
@@ -351,7 +355,6 @@ const sunglasses = {
       { kind: 'split', ars: [0.667, 1.5], images: [10, 11] },
       { kind: 'row', ar: '3/2', images: [9] },
     ] },
-    ...emptyStudioCampaign.sections.slice(1),
   ],
 };
 
