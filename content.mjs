@@ -360,10 +360,24 @@ const stow = {
   client: 'Monos',
 };
 
+// In progress, same as adrienBrody: finish the todos and take its page out of .gitignore before it goes live.
+const field = {
+  ...emptyArtDirection,
+  slug: 'field',
+  src: 'field',
+  count: 2,
+  home: true,
+  cover: 'field-cover',
+  hero: '71% 50%',
+  title: 'Field',
+  client: 'Monos',
+};
+
 export const campaigns = [
   sunglasses,
   adrienBrody,
   stow,
+  field,
 ];
 
 const archivedNames = projects.filter((p) => p.archived).flatMap((p) => [p.src, p.cover]);
