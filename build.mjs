@@ -230,7 +230,7 @@ ${footer()}`;
 // ---------- Art directed projects ----------
 // The shared text, then the project's `sections` in order.
 function campaign(c) {
-  const name = `${plain(c.client)} ${plain(c.title)}`;
+  const name = plain(c.title).includes(plain(c.client)) ? plain(c.title) : `${plain(c.client)} ${plain(c.title)}`;
   const p = { ...c, title: name };
   const role = `Role: ${Array.isArray(c.role) ? c.role.join(', ') : text(c.role)}`;
   const frame = (v, ar, sizes) => (v.todo

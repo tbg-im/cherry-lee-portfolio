@@ -348,15 +348,15 @@ const adrienBrody = {
 };
 
 // In progress, same as adrienBrody: finish the todos and take its page out of .gitignore before it goes live.
-const stow = {
+const simonMiller = {
   ...emptyArtDirection,
-  slug: 'stow',
-  src: 'stow',
+  slug: 'simon-miller',
+  src: 'simon-miller',
   count: 1,
   home: true,
-  cover: 'stow-cover',
-  hero: '46% 25%',
-  title: 'Stow',
+  cover: 'simon-miller-cover',
+  hero: '68% 33%',
+  title: 'SIMON MILLER x Monos',
   client: 'Monos',
 };
 
@@ -377,7 +377,7 @@ export const campaigns = [
   sunglasses,
   adrienBrody,
   field,
-  stow,
+  simonMiller,
 ];
 
 const archivedNames = projects.filter((p) => p.archived).flatMap((p) => [p.src, p.cover]);

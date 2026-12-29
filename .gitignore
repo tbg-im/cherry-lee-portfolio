@@ -4,7 +4,7 @@ node_modules
 .DS_Store
 
 # Empty project pages: built for local preview, kept off the live site until filled in
-public/work/stow.html
+public/work/simon-miller.html
 public/work/field.html
 public/work/adrien-brody-aluminum.html
 
