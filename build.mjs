@@ -90,7 +90,7 @@ ${nav('/')}
   <div class="hero__media" aria-hidden="true">${slides}</div>
   <div class="hero__scrim" aria-hidden="true"></div>
   <div class="hero__name">
-    <p class="hero__word" aria-hidden="true">${site.name}</p>
+    <p class="hero__word" aria-hidden="true">${site.name.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</p>
     <ul class="hero__row">
       ${site.heroRow.map((lines) => `<li>${lines.map((l) => (Array.isArray(l) ? `<a href="${l[1]}"${l[1].startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l[0]}</a>` : l)).join('<br>')}</li>`).join('\n      ')}
     </ul>

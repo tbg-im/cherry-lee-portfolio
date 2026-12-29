@@ -239,6 +239,10 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
   body { font-size: 18px; }
   .display { font-size: 29px; }
   .top nav { justify-content: flex-end; gap: 18px; }
+  /* The name stacks on two lines, so the first name sets the size */
+  .hero__word { font-size: calc(100cqw / 3.55); line-height: 0.82; margin-top: calc(var(--gutter) - 0.047em); }
+  .hero__word span { display: block; }
+  .hero__word span + span { margin-left: -0.028em; }
   .hero__row { font-size: clamp(11px, 3.4vw, 14px); line-height: 1.6; }
   .intro { display: block; }
   .intro .display { font-size: 33px; }
