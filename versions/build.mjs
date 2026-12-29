@@ -83,6 +83,15 @@ ${small} { .v-key { display: none; } }`,
   },
 };
 
+// Example 4 with the intro line at the top in place of the project list
+versions['example-4-intro'] = {
+  ...versions['example-4'],
+  css: `${versions['example-4'].css}
+.v-list p { max-width: 21em; margin: 0 auto; text-wrap: balance; }
+.intro { display: none; } .pairs { padding-top: clamp(60px, 8vw, 120px); }`,
+  html: versions['example-4'].html.replace(/<div class="v-list">[\s\S]*?<\/div>/, () => `<div class="v-list"><p>${site.intro.replace('Cherry Lee', '<em>Cherry Lee</em>').replace('Art Director', '<em>Art Director</em>')}</p></div>`),
+};
+
 const script = `<script>
 (async () => {
   const el = document.querySelector('.v-name'), hero = document.querySelector('.hero');
@@ -112,7 +121,7 @@ for (const [id, v] of Object.entries(versions)) {
 }
 
 // ---------- Side by side ----------
-const cards = [['serif', 'Saved: serif'], ['sans', 'Saved: large sans serif'], ['example-2', 'Example 2: name along the bottom'], ['example-3', 'Example 3: title behind the photo, with your intro'], ['example-4', 'Example 4: project list over photos']];
+const cards = [['serif', 'Saved: serif'], ['sans', 'Saved: large sans serif'], ['example-2', 'Example 2: name along the bottom'], ['example-3', 'Example 3: title behind the photo, with your intro'], ['example-4', 'Example 4: project list over photos'], ['example-4-intro', 'Example 4, alternate: your intro over photos']];
 fs.writeFileSync(`${OUT}/index.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Header versions</title><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex">
 <style>body{margin:0;padding:24px;background:#fff;color:#111;font:16px/1.4 system-ui}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:30px 24px;max-width:1700px;margin:auto}h2{font-size:17px;font-weight:600;margin:0 0 10px}h2 a{font-weight:400;margin-left:10px;color:#0a58ca}.r{display:grid;grid-template-columns:3.243fr 1fr;gap:10px}.f{position:relative;overflow:hidden;background:#ddd}.d{aspect-ratio:1440/900}.p{aspect-ratio:375/760}iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}</style>
 <main>${cards.map(([id, t]) => `<section><h2>${t}<a href="/versions/${id}">Open full size</a></h2><div class="r"><div class="f d"><iframe title="${t}, desktop" src="/versions/${id}" data-w="1440" data-h="900"></iframe></div><div class="f p"><iframe title="${t}, phone" src="/versions/${id}" data-w="375" data-h="760"></iframe></div></div></section>`).join('\n')}</main>
