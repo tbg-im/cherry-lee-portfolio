@@ -10,13 +10,18 @@ const git = (f) => execFileSync('git', ['show', f]).toString();
 const write = (name, html) => fs.writeFileSync(`${OUT}/${name}.html`, html.replace('</head>', '<meta name="robots" content="noindex">\n</head>'));
 
 const cream = '#fffbe8'; // header text
+// The line under or over the name (below the photo in example 2 and 4a); `lines` sets it on two lines, with <em> in the serif ones
+const line = 'A Graphic Designer and Art Director based in Vancouver, Canada.';
+const lines = (...em) => `<p>${line.replace(' based', '|based').split('|').map((l) => `<span>${em.reduce((t, e) => t.replace(e, `<em>${e}</em>`), l)}</span>`).join(' ')}</p>`;
+// The old intro below the photo would repeat the line
+const noIntro = '.intro { display: none; } .pairs { padding-top: clamp(60px, 8vw, 120px); }';
 
 // ---------- Saved versions ----------
 fs.writeFileSync(`${OUT}/serif.css`, git('header-serif:public/styles.css'));
 fs.writeFileSync(`${OUT}/sans.css`, git('header-sans:public/styles.css') + `\n.home .hero { color: ${cream}; }\n`);
 const css = (html, name) => html.replace(/href="\/styles\.css[^"]*"/, `href="/versions/${name}.css"`);
 write('serif', css(git('header-serif:public/index.html'), 'serif'));
-const base = css(git('header-sans:public/index.html'), 'sans');
+const base = css(git('header-sans:public/index.html'), 'sans').replaceAll(site.intro, line);
 // The photo subjects sit in front of the name: name, then a cutout of each photo in the same place, then the links and small text.
 const cuts = ['monos-00', 'vitruvi-02', 'natural-habitat-00', 'monos-01'];
 const word = /<p class="hero__word"[\s\S]*?<\/p>/.exec(base)[0];
@@ -24,7 +29,10 @@ write('sans', base
   .replace(word, () => `${word}</div>
   <div class="cuts" aria-hidden="true">${cuts.map((c) => `<div class="cut" style="--m:url(/versions/${c}.webp)"><img src="/versions/${c}.webp" alt=""></div>`).join('')}</div>
   <div class="hero__name">`)
+  .replace(/<ul class="hero__row">[\s\S]*?<\/ul>/, () => `<ul class="hero__row"><li>${line}</li></ul>`)
   .replace('</head>', () => `<style>
+${noIntro}
+.hero__row { white-space: normal; }
 .cuts, .cut { position: absolute; inset: 0; pointer-events: none; }
 .cut { opacity: 0; transform: scale(1.06); transition: opacity 1.6s ease, transform 7s linear; }
 .cut img { width: 100%; height: 100%; object-fit: cover; }
@@ -76,11 +84,11 @@ ${small} { .v-cols { font-size: 12px; flex-wrap: wrap; row-gap: 10px; } .v-cols 
 .v-name { top: calc(var(--gutter) * 1.2); font-family: Outfit; font-weight: 800; letter-spacing: -.02em; }
 .home .hero::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.72)); pointer-events: none; }
 .v-hello { position: absolute; z-index: 2; left: var(--gutter); right: var(--gutter); bottom: calc(var(--gutter) * 1.2); display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; font-family: Outfit; font-weight: 300; }
-.v-hello p { font-size: clamp(20px, 2.1vw, 38px); line-height: 1.2; text-align: center; max-width: 19em; text-wrap: balance; }
+.v-hello p { font-size: clamp(20px, 2.1vw, 38px); line-height: 1.2; text-align: center; }
+.v-hello p span { display: block; white-space: nowrap; }
 .v-hello a { font-size: clamp(20px, 2.1vw, 38px); line-height: 1.2; } .v-hello a:last-child { text-align: right; }
-.intro { display: none; } .pairs { padding-top: clamp(60px, 8vw, 120px); }
-${small} { .v-name span + span { text-align: right; } .v-hello { grid-template-columns: 1fr 1fr; row-gap: 22px; } .v-hello p { grid-column: 1 / -1; order: -1; font-size: 21px; } }`,
-    html: `${layer('v-layer', ['/img/monos-00.webp', '/img/monos-07.webp'])}${name}${layer('v-layer', ['/versions/monos-00.webp', '/versions/monos-07.webp'])}<div class="v-hello">${work}<p>${site.intro}</p>${about}</div>`,
+${small} { .v-name span + span { text-align: right; } .v-hello { grid-template-columns: 1fr 1fr; row-gap: 22px; } .v-hello p { grid-column: 1 / -1; order: -1; font-size: min(21px, 5.1vw); } }`,
+    html: `${layer('v-layer', ['/img/monos-00.webp', '/img/monos-07.webp'])}${name}${layer('v-layer', ['/versions/monos-00.webp', '/versions/monos-07.webp'])}<div class="v-hello">${work}${lines()}${about}</div>`,
   },
   'example-4': {
     fonts: 'League+Spartan:wght@900&family=Instrument+Serif:ital@0;1',
@@ -96,15 +104,18 @@ ${small} { .v-name span + span { text-align: right; } .v-hello { grid-template-c
 ${small} { .v-key { display: none; } }`,
     html: `${photos}<div class="hero__scrim" aria-hidden="true"></div><div class="v-list"><ul>${list}</ul><p class="v-key">${roles.map((r) => `(${r[0]}${r === 'Branding' ? 'r' : ''}) ${r}`).join(' &nbsp; ')}</p></div><nav class="v-links" aria-label="Pages">${work}${about}</nav>${name}`,
   },
-};
-
-// Example 4 with the intro line at the top in place of the project list
-versions['example-4-intro'] = {
-  ...versions['example-4'],
-  css: `${versions['example-4'].css}
+  'example-4-intro': {
+    fonts: 'League+Spartan:wght@900&family=Instrument+Serif:ital@0;1',
+    css: `
+.home .hero { color: ${cream}; }
+.hero__scrim { background: rgba(0,0,0,.36); }
+.v-list { position: absolute; left: var(--gutter); right: var(--gutter); top: calc(var(--gutter) * 1.2); text-align: center; font: 400 clamp(27px, 3.9vw, 72px)/1.08 'Instrument Serif', serif; letter-spacing: -.02em; }
 .v-list p span { display: block; white-space: nowrap; }
-.intro { display: none; } .pairs { padding-top: clamp(60px, 8vw, 120px); }`,
-  html: versions['example-4'].html.replace(/<div class="v-list">[\s\S]*?<\/div>/, () => `<div class="v-list"><p><span>Hi, I’m an <em>Art Director</em></span> <span>based in Vancouver, Canada.</span></p></div>`),
+.v-links { position: absolute; left: var(--gutter); right: var(--gutter); bottom: var(--v-h, 20vw); display: flex; justify-content: space-between; font: italic 400 clamp(25px, 2.3vw, 42px)/1.3 'Instrument Serif', serif; }
+.v-name { bottom: calc(var(--gutter) * .6); line-height: .74; font-family: 'League Spartan'; font-weight: 900; letter-spacing: -.055em; word-spacing: -.05em; }
+${small} { .v-list { font-size: min(27px, 6.9vw); } }`,
+    html: `${photos}<div class="hero__scrim" aria-hidden="true"></div><div class="v-list">${lines('Art Director')}</div><nav class="v-links" aria-label="Pages">${work}${about}</nav>${name}`,
+  },
 };
 
 // Example 3's layout in example 4's fonts
@@ -113,11 +124,10 @@ versions['example-3b'] = {
   css: `${versions['example-3'].css}
 .v-name { font-family: 'League Spartan'; font-weight: 900; letter-spacing: -.055em; word-spacing: -.05em; line-height: .74; }
 .v-hello { font-family: 'Instrument Serif', serif; font-weight: 400; letter-spacing: -.02em; }
-.v-hello p { font-size: clamp(27px, 2.9vw, 54px); line-height: 1.08; max-width: none; }
-.v-hello p span { display: block; white-space: nowrap; }
+.v-hello p { font-size: clamp(27px, 2.9vw, 54px); line-height: 1.08; }
 .v-hello a { font-size: clamp(25px, 2.3vw, 42px); line-height: 1.08; font-style: italic; }
-${small} { .v-hello p { font-size: 29px; } }`,
-  html: versions['example-3'].html.replace(/<p>[^<]*<\/p>/, () => '<p><span>Hi, I’m an <em>Art Director</em></span> <span>based in Vancouver, Canada.</span></p>'),
+${small} { .v-hello p { font-size: min(29px, 6.9vw); } }`,
+  html: versions['example-3'].html.replace(lines(), () => lines('Graphic Designer', 'Art Director')),
 };
 
 const script = `<script>
@@ -141,16 +151,17 @@ const script = `<script>
 })();
 </script>`;
 
+const keepIntro = ['example-2', 'example-4']; // these do not have the line in the hero, so it stays below the photo
 for (const [id, v] of Object.entries(versions)) {
   write(id, base
     .replace(/<section class="hero">[\s\S]*?<\/section>/, () => `<section class="hero">${v.html}</section>`)
-    .replace('</head>', () => `<link href="https://fonts.googleapis.com/css2?family=${v.fonts}&display=swap" rel="stylesheet">\n<style>${shared}${v.css}</style>\n</head>`)
+    .replace('</head>', () => `<link href="https://fonts.googleapis.com/css2?family=${v.fonts}&display=swap" rel="stylesheet">\n<style>${keepIntro.includes(id) ? '' : noIntro}${shared}${v.css}</style>\n</head>`)
     .replace('</body>', () => `${script}\n</body>`));
 }
 
 // ---------- Side by side ----------
 // The serif version stays saved, at /versions/serif and as the git tag header-serif, but is not listed
-const cards = [['sans', 'Large sans serif: photo in front of the name'], ['example-2', 'Example 2: name along the bottom'], ['example-3', '3a: title behind the photo, with your intro'], ['example-3b', '3b: layout of 3a, fonts of 4a and 4b'], ['example-4', '4a: project names'], ['example-4-intro', '4b: short intro']];
+const cards = [['sans', 'Large sans serif: photo in front of the name'], ['example-2', 'Example 2: name along the bottom'], ['example-3', '3a: title behind the photo, original fonts'], ['example-3b', '3b: layout of 3a, fonts of 4a and 4b'], ['example-4', '4a: project names'], ['example-4-intro', '4b: short intro']];
 fs.writeFileSync(`${OUT}/index.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Header versions</title><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex">
 <style>body{margin:0;padding:24px;background:#fff;color:#111;font:16px/1.4 system-ui}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:30px 24px;max-width:1700px;margin:auto}h2{font-size:17px;font-weight:600;margin:0 0 10px}h2 a{font-weight:400;margin-left:10px;color:#0a58ca}.r{display:grid;grid-template-columns:3.243fr 1fr;gap:10px}.f{position:relative;overflow:hidden;background:#ddd}.d{aspect-ratio:1440/900}.p{aspect-ratio:375/760}iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}</style>
 <main>${cards.map(([id, t]) => `<section><h2>${t}<a href="/versions/${id}">Open full size</a></h2><div class="r"><div class="f d"><iframe title="${t}, desktop" src="/versions/${id}" data-w="1440" data-h="900"></iframe></div><div class="f p"><iframe title="${t}, phone" src="/versions/${id}" data-w="375" data-h="760"></iframe></div></div></section>`).join('\n')}</main>
