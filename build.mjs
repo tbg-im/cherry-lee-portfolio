@@ -81,6 +81,12 @@ function campaignCard(c, sizes) {
 </a>`;
 }
 
+// Work and About in the bottom corners of the first screen: the homepage and About
+const footLinks = (current, line = '') => `<div class="hero__foot">
+    ${line}
+    <nav aria-label="Pages">${[['/work', 'Work'], ['/about', 'About']].map(([href, label]) => `<a href="${href}"${current === href ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+  </div>`;
+
 // ---------- Home ----------
 function home() {
   const layer = (cls, image) => `<div class="hero__media" aria-hidden="true">${site.heroPhotos.map((n, i) => `<div class="${cls}"${i === 0 ? ' data-on' : ''}>${image(n, i)}</div>`).join('')}</div>`;
@@ -90,10 +96,7 @@ ${nav('/')}
   ${layer('slide', (n, i) => img(n, { eager: i === 0 }))}
   <div class="hero__name"><p class="hero__word" aria-hidden="true">${site.name.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</p></div>
   ${layer('cutout', (n) => `<img src="${imgUrl(`${n}-cut`)}" width="${meta[n].w}" height="${meta[n].h}" alt="">`)}
-  <div class="hero__foot">
-    <p>${site.heroLine.map((l) => `<span>${l}</span>`).join(' ')}</p>
-    <nav aria-label="Pages"><a href="/work">Work</a><a href="/about">About</a></nav>
-  </div>
+  ${footLinks('/', `<p>${site.heroLine.map((l) => `<span>${l}</span>`).join(' ')}</p>`)}
 </section>
 <main id="content">
   <h1 class="sr">${site.name}</h1>
@@ -267,18 +270,17 @@ ${footer()}`;
 }
 
 // ---------- About ----------
-// First screen: the greeting in large type with a photobooth portrait over it and a card at the foot. Then the bio.
+// First screen: the greeting in large type with a photobooth portrait over it. Then the bio.
 // Softens and roughens the edge of the large type, like ink on paper. Sizes are in pixels, so small screens have their own.
 const ink = (id, soft, rough) => `<filter id="${id}" x="-2%" y="-5%" width="104%" height="110%"><feGaussianBlur stdDeviation="${soft}"/><feComponentTransfer result="soft"><feFuncA type="linear" slope="7" intercept="-3"/></feComponentTransfer><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed="4"/><feDisplacementMap in="soft" scale="${rough}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
 function aboutPage() {
   return `${head({ title: `About — ${site.name}`, description: strip(about.paragraphs[0]), pathName: '/about', body: 'bio' })}
-${nav('/about')}
 <svg width="0" height="0" class="about__ink" aria-hidden="true">${ink('ink', 2.6, 2.4)}${ink('ink-sm', 1.1, 1.2)}</svg>
 <main id="content" class="about">
   <section class="about__top">
     <h1 class="about__name">${about.title.map((l) => `<span>${l}</span>`).join(' ')}</h1>
     <figure class="about__ph">${img(about.portrait, { sizes: '(min-width: 800px) 30vw, 60vw', eager: true, alt: 'Photobooth portrait of Cherry Lee, winking with a finger to the lips' })}</figure>
-    <p class="about__card">${about.card.map((l) => `<span>${l}</span>`).join(' ')}</p>
+    ${footLinks('/about')}
   </section>
   <section class="about__copy" data-reveal>
     ${about.paragraphs.map((b) => `<p>${b}</p>`).join('\n    ')}
