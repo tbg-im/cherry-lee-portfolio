@@ -4,7 +4,7 @@ node_modules
 .DS_Store
 
 # Empty project pages: built for local preview, kept off the live site until filled in
-public/work/art-direction-*.html
+public/work/stow.html
 public/work/adrien-brody-aluminum.html
 
 # Header options, for local preview only: node versions/build.mjs
