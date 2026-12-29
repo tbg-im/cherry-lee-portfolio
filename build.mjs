@@ -270,22 +270,15 @@ ${footer()}`;
 }
 
 // ---------- About ----------
-// First screen: the greeting in large type with a photobooth portrait over it. Then the bio.
-// Softens and roughens the edge of the large type, like ink on paper. Sizes are in pixels, so small screens have their own.
-const ink = (id, soft, rough) => `<filter id="${id}" x="-2%" y="-5%" width="104%" height="110%"><feGaussianBlur stdDeviation="${soft}"/><feComponentTransfer result="soft"><feFuncA type="linear" slope="7" intercept="-3"/></feComponentTransfer><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed="4"/><feDisplacementMap in="soft" scale="${rough}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
+// One screen: the greeting in large type, a photobooth portrait over it, the bio around the portrait,
+// and Work and About in the same corners as on the homepage.
 function aboutPage() {
   return `${head({ title: `About — ${site.name}`, description: strip(about.paragraphs[0]), pathName: '/about', body: 'bio' })}
-<svg width="0" height="0" class="about__ink" aria-hidden="true">${ink('ink', 2.6, 2.4)}${ink('ink-sm', 1.1, 1.2)}</svg>
 <main id="content" class="about">
-  <section class="about__top">
-    <h1 class="about__name">${about.title.map((l) => `<span>${l}</span>`).join(' ')}</h1>
-    <figure class="about__ph">${img(about.portrait, { sizes: '(min-width: 800px) 30vw, 60vw', eager: true, alt: 'Photobooth portrait of Cherry Lee, winking with a finger to the lips' })}</figure>
-    ${footLinks('/about')}
-  </section>
-  <section class="about__copy" data-reveal>
-    ${about.paragraphs.map((b) => `<p>${b}</p>`).join('\n    ')}
-    <p class="about__cta"><a href="mailto:${site.email}">Let’s work together</a></p>
-  </section>
+  <h1 class="about__name">${about.title.map((l) => `<span>${l}</span>`).join(' ')}</h1>
+  <figure class="about__ph">${img(about.portrait, { sizes: '(min-width: 800px) 25vw, 60vw', eager: true, alt: 'Photobooth portrait of Cherry Lee, winking with a finger to the lips' })}</figure>
+  ${about.paragraphs.map((b) => `<p class="about__p">${b}</p>`).join('\n  ')}
+  ${footLinks('/about', `<p><a href="mailto:${site.email}">Let’s work together</a></p>`)}
 </main>
 ${footer()}`;
 }
