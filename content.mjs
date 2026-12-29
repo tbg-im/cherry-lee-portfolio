@@ -365,10 +365,10 @@ const field = {
   ...emptyArtDirection,
   slug: 'field',
   src: 'field',
-  count: 2,
+  count: 3,
   home: true,
   cover: 'field-cover',
-  hero: '71% 50%',
+  hero: '11% 22%',
   title: 'Field',
   client: 'Monos',
 };
