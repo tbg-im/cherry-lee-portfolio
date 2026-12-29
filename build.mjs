@@ -81,6 +81,8 @@ function campaignCard(c, sizes) {
 </a>`;
 }
 
+// The large name on the homepage and About: one line, or two on phones
+const nameWords = site.name.split(' ').map((w) => `<span>${w}</span>`).join(' ');
 // Work and About in the bottom corners of the first screen: the homepage and About
 const footLinks = (current, line = '') => `<div class="hero__foot">
     ${line}
@@ -94,7 +96,7 @@ function home() {
 ${nav('/')}
 <section class="hero">
   ${layer('slide', (n, i) => img(n, { eager: i === 0 }))}
-  <div class="hero__name"><p class="hero__word" aria-hidden="true">${site.name.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</p></div>
+  <div class="hero__name"><p class="hero__word" aria-hidden="true">${nameWords}</p></div>
   ${layer('cutout', (n) => `<img src="${imgUrl(`${n}-cut`)}" width="${meta[n].w}" height="${meta[n].h}" alt="">`)}
   ${footLinks('/', `<p>${site.heroLine.map((l) => `<span>${l}</span>`).join(' ')}</p>`)}
 </section>
@@ -270,15 +272,17 @@ ${footer()}`;
 }
 
 // ---------- About ----------
-// One screen: the greeting in large type, a photobooth portrait over it, the bio around the portrait,
-// and Work and About in the same corners as on the homepage.
+// One screen: the name, Work and About exactly where they are on the homepage, with a photobooth portrait
+// hanging from the name and the bio under it.
 function aboutPage() {
   return `${head({ title: `About — ${site.name}`, description: strip(about.paragraphs[0]), pathName: '/about', body: 'bio' })}
 <main id="content" class="about">
-  <h1 class="about__name">${about.title.map((l) => `<span>${l}</span>`).join(' ')}</h1>
-  <figure class="about__ph">${img(about.portrait, { sizes: '(min-width: 800px) 25vw, 60vw', eager: true, alt: 'Photobooth portrait of Cherry Lee, winking with a finger to the lips' })}</figure>
-  ${about.paragraphs.map((b) => `<p class="about__p">${b}</p>`).join('\n  ')}
-  ${footLinks('/about', `<p><a href="mailto:${site.email}">Let’s work together</a></p>`)}
+  <div class="hero__name"><h1 class="hero__word">${nameWords}</h1></div>
+  <figure class="about__ph">${img(about.portrait, { sizes: '(min-width: 800px) 20vw, 50vw', eager: true, alt: 'Photobooth portrait of Cherry Lee, winking with a finger to the lips' })}</figure>
+  <div class="about__copy">
+    ${about.paragraphs.map((b) => `<p>${b}</p>`).join('\n    ')}
+  </div>
+  ${footLinks('/about')}
 </main>
 ${footer()}`;
 }

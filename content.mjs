@@ -14,7 +14,6 @@ export const site = {
 };
 
 export const about = {
-  title: ['Hi, I’m', 'Cherry'], // the large name, on two lines
   portrait: 'about-01', // about-00 is the earlier portrait with the coffee cup
   paragraphs: [
     'I’m an art director and coffee enthusiast based in Vancouver, Canada. I hold a Bachelor of Design with a major in Communication Design from <a href="https://www.ecuad.ca/" target="_blank" rel="noopener">Emily Carr University of Art + Design</a> and I am currently at <a href="https://ca.monos.com/pages/our-story" target="_blank" rel="noopener">Monos</a>.',
