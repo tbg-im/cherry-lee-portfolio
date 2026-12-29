@@ -346,9 +346,9 @@ const sunglasses = {
     { kind: 'images', blocks: [
       { kind: 'row', ar: '4/5', images: [1, 2] },
       { kind: 'collage', columns: [[8, 3], [5, 4], [6, 7]] },
-      { kind: 'row', ar: '3/2', images: [9] },
-      { kind: 'split', ars: [0.667, 1.5], images: [10, 11] },
       { kind: 'video', file: 'sunglasses-film', ar: '16/9', loop: true, label: 'Monos sunglasses campaign film' },
+      { kind: 'split', ars: [0.667, 1.5], images: [10, 11] },
+      { kind: 'row', ar: '3/2', images: [9] },
     ] },
     ...emptyStudioCampaign.sections.slice(1),
   ],
