@@ -329,12 +329,37 @@ const emptyStudioCampaign = {
   ],
 };
 
+// Still life and model shots alternate all the way down. The deck, behind the scenes, design work and result are still to come.
+const sunglasses = {
+  ...emptyStudioCampaign,
+  slug: 'sunglasses',
+  src: 'sunglasses',
+  count: 15,
+  cover: 'sunglasses-00',
+  hero: '41% 40%',
+  title: 'Sunglasses',
+  client: 'Monos',
+  year: '2026',
+  summary: 'A launch campaign for Monos sunglasses, pairing studio portraits with backlit still life.', // draft: Cherry to confirm
+  sections: [
+    { kind: 'images', blocks: [
+      { kind: 'row', ar: '4/5', images: [1, 2] },
+      { kind: 'carousel', per: 3, ar: '3/4', images: [3, 4, 5, 6, 7, 8] },
+      { kind: 'row', ar: '3/2', images: [9] },
+      { kind: 'mosaic', images: [10, 11, 12, 13] },
+      { kind: 'video', file: 'sunglasses-film', ar: '16/9', loop: true, label: 'Monos sunglasses campaign film' },
+      { kind: 'row', ar: '3/2', images: [14] },
+    ] },
+    ...emptyStudioCampaign.sections.slice(1),
+  ],
+};
+
 export const campaigns = [
   { ...emptyCampaign, slug: 'monos-campaign-1' },
   { ...emptyCampaign, slug: 'monos-campaign-2' },
   { ...emptyArtDirection, slug: 'art-direction-1' },
   { ...emptyArtDirection, slug: 'art-direction-2' },
-  { ...emptyStudioCampaign, slug: 'art-direction-3' },
+  sunglasses,
   { ...emptyStudioCampaign, slug: 'art-direction-4' },
 ];
 
