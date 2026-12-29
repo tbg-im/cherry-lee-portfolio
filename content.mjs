@@ -341,9 +341,9 @@ const adrienBrody = {
   src: 'adrien-brody-aluminum',
   count: 1,
   home: true,
-  cover: 'adrien-brody-aluminum-00',
+  cover: 'adrien-brody-aluminum-cover',
   hero: '59% 40%',
-  title: 'Adrien Brody Aluminum',
+  title: 'Aluminum ft. Adrien Brody',
   client: 'Monos',
 };
 
