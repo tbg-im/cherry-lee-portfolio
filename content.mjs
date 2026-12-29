@@ -368,7 +368,7 @@ const field = {
   count: 3,
   home: true,
   cover: 'field-cover',
-  hero: '11% 22%',
+  hero: '11% 86%',
   title: 'Field',
   client: 'Monos',
 };
