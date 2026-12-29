@@ -336,6 +336,7 @@ const sunglasses = {
   slug: 'sunglasses',
   src: 'sunglasses',
   count: 12,
+  home: true,
   cover: 'sunglasses-00',
   hero: '41% 40%',
   title: 'Sunglasses',
