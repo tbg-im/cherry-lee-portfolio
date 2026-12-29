@@ -5,12 +5,12 @@ export const site = {
   place: 'Vancouver, Canada',
   email: 'l.cherry97@gmail.com',
   linkedin: 'https://www.linkedin.com/in/cherry-l-75b2a1119/',
-  // The small row under the large name on the homepage
+  // The small row at the foot of the homepage photo. A line is text, or [text, link].
   heroRow: [
-    { lines: ['Portfolio', '2026'] },
-    { lines: ['Art Direction', '&amp; Design'] },
-    { lines: ['Vancouver', 'Canada'] },
-    { lines: ['Connect', 'LinkedIn'], href: 'https://www.linkedin.com/in/cherry-l-75b2a1119/' },
+    ['Art Direction', '&amp; Design'],
+    ['Vancouver', 'Canada'],
+    [['Work', '/work'], ['About', '/about']],
+    ['Connect', ['LinkedIn', 'https://www.linkedin.com/in/cherry-l-75b2a1119/']],
   ],
   intro: 'Hi, I’m Cherry Lee, an Art Director based in Vancouver, Canada.',
 };

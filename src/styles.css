@@ -56,17 +56,20 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 /* ---------- Hero ---------- */
 .hero { position: relative; height: 100svh; min-height: 420px; overflow: hidden; background: #2a2622; color: #fff; }
 .hero__media, .hero__scrim { position: absolute; inset: 0; }
-.hero__scrim { background: linear-gradient(transparent 45%, rgba(0, 0, 0, 0.4)), rgba(0, 0, 0, 0.18); }
+.hero__scrim { background: linear-gradient(rgba(0, 0, 0, 0.12), transparent 40%, transparent 70%, rgba(0, 0, 0, 0.35)), rgba(0, 0, 0, 0.2); }
 .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
 .slide[data-on] { opacity: 1; }
 .slide img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 7s linear; }
 .slide[data-on] img { transform: scale(1); }
 /* The name fills the width of the page: 100cqw divided by its length in ems. The font is Neue Montreal once its
    web licence is bought and the files are added; Inter Tight is the free stand-in. */
-.hero__name { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; container-type: inline-size; font-family: 'PP Neue Montreal', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; }
-.hero__word { font-size: calc(100cqw / 5.26); line-height: 1; letter-spacing: -0.025em; text-transform: uppercase; margin: 0 0 0.17em -0.036em; white-space: nowrap; }
+.hero__name { position: absolute; inset: 0 var(--gutter); display: flex; flex-direction: column; justify-content: space-between; container-type: inline-size; font-family: 'PP Neue Montreal', 'Inter Tight', 'Helvetica Neue', Arial, sans-serif; }
+.hero__word { font-size: calc(100cqw / 5.26); line-height: 1; letter-spacing: -0.025em; text-transform: uppercase; margin: calc(var(--gutter) - 0.137em) 0 0 -0.036em; white-space: nowrap; }
 .hero__row { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 8px; border-top: 1px solid rgba(255, 255, 255, 0.35); padding: 1.5cqw 0 max(28px, 4cqw); font-size: clamp(11px, 0.6vw + 9.5px, 21px); line-height: 1.25; letter-spacing: -0.01em; }
 .hero__row a:hover { opacity: 0.55; }
+/* On the homepage the name and page links are in the hero, so the bar waits until it has scrolled away */
+.home .top { transition: color 0.3s, opacity 0.3s, visibility 0.3s; }
+.home .top:not(.is-past) { opacity: 0; visibility: hidden; }
 
 /* ---------- Home ---------- */
 .intro { max-width: var(--max); margin: 0 auto; padding: clamp(90px, 16vw, 220px) var(--gutter) clamp(60px, 9vw, 130px); display: grid; grid-template-columns: repeat(12, 1fr); }
@@ -236,6 +239,7 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
   body { font-size: 18px; }
   .display { font-size: 29px; }
   .top nav { justify-content: flex-end; gap: 18px; }
+  .hero__row { font-size: clamp(11px, 3.4vw, 14px); line-height: 1.6; }
   .intro { display: block; }
   .intro .display { font-size: 33px; }
   .grid { grid-template-columns: repeat(2, 1fr); column-gap: 26px; row-gap: 40px; }

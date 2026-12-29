@@ -92,7 +92,7 @@ ${nav('/')}
   <div class="hero__name">
     <p class="hero__word" aria-hidden="true">${site.name}</p>
     <ul class="hero__row">
-      ${site.heroRow.map(({ lines, href }) => `<li>${href ? `<a href="${href}" target="_blank" rel="noopener">${lines.join('<br>')}</a>` : lines.join('<br>')}</li>`).join('\n      ')}
+      ${site.heroRow.map((lines) => `<li>${lines.map((l) => (Array.isArray(l) ? `<a href="${l[1]}"${l[1].startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l[0]}</a>` : l)).join('<br>')}</li>`).join('\n      ')}
     </ul>
   </div>
 </section>
