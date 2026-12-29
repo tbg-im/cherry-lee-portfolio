@@ -175,6 +175,13 @@ function block(b, p) {
   if (b.kind === 'video') {
     return `<div class="show show--video" style="${ar}" data-reveal><video controls playsinline preload="none"${b.loop ? ' loop' : ''} poster="/video/${b.file}-poster.jpg" aria-label="${b.label}"><source src="/video/${b.file}.mp4" type="video/mp4"></video></div>`;
   }
+  if (b.kind === 'collage') {
+    // Height of each image, and so of each column, for a width of 1. Placeholders count as 2:3 portraits.
+    const tall = (k) => (k.todo ? 1.5 : 1 / meta[`${p.src}-${pad(k)}`].ar);
+    const widths = b.columns.map((c) => 1 / c.reduce((a, k) => a + tall(k), 0));
+    const total = widths.reduce((a, w) => a + w, 0);
+    return `<div class="show show--collage" style="--ar:${total.toFixed(4)};grid-template-columns:${widths.map((w) => `${(w / total).toFixed(4)}fr`).join(' ')}" data-reveal>${b.columns.map((c, i) => `<div>${c.map((k) => shot(k, `${Math.round((84 * widths[i]) / total)}vw`).replace('<figure', `<figure style="flex-grow:${tall(k).toFixed(4)}"`)).join('')}</div>`).join('')}</div>`;
+  }
   if (b.kind === 'mosaic') {
     return `<div class="show show--mosaic" data-reveal>${b.images.map((n) => shot(n, '42vw')).join('')}</div>`;
   }

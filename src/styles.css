@@ -202,6 +202,9 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 .show--bleed { margin-inline: calc(var(--side) * -1); }
 .show--bleed .slot { border-inline: 0; }
 .show--solo { width: var(--w); justify-self: center; margin-block: clamp(28px, 6vw, 100px); }
+.show--collage { display: grid; gap: var(--gap); aspect-ratio: var(--ar); }
+.show--collage > div { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; min-height: 0; }
+.show--collage figure { flex: 1 1 0; min-height: 0; }
 .show--mosaic { display: grid; grid-template-columns: 345fr 599fr 243fr; grid-template-rows: 1fr 1fr; gap: clamp(4px, 0.85vw, 12px); aspect-ratio: 1210/507; }
 .show--mosaic figure { min-height: 0; }
 .show--mosaic figure:nth-child(-n+2) { grid-row: 1 / 3; }

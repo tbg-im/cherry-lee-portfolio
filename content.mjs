@@ -32,6 +32,7 @@ export const about = {
 // indexes (`${src}-NN`); `ar` is the crop; `pos` moves the crop. Block kinds:
 //   row       images side by side (one image = full width; `bleed: true` runs to the screen edges, `width: 46` centres it at 46%)
 //   split     different shapes side by side at one height; `ars` gives each image's width ÷ height
+//   collage   uncropped images stacked in `columns`, whose widths are worked out so they all end level
 //   mosaic    tall image, large image, then two stacked
 //   carousel  sideways, `per` images at a time
 //   video     a file in public/video with a matching -poster.jpg
@@ -334,7 +335,7 @@ const sunglasses = {
   ...emptyStudioCampaign,
   slug: 'sunglasses',
   src: 'sunglasses',
-  count: 15,
+  count: 14,
   cover: 'sunglasses-00',
   hero: '41% 40%',
   title: 'Sunglasses',
@@ -344,11 +345,10 @@ const sunglasses = {
   sections: [
     { kind: 'images', blocks: [
       { kind: 'row', ar: '4/5', images: [1, 2] },
-      { kind: 'carousel', per: 3, ar: '3/4', images: [3, 4, 5, 6, 7, 8] },
+      { kind: 'collage', columns: [[8, 3], [5, 4], [6, 7]] },
       { kind: 'row', ar: '3/2', images: [9] },
       { kind: 'mosaic', images: [10, 11, 12, 13] },
       { kind: 'video', file: 'sunglasses-film', ar: '16/9', loop: true, label: 'Monos sunglasses campaign film' },
-      { kind: 'row', ar: '3/2', images: [14] },
     ] },
     ...emptyStudioCampaign.sections.slice(1),
   ],
