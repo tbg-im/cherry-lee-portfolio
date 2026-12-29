@@ -92,8 +92,6 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 .card__s, .index__n, .pager .muted { color: #666663; } /* darker than --grey: the light weight reads fainter */
 .card__s { font-size: 12.5px; }
 
-.btn { display: inline-block; background: var(--ink); color: #fff; border-radius: 2px; padding: 8px 16px; font-size: 16px; transition: opacity 0.2s; }
-.btn:hover { opacity: 0.7; }
 
 /* ---------- Grid / list ---------- */
 .page { padding-top: 64px; min-height: 80svh; }
@@ -151,14 +149,25 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 
 /* ---------- About ---------- */
 .bio .top { position: absolute; }
-.about { display: grid; grid-template-columns: 381fr 700fr; column-gap: 9.5vw; align-items: start; padding: clamp(96px, 8.7vw, 150px) 15vw clamp(80px, 10vw, 160px) 8vw; min-height: calc(100svh - 50px); }
-.about__ph img { width: 100%; }
-.about__copy { font-size: clamp(18px, 1.35vw, 22px); line-height: 1.6; }
-.about__copy .display { font-size: clamp(36px, 3.45vw, 60px); margin-bottom: 28px; }
+/* The homepage cream, with a laid paper texture */
+.bio { background: #fffbe8; }
+.bio::before { content: ''; position: fixed; inset: 0; z-index: -1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .18 0 0 0 1.1 -.42'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"); opacity: 0.16; }
+.about { font-family: 'Instrument Serif', Garamond, Georgia, serif; text-align: center; }
+.about__ink { position: absolute; }
+/* --s is the size of the greeting; the portrait hangs from its second line */
+.about__top { --s: max(76px, min(25.5vw, 25svh)); min-height: 100svh; padding: 74px var(--gutter) calc(var(--gutter) * 1.4); display: flex; flex-direction: column; align-items: center; }
+.about__name { font-family: 'League Spartan', 'Futura', 'Arial Black', sans-serif; font-weight: 900; font-size: var(--s); line-height: 0.92; letter-spacing: -0.035em; text-transform: uppercase; filter: url(#ink); }
+.about__name span { display: block; white-space: nowrap; }
+.about__ph { position: relative; margin: calc(var(--s) * -0.4) 0 26px; }
+.about__ph img { width: auto; height: max(210px, 30svh); border-radius: 2px; }
+.about__card { margin-top: auto; width: min(400px, 100%); border: 1px solid; font-size: 16px; line-height: 1.2; }
+.about__card span { display: block; padding: 7px 12px 8px; }
+.about__card span:nth-child(2) { border: solid; border-width: 1px 0; padding: 6px 12px 12px; font-size: 50px; font-style: italic; line-height: 1; letter-spacing: -0.02em; }
+.about__copy { max-width: 800px; margin: 0 auto; padding: clamp(70px, 9vw, 140px) var(--gutter) clamp(80px, 10vw, 160px); font-size: clamp(23px, 1.95vw, 32px); line-height: 1.28; letter-spacing: -0.01em; text-wrap: pretty; }
 .about__copy p + p { margin-top: 1em; }
-.about__copy p a:not(.btn) { border-bottom: 1px solid currentColor; }
-.about__copy p a:not(.btn):hover { opacity: 0.55; }
-.about__copy .about__cta { margin-top: 32px; }
+.about__copy a { border-bottom: 1px solid; font-style: italic; transition: opacity 0.2s; }
+.about__copy a:hover { opacity: 0.55; }
+.about__copy .about__cta { margin-top: 1.3em; font-size: 1.7em; line-height: 1.1; }
 
 /* ---------- Pager ---------- */
 .pager { max-width: var(--max); margin: 0 auto; padding: 28px calc(var(--gutter) * 2) clamp(80px, 10vw, 140px); display: flex; justify-content: space-between; border-top: 1px solid var(--line); }
@@ -279,9 +288,9 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
   .arrow { width: 28px; height: 28px; font-size: 13px; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.16); }
   .arrow--prev { left: -16px; }
   .arrow--next { right: -16px; }
-  .about { display: block; padding: 84px 8vw 70px; min-height: 0; }
-  .about__ph { margin-bottom: 36px; max-width: 420px; }
-  .about__copy .display { margin-bottom: 20px; }
+  .about__name { filter: url(#ink-sm); }
+  .about__ph img { height: max(200px, 35svh); }
+  .about__card { width: min(300px, 100%); font-size: 15px; }
 }
 @media (max-width: 799px) and (min-height: 501px) {
   /* The name stacks on two lines, so the first name sets the size. Not on phones held sideways, which are too short. */

@@ -267,17 +267,23 @@ ${footer()}`;
 }
 
 // ---------- About ----------
-// Portrait beside the greeting and bio, following cherryleedesign.com/about.
+// First screen: the greeting in large type with a photobooth portrait over it and a card at the foot. Then the bio.
+// Softens and roughens the edge of the large type, like ink on paper. Sizes are in pixels, so small screens have their own.
+const ink = (id, soft, rough) => `<filter id="${id}" x="-2%" y="-5%" width="104%" height="110%"><feGaussianBlur stdDeviation="${soft}"/><feComponentTransfer result="soft"><feFuncA type="linear" slope="7" intercept="-3"/></feComponentTransfer><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed="4"/><feDisplacementMap in="soft" scale="${rough}" xChannelSelector="R" yChannelSelector="G"/></filter>`;
 function aboutPage() {
   return `${head({ title: `About — ${site.name}`, description: strip(about.paragraphs[0]), pathName: '/about', body: 'bio' })}
 ${nav('/about')}
+<svg width="0" height="0" class="about__ink" aria-hidden="true">${ink('ink', 2.6, 2.4)}${ink('ink-sm', 1.1, 1.2)}</svg>
 <main id="content" class="about">
-  <figure class="about__ph" data-reveal>${img(about.portrait, { sizes: '(min-width: 800px) 27vw, 84vw', eager: true, alt: 'Portrait of Cherry Lee holding a coffee cup' })}</figure>
-  <div class="about__copy">
-    <h1 class="display">${about.title}</h1>
+  <section class="about__top">
+    <h1 class="about__name">${about.title.map((l) => `<span>${l}</span>`).join(' ')}</h1>
+    <figure class="about__ph">${img(about.portrait, { sizes: '(min-width: 800px) 30vw, 60vw', eager: true, alt: 'Photobooth portrait of Cherry Lee, winking with a finger to the lips' })}</figure>
+    <p class="about__card">${about.card.map((l) => `<span>${l}</span>`).join(' ')}</p>
+  </section>
+  <section class="about__copy" data-reveal>
     ${about.paragraphs.map((b) => `<p>${b}</p>`).join('\n    ')}
-    <p class="about__cta"><a class="btn" href="mailto:${site.email}">Let’s work together</a></p>
-  </div>
+    <p class="about__cta"><a href="mailto:${site.email}">Let’s work together</a></p>
+  </section>
 </main>
 ${footer()}`;
 }
