@@ -127,7 +127,7 @@ ${nav('/work')}
   <h1 class="sr">Work</h1>
   <section class="index" data-view="index" aria-label="Index of work">
     <ol class="index__list">
-      ${shown.map((p, i) => `<li><a href="/work/${p.slug}"><span class="index__ph">${img(p.cover, { sizes: '(min-width: 800px) 45vw, 70vw' }).replace('<img', p.spinePos ? `<img style="object-position:${p.spinePos}"` : '<img')}</span><span class="index__n">${pad(i + 1, 3)}</span><span class="index__t">${p.title}</span><span class="index__s">${sub(p)}</span></a></li>`).join('\n      ')}
+      ${shown.map((p, i) => `<li><a href="/work/${p.slug}"><span class="index__ph">${img(p.cover, { sizes: '(min-width: 800px) 45vw, 70vw' })}</span><span class="index__n">${pad(i + 1, 3)}</span><span class="index__t">${p.title}</span><span class="index__s">${sub(p)}</span></a></li>`).join('\n      ')}
     </ol>
   </section>
   <section class="grid" data-view="grid" aria-label="All work" hidden>
@@ -269,8 +269,7 @@ function campaign(c) {
     ${inside}
   </section>`;
   };
-  const hero = c.heroPair ? `<div class="hero__still hero__still--pair">${c.heroPair.map(([n, pos]) => `<div style="--pos:${pos}">${img(`${c.src}-${pad(n)}`, { eager: true, sizes: '(max-aspect-ratio: 4/5) 100vw, 50vw', alt: `${name} — image ${n + 1} of ${c.count}` })}</div>`).join('')}</div>`
-    : c.hero?.todo
+  const hero = c.hero?.todo
     ? `<div class="hero__still hero__still--todo"><span>${c.hero.todo}</span></div>`
     : `<div class="hero__still"${c.hero ? ` style="--pos:${c.hero}"` : ''}>${img(`${c.src}-00`, { eager: true, alt: `${name} — image 1 of ${c.count}` })}</div>`;
   return `${head({ title: `${name} — ${site.name}`, description: plain(c.summary), pathName: `/work/${c.slug}`, body: 'project over' }).replace('<title>', c.home ? '<title>' : '<meta name="robots" content="noindex">\n<title>')}

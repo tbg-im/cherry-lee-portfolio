@@ -235,10 +235,6 @@ body:not(.over) .top a:not([aria-current]):hover { color: var(--ink); opacity: 1
 /* Placeholders for material still to come */
 .slot, .gallery .slot, .card__ph.slot { display: grid; place-items: center; padding: 8px; text-align: center; border: 1px dashed #b9a98a; background: #f4f0e3; }
 .slot span { font-family: var(--sans); font-size: 14px; line-height: 1.4; color: #75552f; }
-/* Two photos side by side, or one above the other on upright screens */
-.hero__still--pair { display: grid; grid-template-columns: 1fr 1fr; }
-.hero__still--pair > div { min-width: 0; min-height: 0; overflow: hidden; }
-@media (max-aspect-ratio: 4/5) { .hero__still--pair { grid-template-columns: none; grid-template-rows: 1fr 1fr; } }
 .hero__still--todo { display: grid; place-items: center; background: #6f6a5e; font-family: var(--sans); font-size: 14px; }
 .todo { font: inherit; }
 .todo { color: #8f6a3a; border-bottom: 1px dashed #b9a98a; }
