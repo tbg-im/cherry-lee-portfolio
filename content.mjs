@@ -336,10 +336,11 @@ const sunglasses = {
   ...emptyStudioCampaign,
   slug: 'sunglasses',
   src: 'sunglasses',
-  count: 12,
+  count: 13,
   home: true,
-  cover: 'sunglasses-cover', // the balaclava photo, on the homepage and Work
-  hero: '60% 31%',
+  cover: 'sunglasses-cover', // the same split screen as the header, as one image
+  spinePos: '30% 50%', // crop for the narrow strips on the Work page: the face, not the join
+  heroPair: [[0, '50% 31%'], [2, '50% 25%']], // split-screen header: image number and crop for each side
   title: 'Sunglasses',
   client: 'Monos',
   year: '2026',
@@ -349,7 +350,7 @@ const sunglasses = {
   team: null,
   sections: [
     { kind: 'images', blocks: [
-      { kind: 'row', ar: '4/5', images: [1, 2] },
+      { kind: 'row', ar: '4/5', images: [1, 12] },
       { kind: 'collage', columns: [[8, 3], [5, 4], [6, 7]] },
       { kind: 'video', file: 'sunglasses-film', ar: '16/9', loop: true, label: 'Monos sunglasses campaign film' },
       { kind: 'split', ars: [0.667, 1.5], images: [10, 11] },
