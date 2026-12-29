@@ -211,6 +211,7 @@ export const projects = [
 //   images   blocks as in `layout` above; `title` is optional
 //   pairs    a deck page or sketch beside the finished shot
 //   notes    label and text rows
+//   result   one large line of text
 export const todo = (text) => ({ todo: text });
 const todos = (text, n) => Array.from({ length: n }, () => todo(text));
 const pair = () => ({ page: todo('Art direction deck page'), shot: todo('Finished shot'), shotAr: 0.8 });
@@ -273,9 +274,20 @@ const emptyArtDirection = {
 };
 
 // Photo-led art direction projects: short text, then nearly all photography. Two different rhythms to pick from.
+// Both carry the same seven points: title, year and sentence; role; idea; deck to final image; design work; credits; result.
+const photoLed = {
+  ...emptyArtDirection,
+  summary: todo('One sentence on what the campaign was for.'),
+  idea: todo('The idea, in two or three sentences.'),
+  team: todo('photographer, stylist, team'),
+};
+const deckToFinal = { kind: 'pairs', id: 'deck', title: 'From the deck to the final image', pairs: [pair()] };
+// Optional: delete it from a project's sections when there is no result to share.
+const result = { kind: 'result', title: 'Result', text: todo('One result you’re allowed to share: sales, reach, press or a sell-out.') };
+
 // 1: a story shot on location, paced like a magazine feature, wide scenes against quiet single portraits.
 const emptyLocationStory = {
-  ...emptyArtDirection,
+  ...photoLed,
   sections: [
     { kind: 'images', blocks: [
       { kind: 'row', ar: '21/9', bleed: true, images: [todo('Wide scene that sets the place and mood')] },
@@ -285,15 +297,18 @@ const emptyLocationStory = {
       { kind: 'split', ars: [1.5, 0.8], images: [todo('Movement or candid moment'), todo('Full-length portrait')] },
       { kind: 'row', ar: '16/9', bleed: true, images: [todo('Closing image')] },
     ] },
-    { kind: 'images', id: 'design', title: 'Campaign design', blocks: [
-      { kind: 'row', ar: '4/5', images: [todo('Ad'), todo('Email'), todo('Web or print')] },
+    deckToFinal,
+    { kind: 'images', id: 'design', title: 'Design work', blocks: [
+      { kind: 'row', ar: '4/5', images: [todo('Ad'), todo('Email'), todo('Packaging')] },
+      { kind: 'split', ars: [1.5, 0.8], images: [todo('Web page'), todo('Sign')] },
     ] },
+    result,
   ],
 };
 
 // 2: a studio or product campaign, built from sets: looks, product, film, then behind the scenes.
 const emptyStudioCampaign = {
-  ...emptyArtDirection,
+  ...photoLed,
   sections: [
     { kind: 'images', blocks: [
       { kind: 'row', ar: '4/5', images: [todo('Lead image: person'), todo('Lead image: product')] },
@@ -302,12 +317,15 @@ const emptyStudioCampaign = {
       { kind: 'mosaic', images: [todo('Product, tall crop'), todo('Product still life'), todo('Close-up'), todo('Close-up')] },
       { kind: 'row', ar: '16/9', images: [todo('Campaign film, or a second wide image')] },
     ] },
+    deckToFinal,
     { kind: 'images', id: 'process', title: 'Behind the scenes', blocks: [
       { kind: 'row', ar: '1/1', images: [todo('Moodboard'), todo('Sketch or shot list'), todo('On set')] },
     ] },
-    { kind: 'images', id: 'design', title: 'Campaign design', blocks: [
-      { kind: 'split', ars: [1.5, 0.8], images: [todo('Website, sign or store'), todo('Ad or social')] },
+    { kind: 'images', id: 'design', title: 'Design work', blocks: [
+      { kind: 'split', ars: [1.5, 0.8], images: [todo('Web page'), todo('Ad')] },
+      { kind: 'row', ar: '4/5', images: [todo('Email'), todo('Sign'), todo('Packaging')] },
     ] },
+    result,
   ],
 };
 

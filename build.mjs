@@ -241,6 +241,12 @@ function campaign(c) {
     <dl>${x.rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${text(v)}</dd></div>`).join('')}</dl>
   </section>`;
     }
+    if (x.kind === 'result') {
+      return `<section class="case__notes">
+    <h2 class="label">${x.title}</h2>
+    <p class="display case__result">${text(x.text)}</p>
+  </section>`;
+    }
     if (!x.title) {
       return `<section class="gallery" aria-label="Campaign images">
     ${blocks(x.blocks)}
