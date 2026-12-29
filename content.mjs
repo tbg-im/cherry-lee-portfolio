@@ -356,7 +356,7 @@ const simonMiller = {
   home: true,
   cover: 'simon-miller-cover',
   hero: '68% 33%',
-  title: 'SIMON MILLER x Monos',
+  title: 'Simon Miller x Monos',
   client: 'Monos',
 };
 
