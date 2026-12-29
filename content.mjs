@@ -355,7 +355,7 @@ const stow = {
   count: 1,
   home: true,
   cover: 'stow-cover',
-  hero: '40% 20%',
+  hero: '36% 50%',
   title: 'Stow',
   client: 'Monos',
 };
