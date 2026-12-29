@@ -9,7 +9,6 @@ export const site = {
   heroRow: [
     ['Art Direction', '&amp; Design'],
     ['Vancouver', 'Canada'],
-    [['Work', '/work'], ['About', '/about']],
     ['Connect', ['LinkedIn', 'https://www.linkedin.com/in/cherry-l-75b2a1119/']],
   ],
   intro: 'Hi, I’m Cherry Lee, an Art Director based in Vancouver, Canada.',
