@@ -22,25 +22,9 @@ fs.writeFileSync(`${OUT}/sans.css`, git('header-sans:public/styles.css') + `\n.h
 const css = (html, name) => html.replace(/href="\/styles\.css[^"]*"/, `href="/versions/${name}.css"`);
 write('serif', css(git('header-serif:public/index.html'), 'serif'));
 const base = css(git('header-sans:public/index.html'), 'sans').replaceAll(site.intro, line);
-// The photo subjects sit in front of the name: name, then a cutout of each photo in the same place, then the links and small text.
-const cuts = ['monos-00', 'vitruvi-02', 'natural-habitat-00', 'monos-01'];
-const word = /<p class="hero__word"[\s\S]*?<\/p>/.exec(base)[0];
 write('sans', base
-  .replace(word, () => `${word}</div>
-  <div class="cuts" aria-hidden="true">${cuts.map((c) => `<div class="cut" style="--m:url(/versions/${c}.webp)"><img src="/versions/${c}.webp" alt=""></div>`).join('')}</div>
-  <div class="hero__name">`)
   .replace(/<ul class="hero__row">[\s\S]*?<\/ul>/, () => `<ul class="hero__row"><li>${line}</li></ul>`)
-  .replace('</head>', () => `<style>
-${noIntro}
-.hero__row { white-space: normal; }
-.cuts, .cut { position: absolute; inset: 0; pointer-events: none; }
-.cut { opacity: 0; transform: scale(1.06); transition: opacity 1.6s ease, transform 7s linear; }
-.cut img { width: 100%; height: 100%; object-fit: cover; }
-.cut::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.18) 25%, transparent 45%, transparent 60%, rgba(0,0,0,.42)), rgba(0,0,0,.2); -webkit-mask: var(--m) center / cover; mask: var(--m) center / cover; }
-/* These two sit lower so more of the name shows above them */
-${[[3, 0], [4, 14]].map(([n, y]) => `.slide:nth-child(${n}) img, .cut:nth-child(${n}) img { object-position: 50% ${y}%; } .cut:nth-child(${n})::after { -webkit-mask-position: 50% ${y}%; mask-position: 50% ${y}%; }`).join('\n')}
-${cuts.map((_, i) => `.hero:has(.slide:nth-child(${i + 1})[data-on]) .cut:nth-child(${i + 1})`).join(', ')} { opacity: 1; transform: none; }
-</style>\n</head>`));
+  .replace('</head>', () => `<style>${noIntro}\n@media (max-width: 480px) { .home .hero__row { font-size: 3.15vw; } }</style>\n</head>`));
 
 // ---------- New versions ----------
 const work = '<a href="/work">Work</a>', about = '<a href="/about">About</a>';
@@ -161,7 +145,7 @@ for (const [id, v] of Object.entries(versions)) {
 
 // ---------- Side by side ----------
 // The serif version stays saved, at /versions/serif and as the git tag header-serif, but is not listed
-const cards = [['sans', 'Large sans serif: photo in front of the name'], ['example-2', 'Example 2: name along the bottom'], ['example-3', '3a: title behind the photo, original fonts'], ['example-3b', '3b: layout of 3a, fonts of 4a and 4b'], ['example-4', '4a: project names'], ['example-4-intro', '4b: short intro']];
+const cards = [['sans', 'Large sans serif: name over the photo'], ['example-2', 'Example 2: name along the bottom'], ['example-3', '3a: title behind the photo, original fonts'], ['example-3b', '3b: layout of 3a, fonts of 4a and 4b'], ['example-4', '4a: project names'], ['example-4-intro', '4b: short intro']];
 fs.writeFileSync(`${OUT}/index.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Header versions</title><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex">
 <style>body{margin:0;padding:24px;background:#fff;color:#111;font:16px/1.4 system-ui}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:30px 24px;max-width:1700px;margin:auto}h2{font-size:17px;font-weight:600;margin:0 0 10px}h2 a{font-weight:400;margin-left:10px;color:#0a58ca}.r{display:grid;grid-template-columns:3.243fr 1fr;gap:10px}.f{position:relative;overflow:hidden;background:#ddd}.d{aspect-ratio:1440/900}.p{aspect-ratio:375/760}iframe{border:0;position:absolute;left:0;top:0;transform-origin:0 0}</style>
 <main>${cards.map(([id, t]) => `<section><h2>${t}<a href="/versions/${id}">Open full size</a></h2><div class="r"><div class="f d"><iframe title="${t}, desktop" src="/versions/${id}" data-w="1440" data-h="900"></iframe></div><div class="f p"><iframe title="${t}, phone" src="/versions/${id}" data-w="375" data-h="760"></iframe></div></div></section>`).join('\n')}</main>
