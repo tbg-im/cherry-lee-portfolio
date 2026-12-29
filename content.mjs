@@ -376,8 +376,8 @@ const field = {
 export const campaigns = [
   sunglasses,
   adrienBrody,
-  stow,
   field,
+  stow,
 ];
 
 const archivedNames = projects.filter((p) => p.archived).flatMap((p) => [p.src, p.cover]);
