@@ -224,30 +224,6 @@ const blank = {
   summary: todo('One sentence on what the campaign was for.'),
 };
 
-// Campaigns that also show the design work that came out of them.
-const emptyCampaign = {
-  ...blank,
-  client: 'Monos',
-  role: todo('art direction, layout, typography, on set'),
-  idea: todo('The idea, in two or three sentences. What the campaign set out to say, where the inspiration came from, and how it shaped the images.'),
-  sections: [
-    { kind: 'pairs', id: 'deck', title: 'From the deck to the final image', pairs: [pair()] },
-    { kind: 'images', blocks: [
-      { kind: 'mosaic', images: todos('Photo', 4) },
-      { kind: 'row', ar: '16/9', images: [todo('Film')] },
-    ] },
-    { kind: 'images', id: 'design', title: 'Design work', blocks: [
-      { kind: 'row', ar: '294/507', images: [todo('Ad or story'), todo('Ad or story'), todo('Email'), todo('Email')] },
-      { kind: 'row', ar: '16/9', images: [todo('Web page, sign or packaging')] },
-    ] },
-    { kind: 'notes', title: 'Credits', rows: [
-      ['Photographer', todo('Name')],
-      ['Stylist', todo('Name')],
-      ['Team', todo('Names and roles')],
-    ] },
-  ],
-};
-
 // Projects that are mainly art direction, kept short: the result, the role and team, how it got there, then the
 // images in use. Leave out the last section when there is no design work to show.
 const emptyArtDirection = {
@@ -359,9 +335,6 @@ const sunglasses = {
 };
 
 export const campaigns = [
-  { ...emptyCampaign, slug: 'monos-campaign-1' },
-  { ...emptyCampaign, slug: 'monos-campaign-2' },
-  { ...emptyArtDirection, slug: 'art-direction-1' },
   { ...emptyArtDirection, slug: 'art-direction-2' },
   sunglasses,
   { ...emptyStudioCampaign, slug: 'art-direction-4' },

@@ -4,7 +4,6 @@ node_modules
 .DS_Store
 
 # Empty project pages: built for local preview, kept off the live site until filled in
-public/work/monos-campaign-*.html
 public/work/art-direction-*.html
 
 # Header options, for local preview only: node versions/build.mjs
