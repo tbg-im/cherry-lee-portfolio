@@ -342,7 +342,7 @@ const adrienBrody = {
   count: 1,
   home: true,
   cover: 'adrien-brody-aluminum-00',
-  hero: '57% 0%',
+  hero: '59% 40%',
   title: 'Adrien Brody Aluminum',
   client: 'Monos',
 };
