@@ -342,9 +342,12 @@ const sunglasses = {
   ],
 };
 
-// In progress: opening photo only so far. Before it goes live: replace or remove every todo and take its page out of .gitignore, or the homepage link breaks.
+// Published short: opening photo, title, client and role only. Still to come from Cherry: photos, year, sentence, exact role, idea and credits.
+// To see the full layout with its placeholders, remove the `...short` line.
+const short = { year: null, summary: null, idea: null, team: null, role: 'Art Direction', sections: [] };
 const adrienBrody = {
   ...emptyStudioCampaign,
+  ...short,
   slug: 'adrien-brody-aluminum',
   src: 'adrien-brody-aluminum',
   count: 1,
@@ -355,9 +358,10 @@ const adrienBrody = {
   client: 'Monos',
 };
 
-// In progress, same as adrienBrody: finish the todos and take its page out of .gitignore before it goes live.
+// Published short, same as adrienBrody.
 const simonMiller = {
   ...emptyArtDirection,
+  ...short,
   slug: 'simon-miller',
   src: 'simon-miller',
   count: 1,
@@ -368,9 +372,10 @@ const simonMiller = {
   client: 'Monos',
 };
 
-// In progress, same as adrienBrody: finish the todos and take its page out of .gitignore before it goes live.
+// Published short, same as adrienBrody.
 const field = {
   ...emptyArtDirection,
+  ...short,
   slug: 'field',
   src: 'field',
   count: 3,

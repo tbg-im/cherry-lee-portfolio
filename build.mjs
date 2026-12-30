@@ -160,8 +160,8 @@ function brief({ title, meta: line, summary, lead, story, tags }) {
   return `<article class="brief">
     <h1 class="display brief__t">${title}<span class="brief__y">${line}</span></h1>
     <div class="brief__copy">
-      <h2 class="display brief__s">${summary}</h2>
-      ${lead ? `<p class="brief__r">${lead}</p>\n      ` : ''}${story.map((b) => `<p>${b}</p>`).join('\n      ')}
+      ${summary ? `<h2 class="display brief__s">${summary}</h2>
+      ` : ''}${lead ? `<p class="brief__r">${lead}</p>\n      ` : ''}${story.map((b) => `<p>${b}</p>`).join('\n      ')}
       <p class="brief__d">${tags}</p>
     </div>
   </article>`;
@@ -274,7 +274,7 @@ function campaign(c) {
   const hero = c.hero?.todo
     ? `<div class="hero__still hero__still--todo"><span>${c.hero.todo}</span></div>`
     : `<div class="hero__still"${c.hero ? ` style="--pos:${c.hero}"` : ''}>${img(`${c.src}-00`, { eager: true, alt: `${name} — image 1 of ${c.count}` })}</div>`;
-  return `${head({ title: `${name} — ${site.name}`, description: plain(c.summary), pathName: `/work/${c.slug}`, body: 'project over' }).replace('<title>', c.home ? '<title>' : '<meta name="robots" content="noindex">\n<title>')}
+  return `${head({ title: `${name} — ${site.name}`, description: c.summary ? plain(c.summary) : `${name}. ${plain(c.role)} by ${site.name}.`, pathName: `/work/${c.slug}`, body: 'project over' }).replace('<title>', c.home ? '<title>' : '<meta name="robots" content="noindex">\n<title>')}
 ${nav('/work')}
 <section class="hero">
   ${hero}
@@ -282,7 +282,7 @@ ${nav('/work')}
 <main id="content">
   ${brief({
     title: text(c.title),
-    meta: `${text(c.client)}, ${text(c.year)}`,
+    meta: [c.client, c.year].filter(Boolean).map(text).join(', '),
     summary: text(c.summary),
     story: c.idea ? [text(c.idea)] : [],
     lead: c.team && role,
