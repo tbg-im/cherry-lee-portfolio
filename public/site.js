@@ -164,3 +164,119 @@ document.querySelectorAll('.show--carousel').forEach((c) => {
   c.querySelector('.arrow--prev').addEventListener('click', () => go(-1));
   c.querySelector('.arrow--next').addEventListener('click', () => go(1));
 });
+
+// Easter egg: type "cherry" and cherries rain down until they fill the screen, then drop away.
+// Click or press Escape to clear them early.
+let typed = '';
+let raining = false;
+addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
+  if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  typed = (typed + e.key.toLowerCase()).slice(-6);
+  if (typed === 'cherry' && !raining) { typed = ''; cherryRain(); }
+});
+
+function cherryRain() {
+  raining = true;
+  const W = innerWidth, H = innerHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+  const size = Math.max(44, Math.min(76, W / 18));
+  const layer = () => {
+    const c = document.createElement('canvas');
+    c.width = W * dpr; c.height = H * dpr;
+    const x = c.getContext('2d');
+    x.scale(dpr, dpr);
+    return [c, x];
+  };
+  const [canvas, ctx] = layer();
+  const [pile, pileCtx] = layer();
+  canvas.className = 'cherries';
+  canvas.setAttribute('aria-hidden', 'true');
+
+  // Draw the emoji once and stamp it from there.
+  const sprite = document.createElement('canvas');
+  sprite.width = sprite.height = Math.ceil(size * 1.3 * dpr);
+  const sx = sprite.getContext('2d');
+  sx.font = `${size * dpr}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+  sx.textAlign = 'center';
+  sx.textBaseline = 'middle';
+  sx.fillText('🍒', sprite.width / 2, sprite.height / 2);
+  const stamp = (to, p, y, turn) => {
+    const s = size * 1.3 * p.scale;
+    to.save();
+    to.translate(p.x, y);
+    to.rotate(turn);
+    to.drawImage(sprite, -s / 2, -s / 2, s, s);
+    to.restore();
+  };
+
+  // Work out where each cherry comes to rest: always on one of the lowest spots of the pile.
+  const cols = Math.ceil(W / (size * 0.5)) + 1;
+  const tops = Array.from({ length: cols }, () => H);
+  const drops = [];
+  while (Math.max(...tops) > -size * 0.3) {
+    let c = Math.floor(Math.random() * cols);
+    for (let k = 0; k < 3; k++) {
+      const other = Math.floor(Math.random() * cols);
+      if (tops[other] > tops[c]) c = other;
+    }
+    drops.push({
+      x: c * size * 0.5 + (Math.random() - 0.5) * size * 0.3,
+      y: tops[c] - size * 0.3,
+      scale: 0.85 + Math.random() * 0.35,
+      turn: (Math.random() - 0.5) * 1.6,
+      spin: (Math.random() - 0.5) * 5,
+    });
+    tops[c] -= size * (0.42 + Math.random() * 0.16);
+  }
+  // A few at first, then a downpour.
+  const POUR = 5200, HOLD = 1800, CLEAR = 1100;
+  drops.forEach((p, i) => {
+    p.start = POUR * (i / drops.length) ** 0.6;
+    p.fall = 350 + 750 * Math.sqrt(Math.max(0, p.y + size) / H);
+  });
+  const full = Math.max(...drops.map((p) => p.start + p.fall));
+
+  document.body.append(canvas);
+  const began = performance.now();
+  let clearAt = full + HOLD;
+  const now = () => performance.now() - began;
+  const dismiss = (e) => {
+    if (e.type === 'keydown' && e.key !== 'Escape') return;
+    clearAt = Math.min(clearAt, now());
+  };
+  canvas.addEventListener('click', dismiss);
+  addEventListener('keydown', dismiss);
+
+  const finish = () => {
+    canvas.remove();
+    removeEventListener('keydown', dismiss);
+    raining = false;
+  };
+
+  if (reduced) {
+    drops.forEach((p) => stamp(ctx, p, p.y, p.turn));
+    canvas.addEventListener('click', finish);
+    setTimeout(finish, 2500);
+    return;
+  }
+
+  let waiting = drops;
+  const frame = () => {
+    const t = now();
+    ctx.clearRect(0, 0, W, H);
+    const away = Math.max(0, (t - clearAt) / CLEAR);
+    if (away >= 1) { finish(); return; }
+    const slide = away * away * (H + size * 2);
+    const falling = [];
+    waiting = waiting.filter((p) => {
+      const k = (t - p.start) / p.fall;
+      if (k >= 1) { stamp(pileCtx, p, p.y, p.turn); return false; }
+      if (k > 0) falling.push([p, k]);
+      return true;
+    });
+    ctx.drawImage(pile, 0, slide, W, H);
+    for (const [p, k] of falling) stamp(ctx, p, -size + (p.y + size) * k * k + slide, p.turn + p.spin * (1 - k));
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
