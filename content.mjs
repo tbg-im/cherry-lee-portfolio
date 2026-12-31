@@ -12,7 +12,6 @@ export const site = {
   // (versions/cutout.swift makes them), to stand in front of the name.
   // `pos` is the part of the photo to keep in view, `posPhone` the same for phones, `dim` darkens pale photos (1 is as shot)
   heroPhotos: [
-    { name: 'adrien-brody-aluminum-00', pos: '50% 100%', posPhone: '59% 50%' },
     { name: 'simon-miller-00', pos: '50% 35%', posPhone: '68% 50%' },
     { name: 'field-02', pos: '50% 100%', posPhone: '71% 50%' },
     { name: 'sunglasses-hero', pos: '50% 48%', posPhone: '56% 50%', dim: 0.7 }, // photo 06 with more background above her, so the name stays readable
